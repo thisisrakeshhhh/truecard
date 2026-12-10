@@ -4,38 +4,38 @@ import { COUNTRY_LIST } from '@/data/countries';
 
 export function Footer() {
   return (
-    <footer className="mt-16 border-t border-slate-200/70 bg-white/60 backdrop-blur-md dark:border-slate-800/70 dark:bg-slate-950/60">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="mt-20 border-t border-white/10 bg-[#16130F] text-white">
+      <div className="mx-auto max-w-6xl px-6 py-14">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-3">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400 to-violet-600 text-white">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C2462A] text-white">
                 <CreditCard className="h-4 w-4" />
               </span>
-              <span className="text-base font-bold text-slate-900 dark:text-white">
-                True<span className="text-teal-500 dark:text-teal-400">Card</span>
+              <span className="font-display text-base font-semibold text-white">
+                TrueCard
               </span>
             </Link>
-            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="text-xs leading-relaxed text-white/60">
               Independent credit card cost &amp; payoff calculators. All math runs locally in your browser—no sign-ups, no data collection, no bank affiliate bias.
             </p>
-            <p className="text-xs text-slate-500 dark:text-slate-500">
+            <p className="text-xs text-white/45">
               Last updated: December 9, 2026
             </p>
           </div>
 
           <div>
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/45">
               Calculators
             </h3>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <ul className="space-y-2 text-sm text-white/75">
               <li>
-                <Link href="/calculator" className="hover:text-teal-500">
+                <Link href="/calculator" className="hover:text-white">
                   True Cost Calculator
                 </Link>
               </li>
               <li>
-                <Link href="/payoff" className="hover:text-teal-500">
+                <Link href="/payoff" className="hover:text-white">
                   Credit Card Payoff Calculator
                 </Link>
               </li>
@@ -43,13 +43,13 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/45">
               Country Editions
             </h3>
-            <ul className="grid grid-cols-2 gap-2 text-sm text-slate-600 dark:text-slate-300">
+            <ul className="grid grid-cols-2 gap-2 text-sm text-white/75">
               {COUNTRY_LIST.map((c) => (
                 <li key={c.code}>
-                  <Link href={`/${c.slug}`} className="hover:text-teal-500">
+                  <Link href={`/${c.slug}`} className="hover:text-white">
                     {c.shortName} ({c.currency.code})
                   </Link>
                 </li>
@@ -58,32 +58,32 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-white/45">
               Trust &amp; Legal
             </h3>
-            <ul className="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+            <ul className="space-y-2 text-sm text-white/75">
               <li>
-                <Link href="/about" className="hover:text-teal-500">
+                <Link href="/about" className="hover:text-white">
                   About &amp; Methodology
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-teal-500">
+                <Link href="/contact" className="hover:text-white">
                   Contact
                 </Link>
               </li>
               <li>
-                <Link href="/privacy-policy" className="hover:text-teal-500">
+                <Link href="/privacy-policy" className="hover:text-white">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-teal-500">
+                <Link href="/terms" className="hover:text-white">
                   Terms of Use
                 </Link>
               </li>
               <li>
-                <Link href="/disclaimer" className="hover:text-teal-500">
+                <Link href="/disclaimer" className="hover:text-white">
                   Financial Disclaimer
                 </Link>
               </li>
@@ -91,7 +91,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-200/70 pt-6 text-center text-xs text-slate-500 dark:border-slate-800/70 dark:text-slate-500">
+        <div className="mt-12 border-t border-white/10 pt-6 text-center text-xs text-white/45">
           © 2026 TrueCard. Educational estimates only — verify exact terms in your cardholder agreement.
         </div>
       </div>

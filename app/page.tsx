@@ -1,19 +1,10 @@
-import {
-  ArrowRight,
-  Calculator,
-  Globe2,
-  Lock,
-  Percent,
-  ShieldCheck,
-  TrendingDown,
-} from 'lucide-react';
+import { ArrowRight, Calculator, TrendingDown } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HeroPreview } from '@/components/home/HeroPreview';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AdSlot } from '@/components/ui/AdSlot';
 import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
 import { COUNTRY_LIST } from '@/data/countries';
 import {
   buildFaqJsonLd,
@@ -33,7 +24,8 @@ export const metadata: Metadata = {
 
 const homeFaqs = [
   {
-    question: 'How is TrueCard different from a basic credit card interest calculator?',
+    question:
+      'How is TrueCard different from a basic credit card interest calculator?',
     answer:
       'Most calculators only model APR interest. TrueCard combines revolving interest, annual and joining fees, late payment penalties, foreign transaction markups, cash advance fees, local banking taxes (like 18% GST or 5% VAT), and your real-world reward redemption value.',
   },
@@ -49,9 +41,55 @@ const homeFaqs = [
   },
 ];
 
+const costMoments = [
+  {
+    tag: 'Interest',
+    title: 'Revolving APR & Lost Grace Periods',
+    body: 'Carrying even a modest balance at 20%–42% APR silently erases months of cashback and often voids your interest-free window on new purchases.',
+  },
+  {
+    tag: 'Penalties',
+    title: 'Late Fees & Penalty Rate Spikes',
+    body: 'A single missed due date triggers flat charges ($32 US, £12 UK, AED 230 UAE, ₹750+ India) and can push your account onto a higher penalty rate.',
+  },
+  {
+    tag: 'Travel & FX',
+    title: '2.5%–3.5% Foreign Markup Traps',
+    body: 'Using a standard card abroad or on international websites adds silent conversion markups—even when checkout displays your home currency.',
+  },
+  {
+    tag: 'Regional Taxes',
+    title: 'GST & VAT Multipliers on Fees',
+    body: 'In India (18% GST) and the UAE (5% VAT), every annual fee, late penalty, and forex charge is taxed on top of the headline bank fee.',
+  },
+];
+
+const howSteps = [
+  {
+    step: '01',
+    title: 'Pick your country',
+    body: 'Start with verified local defaults for US, UK, Canada, Australia, India, or UAE.',
+  },
+  {
+    step: '02',
+    title: 'Enter card & habits',
+    body: 'Adjust annual fee, APR, monthly spend, carried balance, and foreign spend.',
+  },
+  {
+    step: '03',
+    title: 'Compare rewards vs. fees',
+    body: 'Discount point value to reality and see whether your card nets a gain or a loss.',
+  },
+  {
+    step: '04',
+    title: 'Plan your payoff',
+    body: 'Switch to the Payoff Simulator to see how an extra monthly payment cuts interest.',
+  },
+];
+
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+    <div>
       <JsonLd
         data={[
           buildWebApplicationJsonLd({
@@ -64,136 +102,169 @@ export default function HomePage() {
         ]}
       />
 
-      {/* Hero */}
-      <section className="grid items-center gap-10 lg:grid-cols-12">
-        <div className="space-y-6 lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-3.5 py-1 text-xs font-semibold text-teal-600 dark:text-teal-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Zero sign-up • 100% Browser Math • Last updated {LAST_UPDATED}</span>
+      {/* Full-bleed Espresso Hero (Briku style) */}
+      <section className="relative -mt-16 overflow-hidden bg-[#16130F] pb-20 pt-28 text-white md:pb-28 md:pt-36">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(194,70,42,0.28),transparent_65%)]"
+        />
+
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-7">
+            <p className="text-sm font-medium text-white/60">
+              100% browser math • Regulator-verified • Last updated {LAST_UPDATED}
+            </p>
+
+            <h1 className="font-display text-[2.3rem] font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.75rem]">
+              See what your credit card{' '}
+              <span className="text-[#E9876C]">really costs</span> every year.
+            </h1>
+
+            <p className="max-w-2xl text-lg leading-relaxed text-white/70">
+              Rewards headlines hide the real bill. TrueCard calculates your net
+              annual cost after revolving APR, late fees, foreign exchange
+              markups, cash advances, and local taxes.
+            </p>
+
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link href="/calculator">
+                <Button variant="primary" size="lg">
+                  <Calculator className="h-4 w-4" />
+                  Calculate True Cost
+                </Button>
+              </Link>
+              <Link href="/payoff">
+                <Button
+                  variant="inverted"
+                  size="lg"
+                  className="bg-white/10 text-white hover:bg-white/20"
+                >
+                  <TrendingDown className="h-4 w-4" />
+                  Debt Payoff Planner
+                </Button>
+              </Link>
+            </div>
+
+            <div className="grid max-w-md grid-cols-3 gap-6 border-t border-white/10 pt-6">
+              <div>
+                <p className="font-display text-2xl font-semibold text-white">
+                  6
+                </p>
+                <p className="text-xs text-white/55">Country Editions</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-semibold text-[#E9876C]">
+                  100%
+                </p>
+                <p className="text-xs text-white/55">Client-Side Math</p>
+              </div>
+              <div>
+                <p className="font-display text-2xl font-semibold text-white">
+                  0
+                </p>
+                <p className="text-xs text-white/55">Affiliate Bias</p>
+              </div>
+            </div>
           </div>
 
-          <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white leading-[1.12]">
-            See what your credit card{' '}
-            <span className="bg-gradient-to-r from-teal-400 to-violet-500 bg-clip-text text-transparent">
-              really costs
-            </span>{' '}
-            every year.
-          </h1>
-
-          <p className="max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-            Rewards headlines hide the real bill. TrueCard calculates your net
-            annual cost after revolving APR, late fees, foreign exchange
-            markups, cash advance charges, and local taxes—then compares it
-            against what your points are actually worth.
-          </p>
-
-          <div className="flex flex-wrap gap-3">
-            <Link href="/calculator">
-              <Button size="lg">
-                <Calculator className="h-4 w-4" />
-                Calculate True Cost
-              </Button>
-            </Link>
-            <Link href="/payoff">
-              <Button variant="secondary" size="lg">
-                <TrendingDown className="h-4 w-4" />
-                Debt Payoff Planner
-              </Button>
-            </Link>
+          <div className="lg:col-span-5">
+            <HeroPreview />
           </div>
-
-          <div className="grid grid-cols-3 gap-4 pt-2 sm:max-w-lg">
-            <div>
-              <p className="text-xl font-bold text-slate-900 dark:text-white">
-                6
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Country Editions
-              </p>
-            </div>
-            <div>
-              <p className="text-xl font-bold text-teal-500">100%</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Client-Side Privacy
-              </p>
-            </div>
-            <div>
-              <p className="text-xl font-bold text-violet-500">0</p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Bank Affiliate Bias
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="lg:col-span-5">
-          <HeroPreview />
         </div>
       </section>
 
-      {/* Ad Slot */}
-      <div className="my-12">
-        <AdSlot variant="leaderboard" />
-      </div>
-
-      {/* Trust & Value Blocks */}
-      <section className="grid gap-6 md:grid-cols-3">
-        <Card>
-          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-teal-500/10 text-teal-500">
-            <Percent className="h-5 w-5" />
-          </div>
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            Every Hidden Fee Included
+      {/* Warm Cream Content Band: 2x2 Hairline Bento Grid */}
+      <section className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+        <div className="mb-10 max-w-2xl">
+          <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] sm:text-4xl dark:text-white">
+            Four hidden leaks that turn a &ldquo;free&rdquo; card expensive.
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Factor in annual fees, joining fees, late penalties, 2.5%–3.5% forex
-            markups, cash advance charges, and regional fee taxes like GST or
-            VAT.
+          <p className="mt-3 text-base leading-relaxed text-[#6B635A] dark:text-white/65">
+            Every fee below is modeled in TrueCard alongside your real reward
+            redemption value.
           </p>
-        </Card>
+        </div>
 
-        <Card>
-          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-violet-500/10 text-violet-500">
-            <Globe2 className="h-5 w-5" />
-          </div>
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            Regulator-Verified Defaults
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Each country edition cites official benchmarks from the CFPB, FCA,
-            Bank of England, FCAC, ASIC MoneySmart, RBI, and CBUAE.
-          </p>
-        </Card>
+        <div className="grid gap-px overflow-hidden rounded-3xl border border-[#ECE5DC] bg-[#ECE5DC] md:grid-cols-2 dark:border-white/12 dark:bg-white/12">
+          {costMoments.map((item) => (
+            <div
+              key={item.title}
+              className="bg-white p-8 dark:bg-[#1E1A15]"
+            >
+              <span className="inline-block rounded-md bg-[#F4F1EC] px-2.5 py-1 text-xs font-semibold text-[#6B635A] dark:bg-white/10 dark:text-white/70">
+                {item.tag}
+              </span>
+              <h3 className="mt-4 font-display text-xl font-semibold tracking-[-0.02em] text-[#16130F] dark:text-white">
+                {item.title}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#6B635A] dark:text-white/65">
+                {item.body}
+              </p>
+            </div>
+          ))}
+        </div>
 
-        <Card>
-          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-500">
-            <Lock className="h-5 w-5" />
-          </div>
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            Private by Architecture
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            No accounts, no cookies storing your debt, and no server calls.
-            Share scenarios safely via URL parameters or export a local CSV.
-          </p>
-        </Card>
+        <div className="mt-12">
+          <AdSlot variant="leaderboard" />
+        </div>
       </section>
 
-      {/* Country Editions Grid */}
-      <section className="mt-14">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      {/* Elevated White Band: How It Works 4-Col Hairline Grid */}
+      <section className="border-y border-[#E3DACF] bg-white py-20 dark:border-white/10 dark:bg-[#1E1A15]">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] sm:text-4xl dark:text-white">
+                How TrueCard works
+              </h2>
+              <p className="mt-2 text-sm text-[#6B635A] dark:text-white/65">
+                Four steps from statement confusion to an exact annual number.
+              </p>
+            </div>
+            <Link
+              href="/about"
+              className="text-sm font-semibold text-[#C2462A] hover:underline dark:text-[#E9876C]"
+            >
+              Read full methodology →
+            </Link>
+          </div>
+
+          <div className="grid gap-px overflow-hidden rounded-3xl border border-[#E3DACF] bg-[#E3DACF] sm:grid-cols-2 lg:grid-cols-4 dark:border-white/12 dark:bg-white/12">
+            {howSteps.map((s) => (
+              <div
+                key={s.step}
+                className="bg-[#F4F1EC] p-7 dark:bg-[#16130F]"
+              >
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#16130F] font-display text-xs font-semibold text-white dark:bg-[#C2462A]">
+                  {s.step}
+                </span>
+                <h3 className="mt-5 font-display text-lg font-semibold text-[#16130F] dark:text-white">
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#6B635A] dark:text-white/65">
+                  {s.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Country Editions */}
+      <section className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-              Choose Your Country Edition
+            <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] sm:text-4xl dark:text-white">
+              Country Editions
             </h2>
-            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+            <p className="mt-2 text-sm text-[#6B635A] dark:text-white/65">
               Pre-configured with local currency, tax rules, and verified market
               fee defaults.
             </p>
           </div>
           <Link
             href="/payoff"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-teal-600 hover:underline dark:text-teal-400"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#C2462A] hover:underline dark:text-[#E9876C]"
           >
             Or open the Payoff Calculator
             <ArrowRight className="h-4 w-4" />
@@ -203,23 +274,22 @@ export default function HomePage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {COUNTRY_LIST.map((c) => (
             <Link key={c.code} href={`/${c.slug}`} className="group block">
-              <Card className="h-full transition-all duration-150 group-hover:-translate-y-0.5 group-hover:border-teal-500/50">
+              <div className="h-full rounded-3xl border border-[#E3DACF] bg-white p-7 transition-colors group-hover:border-[#C2462A] dark:border-white/12 dark:bg-[#1E1A15] dark:group-hover:border-[#E9876C]">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                  <span className="rounded-md bg-[#F4F1EC] px-2.5 py-1 text-xs font-semibold text-[#6B635A] dark:bg-white/10 dark:text-white/75">
                     {c.badge} • {c.currency.code}
                   </span>
-                  <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-1 group-hover:text-teal-400" />
+                  <ArrowRight className="h-4 w-4 text-[#857B70] transition-transform group-hover:translate-x-1 group-hover:text-[#C2462A]" />
                 </div>
-                <h3 className="mt-3 text-base font-bold text-slate-900 dark:text-white">
-                  {c.name} Credit Card Calculator
+                <h3 className="mt-4 font-display text-xl font-semibold text-[#16130F] dark:text-white">
+                  {c.name}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
-                  Default APR {c.defaults.apr}% • Late fee{' '}
-                  {c.currency.symbol}
+                <p className="mt-1.5 text-xs leading-relaxed text-[#6B635A] dark:text-white/60">
+                  Default APR {c.defaults.apr}% • Late fee {c.currency.symbol}
                   {c.defaults.lateFeeAmount} • Forex {c.defaults.forexMarkupPct}
                   %{c.defaults.taxPct > 0 ? ` • ${c.defaults.taxPct}% Tax` : ''}
                 </p>
-              </Card>
+              </div>
             </Link>
           ))}
         </div>

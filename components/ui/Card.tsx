@@ -2,32 +2,35 @@ import type { HTMLAttributes, ReactNode } from 'react';
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
+  variant?: 'white' | 'cream' | 'dark';
   glow?: 'teal' | 'violet' | 'none';
   padding?: 'sm' | 'md' | 'lg';
 }
 
 const padMap = {
   sm: 'p-4',
-  md: 'p-5 sm:p-6',
-  lg: 'p-6 sm:p-8',
+  md: 'p-6 sm:p-7',
+  lg: 'p-7 sm:p-8',
 };
 
-const glowMap = {
-  teal: 'shadow-[0_0_40px_-14px_rgba(45,212,191,0.3)]',
-  violet: 'shadow-[0_0_40px_-14px_rgba(167,139,250,0.3)]',
-  none: 'shadow-lg shadow-slate-950/5 dark:shadow-slate-950/40',
+const variantMap = {
+  white:
+    'border border-[#E3DACF] bg-white text-[#16130F] dark:border-white/12 dark:bg-[#1E1A15] dark:text-[#F4F1EC]',
+  cream:
+    'border border-[#ECE5DC] bg-[#FBF9F6] text-[#16130F] dark:border-white/10 dark:bg-[#1A1713] dark:text-[#F4F1EC]',
+  dark: 'border border-white/10 bg-[#16130F] text-white',
 };
 
 export function Card({
   children,
-  glow = 'none',
+  variant = 'white',
   padding = 'md',
   className = '',
   ...props
 }: CardProps) {
   return (
     <div
-      className={`rounded-2xl border border-slate-200/80 bg-white/80 backdrop-blur-xl transition-colors dark:border-slate-800/80 dark:bg-slate-900/65 ${padMap[padding]} ${glowMap[glow]} ${className}`}
+      className={`rounded-3xl transition-colors ${variantMap[variant]} ${padMap[padding]} ${className}`}
       {...props}
     >
       {children}

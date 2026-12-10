@@ -42,24 +42,24 @@ export default function CalculatorPage() {
 
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] sm:text-4xl dark:text-white">
             Credit Card True Cost Calculator
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
+          <p className="mt-2 max-w-2xl text-sm text-[#6B635A] sm:text-base dark:text-white/70">
             Enter your card’s fees, APR, and your real monthly habits to see
             whether your card actually earns you money—or quietly drains it.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span className="mr-1 text-xs font-medium text-[#857B70]">
             Country preset:
           </span>
           {COUNTRY_LIST.map((c) => (
             <Link
               key={c.code}
               href={`/${c.slug}`}
-              className="rounded-lg border border-slate-200/80 bg-white/70 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-teal-400 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-200"
+              className="rounded-full border border-[#E3DACF] bg-white px-3 py-1 text-xs font-semibold text-[#16130F] hover:border-[#C2462A] dark:border-white/15 dark:bg-white/5 dark:text-white"
             >
               {c.badge}
             </Link>

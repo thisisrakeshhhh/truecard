@@ -72,17 +72,17 @@ export default function PayoffPage() {
 
       <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] sm:text-4xl dark:text-white">
             Credit Card Payoff Calculator
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
+          <p className="mt-2 max-w-2xl text-sm text-[#6B635A] sm:text-base dark:text-white/70">
             See your exact debt-free timeline, total interest cost, and how
             much faster you finish by adding a small extra payment each month.
           </p>
         </div>
         <Link
           href="/calculator"
-          className="text-sm font-semibold text-teal-600 hover:underline dark:text-teal-400"
+          className="text-sm font-semibold text-[#C2462A] hover:underline dark:text-[#E9876C]"
         >
           Check your card’s True Cost →
         </Link>

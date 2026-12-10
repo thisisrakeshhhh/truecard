@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Archivo, Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
@@ -10,7 +10,13 @@ import './globals.css';
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-sans',
+});
+
+const archivo = Archivo({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display',
 });
 
 export const metadata: Metadata = {
@@ -34,8 +40,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`dark ${inter.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen font-sans antialiased fintech-mesh">
+    <html
+      lang="en"
+      className={`${inter.variable} ${archivo.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen bg-[#F4F1EC] font-sans text-[#16130F] antialiased dark:bg-[#16130F] dark:text-[#F4F1EC]">
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">
             <Navbar />

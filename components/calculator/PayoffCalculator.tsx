@@ -20,7 +20,7 @@ import { formatCurrency } from '@/lib/format';
 const PayoffChart = dynamic(() => import('./PayoffChart'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-64 items-center justify-center rounded-xl bg-slate-100/50 text-xs text-slate-400 dark:bg-slate-900/40">
+    <div className="flex h-64 items-center justify-center rounded-2xl bg-[#FBF9F6] text-xs text-[#857B70] dark:bg-white/[0.04]">
       Loading payoff chart…
     </div>
   ),
@@ -48,12 +48,12 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
       <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
         {/* Left Inputs */}
         <Card className="space-y-5 lg:col-span-5">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between border-b border-[#ECE5DC] pb-4 dark:border-white/10">
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
                 Balance &amp; Repayment Plan
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#6B635A] dark:text-white/60">
                 Simulate month-by-month debt payoff
               </p>
             </div>
@@ -65,9 +65,9 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
                 setPayment(country.payoffDefaults.payment);
                 setExtraPayment(country.payoffDefaults.extraPayment);
               }}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-[#E3DACF] bg-[#FBF9F6] px-2.5 py-1 text-xs font-semibold text-[#6B635A] hover:border-[#C2462A] dark:border-white/15 dark:bg-white/5 dark:text-white/70 cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-3 w-3" />
               Reset
             </button>
           </div>
@@ -114,10 +114,10 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
         </Card>
 
         {/* Right Results + Chart */}
-        <Card glow="teal" className="space-y-5 lg:col-span-7">
+        <Card variant="cream" className="space-y-5 lg:col-span-7">
           {result.warning && (
-            <div className="flex items-start gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-200">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+            <div className="flex items-start gap-3 rounded-2xl border border-[#D99A2B]/50 bg-[#F3E2BF]/60 p-4 text-sm text-[#7A4F0E] dark:bg-[#D99A2B]/15 dark:text-[#F3E2BF]">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#D99A2B]" />
               <div>
                 <p className="font-semibold">Payment Too Low</p>
                 <p className="mt-0.5 text-xs leading-relaxed">
@@ -128,11 +128,11 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
           )}
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/50">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+            <div className="rounded-2xl border border-[#ECE5DC] bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.04]">
+              <p className="text-xs text-[#6B635A] dark:text-white/60">
                 Time to Debt-Free
               </p>
-              <p className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+              <p className="mt-1 font-display text-xl font-semibold text-[#16130F] dark:text-white">
                 {result.isPayoffPossible ? (
                   <AnimatedNumber
                     value={result.months}
@@ -143,11 +143,11 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
                 )}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/50">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+            <div className="rounded-2xl border border-[#ECE5DC] bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.04]">
+              <p className="text-xs text-[#6B635A] dark:text-white/60">
                 Total Interest Paid
               </p>
-              <p className="mt-1 text-xl font-bold text-rose-500">
+              <p className="mt-1 font-display text-xl font-semibold text-[#C2462A] dark:text-[#E9876C]">
                 {result.isPayoffPossible ? (
                   <AnimatedNumber
                     value={result.totalInterest}
@@ -158,11 +158,11 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
                 )}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/50">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+            <div className="rounded-2xl border border-[#ECE5DC] bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.04]">
+              <p className="text-xs text-[#6B635A] dark:text-white/60">
                 Total Repaid
               </p>
-              <p className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+              <p className="mt-1 font-display text-xl font-semibold text-[#16130F] dark:text-white">
                 {result.isPayoffPossible ? (
                   <AnimatedNumber
                     value={result.totalPaid}
@@ -177,21 +177,21 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
 
           {result.extraPaymentSavings &&
             result.extraPaymentSavings.isPayoffPossible && (
-              <div className="flex items-center gap-3 rounded-xl border border-teal-500/30 bg-teal-500/10 px-4 py-3 text-sm text-teal-800 dark:text-teal-200">
-                <Zap className="h-5 w-5 shrink-0 text-teal-500" />
+              <div className="flex items-center gap-3 rounded-2xl bg-[#16130F] px-4 py-3.5 text-sm text-white">
+                <Zap className="h-5 w-5 shrink-0 text-[#E9876C]" />
                 <p>
                   Pay{' '}
-                  <strong className="font-bold">
+                  <strong className="font-semibold text-[#E9876C]">
                     {fmt(result.extraPaymentSavings.extraPayment)} more/month
                   </strong>{' '}
                   {result.isPayoffPossible ? (
                     <>
                       to save{' '}
-                      <strong className="font-bold">
+                      <strong className="font-semibold text-[#E9876C]">
                         {fmt(result.extraPaymentSavings.interestSaved)}
                       </strong>{' '}
                       in interest and become debt-free{' '}
-                      <strong className="font-bold">
+                      <strong className="font-semibold">
                         {result.extraPaymentSavings.monthsSaved} months
                       </strong>{' '}
                       sooner!
@@ -199,7 +199,7 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
                   ) : (
                     <>
                       to pay off the balance in{' '}
-                      <strong className="font-bold">
+                      <strong className="font-semibold">
                         {result.extraPaymentSavings.monthsWithExtra} months
                       </strong>{' '}
                       ({fmt(result.extraPaymentSavings.totalInterestWithExtra)}{' '}
@@ -210,38 +210,39 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
               </div>
             )}
 
-          <PayoffChart
-            schedule={result.schedule}
-            scheduleWithExtra={result.extraPaymentSavings?.scheduleWithExtra}
-            locale={country.currency.locale}
-            currencyCode={country.currency.code}
-          />
+          <div className="rounded-2xl border border-[#ECE5DC] bg-white p-4 dark:border-white/10 dark:bg-white/[0.04]">
+            <PayoffChart
+              schedule={result.schedule}
+              scheduleWithExtra={result.extraPaymentSavings?.scheduleWithExtra}
+              locale={country.currency.locale}
+              currencyCode={country.currency.code}
+            />
+          </div>
         </Card>
       </div>
 
-      {/* Collapsible Month-by-Month Schedule */}
       {result.schedule.length > 0 && (
         <Card padding="sm">
           <button
             type="button"
             onClick={() => setShowTable((prev) => !prev)}
-            className="flex w-full items-center justify-between px-2 py-2 text-sm font-semibold text-slate-900 dark:text-white cursor-pointer"
+            className="flex w-full items-center justify-between px-3 py-2 text-sm font-semibold text-[#16130F] dark:text-white cursor-pointer"
           >
             <span>
               Month-by-Month Amortization Schedule ({result.schedule.length}{' '}
               months)
             </span>
             {showTable ? (
-              <ChevronUp className="h-4 w-4 text-teal-500" />
+              <ChevronUp className="h-4 w-4 text-[#C2462A]" />
             ) : (
-              <ChevronDown className="h-4 w-4 text-teal-500" />
+              <ChevronDown className="h-4 w-4 text-[#C2462A]" />
             )}
           </button>
 
           {showTable && (
-            <div className="mt-3 max-h-96 overflow-auto rounded-xl border border-slate-200/80 dark:border-slate-800">
+            <div className="mt-3 max-h-96 overflow-auto rounded-2xl border border-[#ECE5DC] dark:border-white/10">
               <table className="w-full text-left text-xs tabular-nums">
-                <thead className="sticky top-0 bg-slate-100 text-slate-600 dark:bg-slate-900 dark:text-slate-300">
+                <thead className="sticky top-0 bg-[#F4F1EC] text-[#6B635A] dark:bg-[#16130F] dark:text-white/70">
                   <tr>
                     <th className="px-3 py-2.5">Month</th>
                     <th className="px-3 py-2.5">Start Balance</th>
@@ -251,19 +252,19 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
                     <th className="px-3 py-2.5">End Balance</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200/60 dark:divide-slate-800/60">
+                <tbody className="divide-y divide-[#ECE5DC] dark:divide-white/10">
                   {result.schedule.map((row) => (
                     <tr
                       key={row.month}
-                      className="hover:bg-slate-50/70 dark:hover:bg-slate-900/40"
+                      className="hover:bg-[#FBF9F6] dark:hover:bg-white/[0.03]"
                     >
                       <td className="px-3 py-2 font-medium">{row.month}</td>
                       <td className="px-3 py-2">{fmt(row.startingBalance, 2)}</td>
                       <td className="px-3 py-2">{fmt(row.payment, 2)}</td>
-                      <td className="px-3 py-2 text-teal-600 dark:text-teal-400">
+                      <td className="px-3 py-2 font-medium text-[#16130F] dark:text-white">
                         {fmt(row.principal, 2)}
                       </td>
-                      <td className="px-3 py-2 text-rose-500">
+                      <td className="px-3 py-2 text-[#C2462A] dark:text-[#E9876C]">
                         {fmt(row.interest, 2)}
                       </td>
                       <td className="px-3 py-2 font-semibold">

@@ -31,13 +31,13 @@ export function NumberInput({
     <div className="space-y-1.5">
       <label
         htmlFor={id}
-        className="block text-sm font-medium text-slate-700 dark:text-slate-200"
+        className="block text-sm font-medium text-[#16130F] dark:text-[#F4F1EC]"
       >
         {label}
       </label>
       <div className="relative flex items-center">
         {prefix && (
-          <span className="pointer-events-none absolute left-3 text-sm font-semibold text-slate-500 dark:text-slate-400">
+          <span className="pointer-events-none absolute left-3.5 text-sm font-semibold text-[#6B635A] dark:text-white/55">
             {prefix}
           </span>
         )}
@@ -53,18 +53,18 @@ export function NumberInput({
             const parsed = parseFloat(e.target.value);
             onChange(Number.isNaN(parsed) ? 0 : Math.max(min, parsed));
           }}
-          className={`w-full rounded-xl border border-slate-200 bg-white/90 py-2.5 text-sm font-medium tabular-nums text-slate-900 transition-all focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/25 dark:border-slate-700/80 dark:bg-slate-950/60 dark:text-slate-100 dark:focus:border-teal-400 ${
+          className={`w-full rounded-xl border border-[#E3DACF] bg-[#FBF9F6] py-2.5 text-sm font-medium tabular-nums text-[#16130F] transition-all focus:border-[#C2462A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C2462A]/20 dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#E9876C] ${
             prefix ? 'pl-10' : 'pl-3.5'
           } ${suffix ? 'pr-10' : 'pr-3.5'}`}
         />
         {suffix && (
-          <span className="pointer-events-none absolute right-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <span className="pointer-events-none absolute right-3.5 text-xs font-semibold text-[#6B635A] dark:text-white/55">
             {suffix}
           </span>
         )}
       </div>
       {hint && (
-        <p className="text-xs text-slate-500 dark:text-slate-400">{hint}</p>
+        <p className="text-xs text-[#6B635A] dark:text-white/55">{hint}</p>
       )}
     </div>
   );

@@ -73,17 +73,17 @@ export default async function CountryPage({
 
       <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3 py-1 text-xs font-semibold text-violet-600 dark:text-violet-300">
-            <ShieldCheck className="h-3.5 w-3.5" />
+          <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#E3DACF] bg-white px-3 py-1 text-xs font-semibold text-[#6B635A] dark:border-white/15 dark:bg-white/10 dark:text-white/80">
+            <ShieldCheck className="h-3.5 w-3.5 text-[#C2462A]" />
             <span>
               {country.name} Edition • {country.currency.code} • Last updated{' '}
               {country.lastUpdated}
             </span>
           </div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] sm:text-4xl dark:text-white">
             {country.name} Credit Card True Cost Calculator
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base dark:text-slate-300">
+          <p className="mt-2 max-w-2xl text-sm text-[#6B635A] sm:text-base dark:text-white/70">
             Pre-loaded with {country.shortName} currency ({country.currency.symbol}
             ), verified market fee defaults, and local tax &amp; banking rules.
           </p>
@@ -94,10 +94,10 @@ export default async function CountryPage({
             <Link
               key={c.code}
               href={`/${c.slug}`}
-              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors ${
+              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                 c.code === country.code
-                  ? 'bg-teal-500 text-white'
-                  : 'border border-slate-200/80 bg-white/70 text-slate-700 hover:border-teal-400 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-200'
+                  ? 'bg-[#C2462A] text-white'
+                  : 'border border-[#E3DACF] bg-white text-[#16130F] hover:border-[#C2462A] dark:border-white/15 dark:bg-white/5 dark:text-white'
               }`}
             >
               {c.badge}
@@ -115,10 +115,10 @@ export default async function CountryPage({
       {/* Verified Official Benchmarks */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#16130F] dark:text-white">
             Verified {country.name} Fee &amp; APR Benchmarks
           </h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+          <p className="mt-1 text-sm text-[#6B635A] dark:text-white/65">
             Every default figure is anchored to official regulator and central
             bank publications.
           </p>
@@ -128,22 +128,22 @@ export default async function CountryPage({
           {country.verifiedBenchmarks.map((b) => (
             <Card key={b.label} className="flex flex-col justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#857B70]">
                   {b.label}
                 </p>
-                <p className="mt-2 text-2xl font-extrabold text-teal-600 dark:text-teal-400">
+                <p className="mt-2 font-display text-2xl font-semibold text-[#C2462A] dark:text-[#E9876C]">
                   {b.value}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2 text-xs leading-relaxed text-[#6B635A] dark:text-white/65">
                   {b.note}
                 </p>
               </div>
-              <div className="mt-4 border-t border-slate-200/70 pt-3 text-[11px] text-slate-500 dark:border-slate-800/70 dark:text-slate-400">
+              <div className="mt-4 border-t border-[#ECE5DC] pt-3 text-[11px] text-[#857B70] dark:border-white/10">
                 <a
                   href={b.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-violet-600 hover:underline dark:text-violet-400"
+                  className="inline-flex items-center gap-1 font-semibold text-[#16130F] hover:text-[#C2462A] hover:underline dark:text-white dark:hover:text-[#E9876C]"
                 >
                   {b.sourceName}
                   <ExternalLink className="h-3 w-3" />
@@ -157,16 +157,16 @@ export default async function CountryPage({
 
       {/* Local Rules Explained */}
       <section className="mt-12 space-y-4">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#16130F] dark:text-white">
           Key {country.shortName} Credit Card Rules to Watch
         </h2>
         <div className="grid gap-4 md:grid-cols-3">
           {country.localRules.map((rule) => (
             <Card key={rule.title}>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              <h3 className="font-display text-base font-semibold text-[#16130F] dark:text-white">
                 {rule.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              <p className="mt-2 text-sm leading-relaxed text-[#6B635A] dark:text-white/65">
                 {rule.summary}
               </p>
             </Card>
@@ -176,14 +176,14 @@ export default async function CountryPage({
 
       {/* Country FAQs */}
       <section className="mt-12 space-y-4">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#16130F] dark:text-white">
           {country.shortName} Credit Card FAQs
         </h2>
         <Accordion items={country.faqs} />
       </section>
 
-      <div className="mt-10 rounded-2xl border border-slate-200/70 bg-slate-100/60 p-4 text-xs leading-relaxed text-slate-500 dark:border-slate-800/70 dark:bg-slate-900/40 dark:text-slate-400">
-        <strong className="font-semibold text-slate-700 dark:text-slate-300">
+      <div className="mt-10 rounded-2xl border border-[#E3DACF] bg-[#FBF9F6] p-4 text-xs leading-relaxed text-[#6B635A] dark:border-white/12 dark:bg-white/[0.04] dark:text-white/60">
+        <strong className="font-semibold text-[#16130F] dark:text-white">
           Disclaimer:
         </strong>{' '}
         Figures shown for {country.name} reflect typical market ranges and

@@ -30,7 +30,7 @@ export default function CostBreakdownChart({
 
   if (activeSlices.length === 0) {
     return (
-      <div className="flex h-56 items-center justify-center rounded-xl border border-dashed border-slate-200 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+      <div className="flex h-56 items-center justify-center rounded-2xl border border-dashed border-[#E3DACF] text-xs text-[#6B635A] dark:border-white/15 dark:text-white/55">
         Zero interest &amp; zero fees — nothing to chart!
       </div>
     );
@@ -61,10 +61,10 @@ export default function CostBreakdownChart({
               formatCurrency(Number(val ?? 0), locale, currencyCode, 0)
             }
             contentStyle={{
-              backgroundColor: 'rgba(15, 23, 42, 0.92)',
-              borderColor: 'rgba(148, 163, 184, 0.25)',
-              borderRadius: '12px',
-              color: '#f8fafc',
+              backgroundColor: '#16130F',
+              borderColor: 'rgba(255, 255, 255, 0.15)',
+              borderRadius: '14px',
+              color: '#F4F1EC',
               fontSize: '12px',
             }}
           />

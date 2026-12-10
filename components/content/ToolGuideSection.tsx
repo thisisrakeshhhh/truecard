@@ -25,58 +25,56 @@ export function ToolGuideSection({
   lastUpdated,
 }: ToolGuideSectionProps) {
   return (
-    <section className="mt-12 space-y-10">
+    <section className="mt-14 space-y-12">
       <AdSlot variant="leaderboard" />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+          <h2 className="font-display text-xl font-semibold text-[#16130F] dark:text-white">
             How It Works
           </h2>
-          <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+          <div className="mt-3 space-y-3 text-sm leading-relaxed text-[#6B635A] dark:text-white/70">
             {howItWorks.map((p) => (
               <p key={p}>{p}</p>
             ))}
           </div>
         </Card>
 
-        <Card glow="violet">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+        <Card variant="dark">
+          <h2 className="font-display text-xl font-semibold text-white">
             Worked Example: {workedExample.title}
           </h2>
-          <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+          <p className="mt-2 text-xs leading-relaxed text-white/65">
             {workedExample.scenario}
           </p>
-          <dl className="mt-4 divide-y divide-slate-200/70 text-sm dark:divide-slate-800/70">
+          <dl className="mt-4 divide-y divide-white/10 text-sm">
             {workedExample.lines.map((line) => (
               <div
                 key={line.label}
-                className="flex items-center justify-between py-2"
+                className="flex items-center justify-between py-2.5"
               >
-                <dt className="text-slate-600 dark:text-slate-400">
-                  {line.label}
-                </dt>
-                <dd className="font-semibold tabular-nums text-slate-900 dark:text-white">
+                <dt className="text-white/70">{line.label}</dt>
+                <dd className="font-semibold tabular-nums text-white">
                   {line.value}
                 </dd>
               </div>
             ))}
           </dl>
-          <p className="mt-3 rounded-xl bg-violet-500/10 px-3.5 py-2.5 text-xs font-medium text-violet-700 dark:text-violet-300">
+          <p className="mt-4 rounded-2xl bg-white/[0.06] px-4 py-3 text-xs font-medium text-[#E9876C] ring-1 ring-white/10">
             {workedExample.takeaway}
           </p>
         </Card>
       </div>
 
       <Card>
-        <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+        <h2 className="font-display text-xl font-semibold text-[#16130F] dark:text-white">
           Practical Ways to Cut Your Card Cost
         </h2>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2 text-sm text-slate-600 dark:text-slate-300">
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 text-sm text-[#3E3730] dark:text-white/75">
           {tips.map((tip) => (
             <li
               key={tip}
-              className="rounded-xl border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/40"
+              className="rounded-2xl border border-[#ECE5DC] bg-[#FBF9F6] p-4 dark:border-white/10 dark:bg-white/[0.04]"
             >
               {tip}
             </li>
@@ -84,15 +82,22 @@ export function ToolGuideSection({
         </ul>
       </Card>
 
-      <div>
-        <h2 className="mb-4 text-xl font-bold text-slate-900 dark:text-white">
-          Frequently Asked Questions
-        </h2>
-        <Accordion items={faqs} />
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#16130F] dark:text-white">
+            Questions
+          </h2>
+          <p className="mt-2 text-sm text-[#6B635A] dark:text-white/60">
+            Clear answers on how interest, fees, and rewards interact.
+          </p>
+        </div>
+        <div className="lg:col-span-8">
+          <Accordion items={faqs} />
+        </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200/70 bg-slate-100/60 p-4 text-xs leading-relaxed text-slate-500 dark:border-slate-800/70 dark:bg-slate-900/40 dark:text-slate-400">
-        <strong className="font-semibold text-slate-700 dark:text-slate-300">
+      <div className="rounded-2xl border border-[#E3DACF] bg-[#FBF9F6] p-4 text-xs leading-relaxed text-[#6B635A] dark:border-white/12 dark:bg-white/[0.04] dark:text-white/60">
+        <strong className="font-semibold text-[#16130F] dark:text-white">
           Educational Disclaimer:
         </strong>{' '}
         TrueCard provides estimates for educational and budgeting purposes only

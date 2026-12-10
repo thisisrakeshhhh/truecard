@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 
-type Theme = 'dark' | 'light';
+type Theme = 'light' | 'dark';
 
 interface ThemeContextValue {
   theme: Theme;
@@ -17,26 +17,26 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
 });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>('dark');
+  const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
-    const stored = window.localStorage.getItem('truecard-theme') as Theme | null;
+    const stored = window.localStorage.getItem('truecard-theme-v2') as Theme | null;
     const initial: Theme =
-      stored === 'light' || stored === 'dark' ? stored : 'dark';
+      stored === 'dark' || stored === 'light' ? stored : 'light';
     setTheme(initial);
     document.documentElement.classList.toggle('dark', initial === 'dark');
   }, []);
 
   const toggleTheme = () => {
     setTheme((prev) => {
-      const next: Theme = prev === 'dark' ? 'light' : 'dark';
+      const next: Theme = prev === 'light' ? 'dark' : 'light';
       document.documentElement.classList.toggle('dark', next === 'dark');
-      window.localStorage.setItem('truecard-theme', next);
+      window.localStorage.setItem('truecard-theme-v2', next);
       return next;
     });
   };

@@ -33,13 +33,12 @@ export default function PayoffChart({
 
   if (maxLen === 0) {
     return (
-      <div className="flex h-64 items-center justify-center rounded-xl border border-dashed border-slate-200 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+      <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-[#E3DACF] text-xs text-[#6B635A] dark:border-white/15 dark:text-white/55">
         Enter a valid payment above monthly interest to view the payoff curve.
       </div>
     );
   }
 
-  // Sample down to ~48 points if schedule is very long for crisp rendering
   const step = Math.max(1, Math.ceil(maxLen / 48));
   const data: Array<{ month: number; baseline?: number; boosted?: number }> =
     [];
@@ -56,14 +55,14 @@ export default function PayoffChart({
     <div className="h-64 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.18)" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(107,99,90,0.2)" />
           <XAxis
             dataKey="month"
-            tick={{ fontSize: 11, fill: '#94a3b8' }}
+            tick={{ fontSize: 11, fill: '#857B70' }}
             tickFormatter={(m) => `M${m}`}
           />
           <YAxis
-            tick={{ fontSize: 11, fill: '#94a3b8' }}
+            tick={{ fontSize: 11, fill: '#857B70' }}
             width={65}
             tickFormatter={(v) =>
               formatCurrency(Number(v), locale, currencyCode, 0)
@@ -75,10 +74,10 @@ export default function PayoffChart({
             }
             labelFormatter={(m) => `Month ${m}`}
             contentStyle={{
-              backgroundColor: 'rgba(15, 23, 42, 0.92)',
-              borderColor: 'rgba(148, 163, 184, 0.25)',
-              borderRadius: '12px',
-              color: '#f8fafc',
+              backgroundColor: '#16130F',
+              borderColor: 'rgba(255, 255, 255, 0.15)',
+              borderRadius: '14px',
+              color: '#F4F1EC',
               fontSize: '12px',
             }}
           />
@@ -87,7 +86,7 @@ export default function PayoffChart({
             type="monotone"
             dataKey="baseline"
             name="Current Payment"
-            stroke="#8b5cf6"
+            stroke="#C2462A"
             strokeWidth={2.5}
             dot={false}
           />
@@ -96,7 +95,7 @@ export default function PayoffChart({
               type="monotone"
               dataKey="boosted"
               name="With Extra Payment"
-              stroke="#2dd4bf"
+              stroke="#16130F"
               strokeWidth={2.5}
               dot={false}
             />

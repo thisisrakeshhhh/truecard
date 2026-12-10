@@ -32,11 +32,11 @@ export function Slider({
       <div className="flex items-center justify-between gap-2">
         <label
           htmlFor={id}
-          className="text-sm font-medium text-slate-700 dark:text-slate-200"
+          className="text-sm font-medium text-[#16130F] dark:text-[#F4F1EC]"
         >
           {label}
         </label>
-        <span className="rounded-lg bg-teal-500/10 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-teal-700 dark:bg-teal-400/15 dark:text-teal-300">
+        <span className="rounded-full bg-[#F4F1EC] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#C2462A] ring-1 ring-[#E3DACF] dark:bg-white/10 dark:text-[#E9876C] dark:ring-white/15">
           {displayValue ?? clamped}
         </span>
       </div>
@@ -50,11 +50,11 @@ export function Slider({
         onChange={(e) => onChange(Number(e.target.value))}
         className="truecard-slider w-full"
         style={{
-          background: `linear-gradient(to right, #2dd4bf 0%, #8b5cf6 ${pct}%, rgba(148,163,184,0.28) ${pct}%)`,
+          background: `linear-gradient(to right, #C2462A 0%, #C2462A ${pct}%, #E3DACF ${pct}%)`,
         }}
       />
       {hint && (
-        <p className="text-xs text-slate-500 dark:text-slate-400">{hint}</p>
+        <p className="text-xs text-[#6B635A] dark:text-white/55">{hint}</p>
       )}
     </div>
   );

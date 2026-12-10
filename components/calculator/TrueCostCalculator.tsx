@@ -25,7 +25,7 @@ import type { BreakdownSlice } from './CostBreakdownChart';
 const CostBreakdownChart = dynamic(() => import('./CostBreakdownChart'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-56 items-center justify-center rounded-xl bg-slate-100/50 text-xs text-slate-400 dark:bg-slate-900/40">
+    <div className="flex h-56 items-center justify-center rounded-2xl bg-[#FBF9F6] text-xs text-[#857B70] dark:bg-white/[0.04]">
       Loading chart…
     </div>
   ),
@@ -57,7 +57,6 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
   const [inputs, setInputs] = useState<TrueCostInput>(country.defaults);
   const [copied, setCopied] = useState(false);
 
-  // Hydrate from URL query params if present
   useEffect(() => {
     const next = { ...country.defaults };
     let changed = false;
@@ -88,24 +87,24 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
   };
 
   const slices: BreakdownSlice[] = [
-    { name: 'Interest', value: result.yearlyInterest, color: '#f43f5e' },
+    { name: 'Interest', value: result.yearlyInterest, color: '#C2462A' },
     {
       name: 'Annual & Joining Fee',
       value: result.yearlyFees.annualFee + result.yearlyFees.joiningFee,
-      color: '#8b5cf6',
+      color: '#16130F',
     },
-    { name: 'Late Fees', value: result.yearlyFees.lateFees, color: '#f59e0b' },
+    { name: 'Late Fees', value: result.yearlyFees.lateFees, color: '#D99A2B' },
     {
       name: 'Forex Markup',
       value: result.yearlyFees.forexMarkup,
-      color: '#2dd4bf',
+      color: '#6B635A',
     },
     {
       name: 'Cash Advance',
       value: result.yearlyFees.cashAdvanceFees,
-      color: '#38bdf8',
+      color: '#E9876C',
     },
-    { name: 'Tax on Fees', value: result.tax, color: '#a855f7' },
+    { name: 'Tax on Fees', value: result.tax, color: '#A39689' },
   ];
 
   const handleCopyLink = async () => {
@@ -159,26 +158,25 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-      {/* Left column: grouped input cards */}
+      {/* Left column: grouped cards */}
       <div className="space-y-6 lg:col-span-7">
-        {/* Card Basics */}
         <Card>
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-5 flex items-center justify-between border-b border-[#ECE5DC] pb-4 dark:border-white/10">
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+              <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
                 1. Card Basics
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-[#6B635A] dark:text-white/60">
                 Membership fees, interest rate, and reward structure
               </p>
             </div>
             <button
               type="button"
               onClick={() => setInputs(country.defaults)}
-              className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E3DACF] bg-[#FBF9F6] px-3 py-1 text-xs font-semibold text-[#6B635A] hover:border-[#C2462A] hover:text-[#16130F] dark:border-white/15 dark:bg-white/5 dark:text-white/70 dark:hover:text-white cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
-              Reset {country.shortName} defaults
+              <RotateCcw className="h-3 w-3" />
+              Reset {country.shortName}
             </button>
           </div>
 
@@ -229,13 +227,12 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
           </div>
         </Card>
 
-        {/* Your Habits */}
         <Card>
-          <div className="mb-4">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <div className="mb-5 border-b border-[#ECE5DC] pb-4 dark:border-white/10">
+            <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
               2. Your Spending Habits
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#6B635A] dark:text-white/60">
               How much you swipe, revolve, travel, and miss due dates
             </p>
           </div>
@@ -286,13 +283,12 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
           </div>
         </Card>
 
-        {/* Fees & Tax */}
         <Card>
-          <div className="mb-4">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">
+          <div className="mb-5 border-b border-[#ECE5DC] pb-4 dark:border-white/10">
+            <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
               3. Hidden Fees &amp; Taxes
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#6B635A] dark:text-white/60">
               Penalty fees, currency conversion markups, and local banking taxes
             </p>
           </div>
@@ -332,163 +328,165 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
         </Card>
       </div>
 
-      {/* Right column: sticky results panel */}
+      {/* Right column: Briku dark-framed sticky results panel */}
       <div className="lg:sticky lg:top-20 lg:col-span-5">
-        <Card glow={isNetGain ? 'teal' : 'violet'} className="space-y-5">
-          {/* Verdict Banner */}
-          <div
-            className={`rounded-xl border px-4 py-3 ${
-              isNetGain
-                ? 'border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300'
-                : 'border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300'
-            }`}
-          >
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
-              {isNetGain ? (
-                <TrendingUp className="h-4 w-4" />
-              ) : (
-                <TrendingDown className="h-4 w-4" />
-              )}
-              <span>{result.verdict.label}</span>
+        <div className="rounded-[28px] bg-[#16130F] p-2 shadow-xl shadow-black/10">
+          <div className="space-y-5 rounded-[22px] bg-[#FBF9F6] p-5 text-[#16130F] sm:p-6 dark:bg-[#1E1A15] dark:text-[#F4F1EC]">
+            {/* Verdict Banner */}
+            <div
+              className={`rounded-2xl border px-4 py-3.5 ${
+                isNetGain
+                  ? 'border-[#D99A2B]/40 bg-[#F3E2BF]/60 text-[#7A4F0E] dark:bg-[#D99A2B]/15 dark:text-[#F3E2BF]'
+                  : 'border-[#C2462A]/25 bg-[#C2462A]/10 text-[#C2462A] dark:text-[#E9876C]'
+              }`}
+            >
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
+                {isNetGain ? (
+                  <TrendingUp className="h-4 w-4" />
+                ) : (
+                  <TrendingDown className="h-4 w-4" />
+                )}
+                <span>{result.verdict.label}</span>
+              </div>
+              <p className="mt-1 font-display text-xl font-semibold tracking-tight text-[#16130F] dark:text-white">
+                {verdictHeadline}
+              </p>
             </div>
-            <p className="mt-1 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-              {verdictHeadline}
+
+            {/* Primary KPI Grid */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="rounded-2xl border border-[#ECE5DC] bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.04]">
+                <p className="text-xs text-[#6B635A] dark:text-white/60">
+                  Gross Cost (Interest + Fees)
+                </p>
+                <p className="mt-1 font-display text-xl font-semibold text-[#16130F] dark:text-white">
+                  <AnimatedNumber
+                    value={result.totalYearlyCost}
+                    formatter={(n) => fmt(n)}
+                  />
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#ECE5DC] bg-white p-3.5 dark:border-white/10 dark:bg-white/[0.04]">
+                <p className="text-xs text-[#6B635A] dark:text-white/60">
+                  Rewards Value
+                </p>
+                <p className="mt-1 font-display text-xl font-semibold text-[#7A4F0E] dark:text-[#F3E2BF]">
+                  <AnimatedNumber
+                    value={result.rewardsValue}
+                    formatter={(n) => fmt(n)}
+                  />
+                </p>
+              </div>
+            </div>
+
+            {/* Rewards vs Fees Bar */}
+            <div className="space-y-2.5 rounded-2xl border border-[#ECE5DC] bg-white p-4 dark:border-white/10 dark:bg-white/[0.04]">
+              <div className="flex items-center justify-between text-xs font-medium">
+                <span className="text-[#3E3730] dark:text-white/75">
+                  Interest, Fees &amp; Tax
+                </span>
+                <span className="font-semibold tabular-nums text-[#C2462A] dark:text-[#E9876C]">
+                  {fmt(result.totalYearlyCost)}
+                </span>
+              </div>
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#ECE5DC] dark:bg-white/10">
+                <div
+                  className="h-full rounded-full bg-[#C2462A] transition-all duration-300"
+                  style={{ width: `${costBarPct}%` }}
+                />
+              </div>
+
+              <div className="flex items-center justify-between pt-1 text-xs font-medium">
+                <span className="text-[#3E3730] dark:text-white/75">
+                  Estimated Rewards
+                </span>
+                <span className="font-semibold tabular-nums text-[#7A4F0E] dark:text-[#F3E2BF]">
+                  {fmt(result.rewardsValue)}
+                </span>
+              </div>
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#ECE5DC] dark:bg-white/10">
+                <div
+                  className="h-full rounded-full bg-[#D99A2B] transition-all duration-300"
+                  style={{ width: `${rewardBarPct}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Cost Breakdown Donut Chart */}
+            <div>
+              <div className="mb-1 flex items-center justify-between">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#857B70]">
+                  Annual Cost Breakdown
+                </h3>
+                <span className="text-xs font-medium tabular-nums text-[#6B635A] dark:text-white/60">
+                  {result.costAsPctOfSpend}% of spend
+                </span>
+              </div>
+              <CostBreakdownChart
+                slices={slices}
+                locale={country.currency.locale}
+                currencyCode={country.currency.code}
+              />
+              <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+                {slices
+                  .filter((s) => s.value > 0)
+                  .map((s) => (
+                    <div
+                      key={s.name}
+                      className="flex items-center justify-between gap-2"
+                    >
+                      <span className="flex items-center gap-1.5 text-[#5E554C] dark:text-white/75">
+                        <span
+                          className="h-2.5 w-2.5 rounded-full"
+                          style={{ backgroundColor: s.color }}
+                        />
+                        {s.name}
+                      </span>
+                      <span className="font-semibold tabular-nums text-[#16130F] dark:text-white">
+                        {fmt(s.value)}
+                      </span>
+                    </div>
+                  ))}
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-wrap gap-2 pt-1">
+              <Button
+                variant="outline"
+                size="sm"
+                className="flex-1"
+                onClick={handleCopyLink}
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#C2462A]" />
+                    Link Copied
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    Copy Share Link
+                  </>
+                )}
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                className="flex-1"
+                onClick={handleDownloadCsv}
+              >
+                <Download className="h-3.5 w-3.5" />
+                Export CSV
+              </Button>
+            </div>
+
+            <p className="flex items-center gap-1.5 text-[11px] text-[#857B70]">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#C2462A]" />
+              Calculated 100% in your browser. Nothing is uploaded.
             </p>
           </div>
-
-          {/* Primary KPI Grid */}
-          <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-xl border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/50">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Gross Cost (Interest + Fees)
-              </p>
-              <p className="mt-1 text-xl font-bold text-slate-900 dark:text-white">
-                <AnimatedNumber
-                  value={result.totalYearlyCost}
-                  formatter={(n) => fmt(n)}
-                />
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200/70 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-950/50">
-              <p className="text-xs text-slate-500 dark:text-slate-400">
-                Rewards Value
-              </p>
-              <p className="mt-1 text-xl font-bold text-teal-600 dark:text-teal-400">
-                <AnimatedNumber
-                  value={result.rewardsValue}
-                  formatter={(n) => fmt(n)}
-                />
-              </p>
-            </div>
-          </div>
-
-          {/* Rewards vs Fees Bar */}
-          <div className="space-y-2.5 rounded-xl border border-slate-200/70 bg-slate-50/60 p-4 dark:border-slate-800 dark:bg-slate-950/40">
-            <div className="flex items-center justify-between text-xs font-medium">
-              <span className="text-slate-600 dark:text-slate-300">
-                Interest, Fees &amp; Tax
-              </span>
-              <span className="font-semibold tabular-nums text-rose-500">
-                {fmt(result.totalYearlyCost)}
-              </span>
-            </div>
-            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-rose-500 to-violet-500 transition-all duration-300"
-                style={{ width: `${costBarPct}%` }}
-              />
-            </div>
-
-            <div className="flex items-center justify-between pt-1 text-xs font-medium">
-              <span className="text-slate-600 dark:text-slate-300">
-                Estimated Rewards
-              </span>
-              <span className="font-semibold tabular-nums text-teal-500">
-                {fmt(result.rewardsValue)}
-              </span>
-            </div>
-            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-              <div
-                className="h-full rounded-full bg-gradient-to-r from-teal-400 to-emerald-500 transition-all duration-300"
-                style={{ width: `${rewardBarPct}%` }}
-              />
-            </div>
-          </div>
-
-          {/* Cost Breakdown Donut Chart */}
-          <div>
-            <div className="mb-1 flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Annual Cost Breakdown
-              </h3>
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                {result.costAsPctOfSpend}% of spend
-              </span>
-            </div>
-            <CostBreakdownChart
-              slices={slices}
-              locale={country.currency.locale}
-              currencyCode={country.currency.code}
-            />
-            <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
-              {slices
-                .filter((s) => s.value > 0)
-                .map((s) => (
-                  <div
-                    key={s.name}
-                    className="flex items-center justify-between gap-2"
-                  >
-                    <span className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">
-                      <span
-                        className="h-2.5 w-2.5 rounded-full"
-                        style={{ backgroundColor: s.color }}
-                      />
-                      {s.name}
-                    </span>
-                    <span className="font-semibold tabular-nums text-slate-900 dark:text-white">
-                      {fmt(s.value)}
-                    </span>
-                  </div>
-                ))}
-            </div>
-          </div>
-
-          {/* Actions: Share URL & Download CSV */}
-          <div className="flex flex-wrap gap-2 pt-2">
-            <Button
-              variant="secondary"
-              size="sm"
-              className="flex-1"
-              onClick={handleCopyLink}
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-teal-400" />
-                  Link Copied
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" />
-                  Copy Share Link
-                </>
-              )}
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              className="flex-1"
-              onClick={handleDownloadCsv}
-            >
-              <Download className="h-3.5 w-3.5" />
-              Export CSV
-            </Button>
-          </div>
-
-          <p className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-teal-400" />
-            Calculated 100% in your browser. Nothing is uploaded.
-          </p>
-        </Card>
+        </div>
       </div>
     </div>
   );
