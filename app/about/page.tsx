@@ -46,7 +46,10 @@ export default function AboutPage() {
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             <li>
               <strong>Yearly Interest:</strong> Average Monthly Carried Balance
-              × (APR ÷ 100)
+              × (APR ÷ 100). When “I pay only the minimum (estimate)” is
+              enabled, we add an approximate new-purchase interest charge of
+              (Monthly Spend × 0.5) × (APR ÷ 100) to model losing the
+              interest-free grace period.
             </li>
             <li>
               <strong>Itemised Yearly Fees:</strong> Annual Fee + Joining Fee +

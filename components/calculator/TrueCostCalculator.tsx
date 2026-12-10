@@ -295,12 +295,12 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
               />
               <div>
                 <span className="block text-sm font-semibold text-[#16130F] dark:text-white">
-                  I pay only the minimum
+                  I pay only the minimum (estimate)
                 </span>
                 <span className="block text-xs text-[#6B635A] dark:text-white/60">
                   Paying only the minimum forfeits your interest-free grace
-                  period and charges interest on new purchases from the
-                  transaction date.
+                  period and approximates extra interest on new purchases
+                  (~half a month’s spend × APR).
                 </span>
               </div>
             </label>
