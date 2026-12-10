@@ -1,0 +1,92 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { Card } from '@/components/ui/Card';
+import { LAST_UPDATED } from '@/lib/seo';
+
+export const metadata: Metadata = {
+  title: 'About TrueCard & Calculation Methodology',
+  description:
+    'Learn how TrueCard calculates credit card true annual cost, revolving interest, fees, taxes, and payoff schedules using regulator-verified benchmarks.',
+  alternates: { canonical: '/about' },
+};
+
+export default function AboutPage() {
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+      <Breadcrumbs items={[{ label: 'About & Methodology' }]} />
+
+      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        About TrueCard &amp; Our Methodology
+      </h1>
+      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+        Last updated: {LAST_UPDATED}
+      </p>
+
+      <div className="mt-8 space-y-6">
+        <Card>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            Why We Built TrueCard
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Credit card marketing focuses on headline cash-back percentages and
+            welcome bonuses, while burying annual fees, late penalties, foreign
+            currency markups, cash advance fees, and regional taxes like India’s
+            18% GST or the UAE’s 5% VAT. TrueCard exists to give cardholders an
+            honest, transparent, and private way to calculate whether a card
+            actually saves or costs them money.
+          </p>
+        </Card>
+
+        <Card>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            Core Formulas
+          </h2>
+          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            <li>
+              <strong>Yearly Interest:</strong> Average Monthly Carried Balance
+              × (APR ÷ 100)
+            </li>
+            <li>
+              <strong>Itemised Yearly Fees:</strong> Annual Fee + Joining Fee +
+              (Late Fee × Late Count) + (Foreign Spend × Forex Markup %) + (Cash
+              Advance × Cash Advance Fee %)
+            </li>
+            <li>
+              <strong>Tax on Fees:</strong> Total Yearly Fees × (Tax Rate ÷ 100)
+            </li>
+            <li>
+              <strong>Real-World Rewards Value:</strong> (Monthly Spend × 12) ×
+              (Rewards % ÷ 100) × Value Factor
+            </li>
+            <li>
+              <strong>Net Yearly Cost:</strong> (Yearly Interest + Yearly Fees +
+              Tax) − Rewards Value
+            </li>
+          </ul>
+        </Card>
+
+        <Card>
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            Editorial Independence &amp; Sources
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            TrueCard does not accept payment from banks to alter calculator
+            results. Country defaults are sourced from official consumer
+            protection agencies and central banks including the CFPB (US), FCA &amp;
+            Bank of England (UK), FCAC (Canada), ASIC MoneySmart &amp; RBA
+            (Australia), RBI (India), and CBUAE (UAE).
+          </p>
+          <div className="mt-4 flex gap-4 text-sm font-semibold text-teal-600 dark:text-teal-400">
+            <Link href="/calculator" className="hover:underline">
+              Open True Cost Calculator →
+            </Link>
+            <Link href="/payoff" className="hover:underline">
+              Open Payoff Calculator →
+            </Link>
+          </div>
+        </Card>
+      </div>
+    </div>
+  );
+}

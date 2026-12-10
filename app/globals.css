@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #f4f7fb;
+  --bg-secondary: #ffffff;
+  --text-primary: #0b1220;
+  --text-secondary: #475569;
+  --glass-bg: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --accent-teal: #0d9488;
+  --accent-violet: #7c3aed;
+}
+
+.dark {
+  --bg-primary: #060b18;
+  --bg-secondary: #0c1428;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --glass-bg: rgba(15, 23, 42, 0.62);
+  --glass-border: rgba(148, 163, 184, 0.14);
+  --accent-teal: #2dd4bf;
+  --accent-violet: #a78bfa;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+/* Subtle fintech gradient mesh */
+.fintech-mesh {
+  background-image:
+    radial-gradient(at 15% 10%, rgba(45, 212, 191, 0.12) 0px, transparent 48%),
+    radial-gradient(at 85% 15%, rgba(167, 139, 250, 0.14) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(56, 189, 248, 0.08) 0px, transparent 55%);
+}
+
+.dark .fintech-mesh {
+  background-image:
+    radial-gradient(at 15% 10%, rgba(45, 212, 191, 0.15) 0px, transparent 48%),
+    radial-gradient(at 85% 15%, rgba(139, 92, 246, 0.18) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(14, 165, 233, 0.1) 0px, transparent 55%);
+}
+
+/* Custom range slider styling */
+input[type="range"].truecard-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].truecard-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #2dd4bf, #8b5cf6);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.5);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+input[type="range"].truecard-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 0 18px rgba(45, 212, 191, 0.75);
+}
+
+input[type="range"].truecard-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #2dd4bf, #8b5cf6);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 12px rgba(45, 212, 191, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
