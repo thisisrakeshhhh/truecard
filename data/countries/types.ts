@@ -2,12 +2,12 @@ import type { TrueCostInput } from '@/lib/calc';
 
 export type CountryCode = 'us' | 'uk' | 'ca' | 'au' | 'in' | 'ae';
 
-export interface VerifiedBenchmark {
+export interface MarketBenchmark {
   label: string;
   value: string;
   note: string;
   sourceName: string;
-  sourceUrl: string;
+  sourceUrl?: string;
   lastUpdated: string;
 }
 
@@ -27,6 +27,7 @@ export interface CountryConfig {
   name: string;
   shortName: string;
   badge: string;
+  disclosureDocument: string;
   currency: {
     code: string;
     symbol: string;
@@ -49,13 +50,12 @@ export interface CountryConfig {
     balanceMax: number;
     paymentMax: number;
   };
-  verifiedBenchmarks: VerifiedBenchmark[];
+  marketBenchmarks: MarketBenchmark[];
   localRules: LocalRule[];
   faqs: CountryFaq[];
   seo: {
     title: string;
     description: string;
-    keywords: string[];
   };
   lastUpdated: string;
 }

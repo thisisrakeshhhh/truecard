@@ -18,7 +18,10 @@ export const metadata: Metadata = {
   description:
     'Calculate what your credit card actually costs per year after revolving APR interest, annual fees, late fees, foreign exchange markup, and rewards.',
   alternates: {
-    canonical: '/calculator',
+    canonical: `${SITE_URL}/calculator`,
+  },
+  openGraph: {
+    url: `${SITE_URL}/calculator`,
   },
 };
 

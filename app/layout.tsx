@@ -31,6 +31,10 @@ export const metadata: Metadata = {
     type: 'website',
     siteName: 'TrueCard',
     locale: 'en_US',
+    url: SITE_URL,
+  },
+  twitter: {
+    card: 'summary_large_image',
   },
   robots: {
     index: true,

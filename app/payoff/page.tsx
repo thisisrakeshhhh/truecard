@@ -17,7 +17,10 @@ export const metadata: Metadata = {
   description:
     'Simulate month-by-month credit card payoff, view your balance-over-time curve, and see exactly how much interest an extra monthly payment saves you.',
   alternates: {
-    canonical: '/payoff',
+    canonical: `${SITE_URL}/payoff`,
+  },
+  openGraph: {
+    url: `${SITE_URL}/payoff`,
   },
 };
 

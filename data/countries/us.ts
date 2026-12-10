@@ -6,6 +6,7 @@ export const US_CONFIG: CountryConfig = {
   name: 'United States',
   shortName: 'US',
   badge: 'US',
+  disclosureDocument: 'Schumer Box and cardholder agreement',
   currency: {
     code: 'USD',
     symbol: '$',
@@ -24,6 +25,8 @@ export const US_CONFIG: CountryConfig = {
     cashAdvanceAmount: 0,
     cashAdvanceFeePct: 5.0,
     taxPct: 0,
+    taxAppliesToInterest: false,
+    payOnlyMinimum: false,
     rewardsPct: 1.5,
     rewardsValueFactor: 1.0,
   },
@@ -43,7 +46,7 @@ export const US_CONFIG: CountryConfig = {
     balanceMax: 50000,
     paymentMax: 3000,
   },
-  verifiedBenchmarks: [
+  marketBenchmarks: [
     {
       label: 'Typical US Credit Card APR',
       value: '21% – 25%+',
@@ -125,12 +128,6 @@ export const US_CONFIG: CountryConfig = {
     title: 'US Credit Card True Cost Calculator (2026) | Hidden Fees & APR',
     description:
       'Calculate the real yearly cost of your US credit card after 22%+ APR interest, $32 late fees, 3% foreign transaction fees, and cash-back rewards.',
-    keywords: [
-      'US credit card true cost calculator',
-      'credit card hidden fees calculator USA',
-      'is annual fee worth it calculator',
-      'credit card interest and fees calculator',
-    ],
   },
   lastUpdated: 'December 9, 2026',
 };

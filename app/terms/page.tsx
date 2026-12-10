@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
-import { LAST_UPDATED } from '@/lib/seo';
+import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Terms of Use — TrueCard',
   description:
     'Terms of use governing access to TrueCard’s free credit card true cost and payoff calculators.',
-  alternates: { canonical: '/terms' },
+  alternates: { canonical: `${SITE_URL}/terms` },
+  openGraph: { url: `${SITE_URL}/terms` },
 };
 
 export default function TermsPage() {
@@ -28,9 +29,8 @@ export default function TermsPage() {
           guides for personal, non-commercial educational purposes only.
         </p>
         <p>
-          While we verify benchmark data against official regulator reports,
-          credit card terms change frequently. TrueCard makes no warranties
-          regarding the completeness or accuracy of third-party bank terms and
+          While we monitor typical market ranges from public sources, credit
+          card terms change frequently. TrueCard makes no warranties regarding the completeness or accuracy of third-party bank terms and
           is not liable for financial decisions made using these estimates.
         </p>
       </Card>

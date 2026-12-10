@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
-import { LAST_UPDATED } from '@/lib/seo';
+import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Financial Disclaimer — TrueCard',
   description:
     'Important financial disclaimer for TrueCard credit card cost and debt payoff calculators.',
-  alternates: { canonical: '/disclaimer' },
+  alternates: { canonical: `${SITE_URL}/disclaimer` },
+  openGraph: { url: `${SITE_URL}/disclaimer` },
 };
 
 export default function DisclaimerPage() {

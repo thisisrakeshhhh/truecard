@@ -33,9 +33,11 @@ export async function generateMetadata({
   return {
     title: country.seo.title,
     description: country.seo.description,
-    keywords: country.seo.keywords,
     alternates: {
-      canonical: `/${country.slug}`,
+      canonical: `${SITE_URL}/${country.slug}`,
+    },
+    openGraph: {
+      url: `${SITE_URL}/${country.slug}`,
     },
   };
 }
@@ -85,7 +87,7 @@ export default async function CountryPage({
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[#6B635A] sm:text-base dark:text-white/70">
             Pre-loaded with {country.shortName} currency ({country.currency.symbol}
-            ), verified market fee defaults, and local tax &amp; banking rules.
+            ), typical market ranges, and local tax &amp; banking rules.
           </p>
         </div>
 
@@ -112,20 +114,20 @@ export default async function CountryPage({
         <AdSlot variant="leaderboard" />
       </div>
 
-      {/* Verified Official Benchmarks */}
+      {/* Typical Market Ranges */}
       <section className="space-y-4">
         <div>
           <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#16130F] dark:text-white">
-            Verified {country.name} Fee &amp; APR Benchmarks
+            Typical {country.name} Fee &amp; APR Ranges
           </h2>
           <p className="mt-1 text-sm text-[#6B635A] dark:text-white/65">
-            Every default figure is anchored to official regulator and central
-            bank publications.
+            Default inputs reflect typical market ranges for {country.name}{' '}
+            cards.
           </p>
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
-          {country.verifiedBenchmarks.map((b) => (
+          {country.marketBenchmarks.map((b) => (
             <Card key={b.label} className="flex flex-col justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#857B70]">
@@ -139,15 +141,21 @@ export default async function CountryPage({
                 </p>
               </div>
               <div className="mt-4 border-t border-[#ECE5DC] pt-3 text-[11px] text-[#857B70] dark:border-white/10">
-                <a
-                  href={b.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#16130F] hover:text-[#C2462A] hover:underline dark:text-white dark:hover:text-[#E9876C]"
-                >
-                  {b.sourceName}
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+                {b.sourceUrl ? (
+                  <a
+                    href={b.sourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-[#16130F] hover:text-[#C2462A] hover:underline dark:text-white dark:hover:text-[#E9876C]"
+                  >
+                    {b.sourceName}
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                ) : (
+                  <span className="font-semibold text-[#16130F] dark:text-white">
+                    {b.sourceName}
+                  </span>
+                )}
                 <p className="mt-1">Last updated: {b.lastUpdated}</p>
               </div>
             </Card>
@@ -186,9 +194,9 @@ export default async function CountryPage({
         <strong className="font-semibold text-[#16130F] dark:text-white">
           Disclaimer:
         </strong>{' '}
-        Figures shown for {country.name} reflect typical market ranges and
-        regulator benchmarks as of {country.lastUpdated}. Always check your
-        issuer’s Key Facts Statement or Schumer Box for exact terms.
+        Figures shown for {country.name} reflect typical market ranges as of{' '}
+        {country.lastUpdated}. Always check your issuer’s{' '}
+        {country.disclosureDocument} for exact terms.
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ export const AE_CONFIG: CountryConfig = {
   name: 'United Arab Emirates',
   shortName: 'UAE',
   badge: 'UAE',
+  disclosureDocument: 'Key Facts Statement and terms',
   currency: {
     code: 'AED',
     symbol: 'AED ',
@@ -24,6 +25,8 @@ export const AE_CONFIG: CountryConfig = {
     cashAdvanceAmount: 0,
     cashAdvanceFeePct: 3.0,
     taxPct: 5,
+    taxAppliesToInterest: false,
+    payOnlyMinimum: false,
     rewardsPct: 1.5,
     rewardsValueFactor: 1.0,
   },
@@ -43,13 +46,12 @@ export const AE_CONFIG: CountryConfig = {
     balanceMax: 200000,
     paymentMax: 15000,
   },
-  verifiedBenchmarks: [
+  marketBenchmarks: [
     {
       label: 'CBUAE Capped Late Payment Fee',
       value: 'Max AED 230',
       note: 'The Central Bank of the UAE caps retail credit card late payment fees at AED 230 (exclusive of 5% VAT).',
       sourceName: 'Central Bank of the UAE (CBUAE)',
-      sourceUrl: 'https://www.centralbank.ae/',
       lastUpdated: 'December 2026',
     },
     {
@@ -57,7 +59,6 @@ export const AE_CONFIG: CountryConfig = {
       value: '3.19% – 3.5% / mo',
       note: 'Quoted monthly in the UAE, translating to roughly 38%–42% annualized APR on revolving balances.',
       sourceName: 'UAE Banking Key Facts Statements',
-      sourceUrl: 'https://www.centralbank.ae/',
       lastUpdated: 'December 2026',
     },
     {
@@ -65,7 +66,6 @@ export const AE_CONFIG: CountryConfig = {
       value: '5% VAT',
       note: 'Standard 5% VAT applies to annual fees, late fees, and foreign transaction fees (exclusive of CBUAE caps).',
       sourceName: 'UAE Federal Tax Authority',
-      sourceUrl: 'https://tax.gov.ae/',
       lastUpdated: 'December 2026',
     },
   ],
@@ -122,12 +122,6 @@ export const AE_CONFIG: CountryConfig = {
     title: 'UAE Credit Card True Cost Calculator (2026) | AED 230 Cap & 5% VAT',
     description:
       'Calculate the true annual cost of your UAE credit card in AED after 39.9% APR, AED 230 late fee cap, 5% VAT on fees, and 3% foreign spend markup.',
-    keywords: [
-      'UAE credit card true cost calculator',
-      'UAE credit card late fee AED 230 VAT',
-      'credit card interest calculator Dubai UAE',
-      'UAE credit card payoff calculator',
-    ],
   },
   lastUpdated: 'December 9, 2026',
 };

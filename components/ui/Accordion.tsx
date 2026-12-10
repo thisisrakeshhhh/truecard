@@ -36,11 +36,17 @@ export function Accordion({ items }: AccordionProps) {
                 <Plus className="h-4 w-4" />
               </span>
             </button>
-            {isOpen && (
-              <div className="pb-5 pr-10 text-sm leading-relaxed text-[#6B635A] dark:text-white/70">
+            <div
+              className={`grid transition-all duration-200 ${
+                isOpen
+                  ? 'grid-rows-[1fr] pb-5 opacity-100'
+                  : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="overflow-hidden pr-10 text-sm leading-relaxed text-[#6B635A] dark:text-white/70">
                 {item.answer}
               </div>
-            )}
+            </div>
           </div>
         );
       })}

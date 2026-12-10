@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
-import { LAST_UPDATED } from '@/lib/seo';
+import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — TrueCard',
   description:
     'TrueCard runs all credit card calculations locally in your browser. Read how we handle privacy, URL sharing, and advertising cookies.',
-  alternates: { canonical: '/privacy-policy' },
+  alternates: { canonical: `${SITE_URL}/privacy-policy` },
+  openGraph: { url: `${SITE_URL}/privacy-policy` },
 };
 
 export default function PrivacyPolicyPage() {

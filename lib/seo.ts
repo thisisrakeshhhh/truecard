@@ -1,5 +1,7 @@
-export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://truecard.app';
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  'https://truecard.thisisrakesh21.workers.dev'
+).replace(/\/+$/, '');
 
 export const LAST_UPDATED = 'December 9, 2026';
 export const LAST_UPDATED_ISO = '2026-12-09';

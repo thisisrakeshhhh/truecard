@@ -18,7 +18,10 @@ export const metadata: Metadata = {
   description:
     'Free credit card true cost & payoff calculator. Expose hidden interest, late fees, foreign exchange markups, and taxes across US, UK, Canada, Australia, India, and UAE.',
   alternates: {
-    canonical: '/',
+    canonical: `${SITE_URL}/`,
+  },
+  openGraph: {
+    url: `${SITE_URL}/`,
   },
 };
 
@@ -68,7 +71,7 @@ const howSteps = [
   {
     step: '01',
     title: 'Pick your country',
-    body: 'Start with verified local defaults for US, UK, Canada, Australia, India, or UAE.',
+    body: 'Start with typical market ranges for US, UK, Canada, Australia, India, or UAE.',
   },
   {
     step: '02',
@@ -112,7 +115,7 @@ export default function HomePage() {
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
             <p className="text-sm font-medium text-white/60">
-              100% browser math • Regulator-verified • Last updated {LAST_UPDATED}
+              100% browser math • Typical market ranges • Last updated {LAST_UPDATED}
             </p>
 
             <h1 className="font-display text-[2.3rem] font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.75rem]">
@@ -258,8 +261,8 @@ export default function HomePage() {
               Country Editions
             </h2>
             <p className="mt-2 text-sm text-[#6B635A] dark:text-white/65">
-              Pre-configured with local currency, tax rules, and verified market
-              fee defaults.
+              Pre-configured with local currency, tax rules, and typical market
+              ranges.
             </p>
           </div>
           <Link

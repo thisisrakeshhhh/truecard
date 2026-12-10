@@ -6,6 +6,7 @@ export const IN_CONFIG: CountryConfig = {
   name: 'India',
   shortName: 'India',
   badge: 'IN',
+  disclosureDocument: 'MITC / Key Fact Statement',
   currency: {
     code: 'INR',
     symbol: '₹',
@@ -24,6 +25,8 @@ export const IN_CONFIG: CountryConfig = {
     cashAdvanceAmount: 0,
     cashAdvanceFeePct: 2.5,
     taxPct: 18,
+    taxAppliesToInterest: true,
+    payOnlyMinimum: false,
     rewardsPct: 1.5,
     rewardsValueFactor: 0.75,
   },
@@ -43,13 +46,12 @@ export const IN_CONFIG: CountryConfig = {
     balanceMax: 1000000,
     paymentMax: 60000,
   },
-  verifiedBenchmarks: [
+  marketBenchmarks: [
     {
       label: 'Typical Indian Card APR',
       value: '35% – 45% p.a.',
       note: 'Finance charges typically run 3.0%–3.75% per month (~36%–45% annualized) on revolving balances.',
       sourceName: 'RBI Master Direction on Credit Cards',
-      sourceUrl: 'https://www.rbi.org.in/',
       lastUpdated: 'December 2026',
     },
     {
@@ -57,7 +59,6 @@ export const IN_CONFIG: CountryConfig = {
       value: '18% GST',
       note: '18% Goods and Services Tax applies to annual fees, late fees, forex markup, cash advance fees, and interest.',
       sourceName: 'CBIC GST Tariff & Banking Notifications',
-      sourceUrl: 'https://www.cbic.gov.in/',
       lastUpdated: 'December 2026',
     },
     {
@@ -65,7 +66,6 @@ export const IN_CONFIG: CountryConfig = {
       value: '₹100 – ₹1,300+',
       note: 'Under RBI rules, late fees only apply if payment is overdue by more than 3 days, based on the unpaid balance slab.',
       sourceName: 'RBI Credit Card Master Direction',
-      sourceUrl: 'https://www.rbi.org.in/',
       lastUpdated: 'December 2026',
     },
   ],
@@ -121,13 +121,7 @@ export const IN_CONFIG: CountryConfig = {
   seo: {
     title: 'India Credit Card True Cost Calculator (2026) | 18% GST & APR',
     description:
-      'Calculate the real annual cost of your Indian credit card including 18% GST on fees, 42% APR revolving interest, 3.5% forex markup, and reward points.',
-    keywords: [
-      'India credit card true cost calculator',
-      'credit card 18% GST calculator India',
-      'credit card forex markup GST calculator',
-      'credit card minimum due trap India',
-    ],
+      'Calculate the real annual cost of your Indian credit card including 18% GST on fees and interest, 42% APR revolving interest, 3.5% forex markup, and reward points.',
   },
   lastUpdated: 'December 9, 2026',
 };

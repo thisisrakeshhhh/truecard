@@ -91,4 +91,35 @@ describe('calculateTrueCost', () => {
     expect(result.costAsPctOfSpend).toBe(0);
     expect(result.verdict.status).toBe('high_cost');
   });
+
+  it('taxes interest when taxAppliesToInterest is true and charges interest on new purchases when payOnlyMinimum is true', () => {
+    const result = calculateTrueCost({
+      monthlySpend: 20000,
+      annualFee: 1000,
+      joiningFee: 0,
+      apr: 42,
+      carriedBalance: 10000,
+      lateFeeAmount: 0,
+      lateCountPerYear: 0,
+      foreignSpendPerYear: 0,
+      forexMarkupPct: 0,
+      cashAdvanceAmount: 0,
+      cashAdvanceFeePct: 0,
+      taxPct: 18,
+      taxAppliesToInterest: true,
+      payOnlyMinimum: true,
+      rewardsPct: 1,
+      rewardsValueFactor: 1,
+    });
+
+    // revolvingInterest = 10000 * 0.42 = 4200
+    // newPurchaseInterest = (20000 * 0.5) * 0.42 = 4200
+    // yearlyInterest = 8400; totalFees = 1000; taxableBase = 9400
+    // tax (18% GST) = 9400 * 0.18 = 1692
+    expect(result.revolvingInterest).toBe(4200);
+    expect(result.newPurchaseInterest).toBe(4200);
+    expect(result.yearlyInterest).toBe(8400);
+    expect(result.tax).toBe(1692);
+    expect(result.totalYearlyCost).toBe(11092);
+  });
 });

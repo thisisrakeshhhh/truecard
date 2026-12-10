@@ -21,8 +21,12 @@ export interface TrueCostInput {
   cashAdvanceAmount: number;
   /** Cash advance fee in % (e.g. 2.5 for 2.5%) */
   cashAdvanceFeePct: number;
-  /** Tax rate on card fees in % (e.g. 18 for 18% GST) */
+  /** Tax rate on card fees (and interest if taxAppliesToInterest is true) in % */
   taxPct: number;
+  /** Whether tax (e.g. India 18% GST) also applies to interest charges */
+  taxAppliesToInterest?: boolean;
+  /** Whether user pays only the minimum due (loses grace period on new purchases) */
+  payOnlyMinimum?: boolean;
   /** Rewards / cashback earn rate in % of spend (e.g. 1.5 for 1.5%) */
   rewardsPct: number;
   /** Multiplier for real-world value of rewards (e.g. 1.0 = face value, 0.5 = half value) */
@@ -52,6 +56,8 @@ export interface TrueCostVerdict {
 
 export interface TrueCostResult {
   yearlySpend: number;
+  revolvingInterest: number;
+  newPurchaseInterest: number;
   yearlyInterest: number;
   yearlyFees: ItemisedYearlyFees;
   tax: number;
@@ -99,7 +105,8 @@ function classifyVerdict(
 
 /**
  * Calculate the true annual cost of owning and using a credit card,
- * accounting for revolving interest, all itemised fees, taxes on fees,
+ * accounting for revolving interest, optional loss-of-grace-period interest
+ * on new purchases, all itemised fees, taxes (on fees and optionally interest),
  * and the real-world value of earned rewards.
  */
 export function calculateTrueCost(input: TrueCostInput): TrueCostResult {
@@ -115,11 +122,19 @@ export function calculateTrueCost(input: TrueCostInput): TrueCostResult {
   const cashAdvanceAmount = nonNegative(input.cashAdvanceAmount);
   const cashAdvanceFeePct = nonNegative(input.cashAdvanceFeePct);
   const taxPct = nonNegative(input.taxPct);
+  const taxAppliesToInterest = Boolean(input.taxAppliesToInterest);
+  const payOnlyMinimum = Boolean(input.payOnlyMinimum);
   const rewardsPct = nonNegative(input.rewardsPct);
   const rewardsValueFactor = nonNegative(input.rewardsValueFactor);
 
   const yearlySpend = round2(monthlySpend * 12);
-  const yearlyInterest = round2(carriedBalance * (apr / 100));
+  const revolvingInterest = round2(carriedBalance * (apr / 100));
+  // When paying only the minimum, new purchases lose their grace period and
+  // carry an average daily balance of roughly half a month's spend across the year.
+  const newPurchaseInterest = payOnlyMinimum
+    ? round2(monthlySpend * 0.5 * (apr / 100))
+    : 0;
+  const yearlyInterest = round2(revolvingInterest + newPurchaseInterest);
 
   const lateFees = round2(lateFeeAmount * lateCountPerYear);
   const forexMarkup = round2(foreignSpendPerYear * (forexMarkupPct / 100));
@@ -137,7 +152,10 @@ export function calculateTrueCost(input: TrueCostInput): TrueCostResult {
     total: totalFees,
   };
 
-  const tax = round2(totalFees * (taxPct / 100));
+  const taxableBase = taxAppliesToInterest
+    ? round2(totalFees + yearlyInterest)
+    : totalFees;
+  const tax = round2(taxableBase * (taxPct / 100));
   const rewardsValue = round2(
     yearlySpend * (rewardsPct / 100) * rewardsValueFactor,
   );
@@ -152,6 +170,8 @@ export function calculateTrueCost(input: TrueCostInput): TrueCostResult {
 
   return {
     yearlySpend,
+    revolvingInterest,
+    newPurchaseInterest,
     yearlyInterest,
     yearlyFees,
     tax,

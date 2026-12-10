@@ -6,6 +6,7 @@ export const AU_CONFIG: CountryConfig = {
   name: 'Australia',
   shortName: 'Australia',
   badge: 'AU',
+  disclosureDocument: 'Key Facts Sheet and terms',
   currency: {
     code: 'AUD',
     symbol: 'A$',
@@ -24,6 +25,8 @@ export const AU_CONFIG: CountryConfig = {
     cashAdvanceAmount: 0,
     cashAdvanceFeePct: 3.0,
     taxPct: 0,
+    taxAppliesToInterest: false,
+    payOnlyMinimum: false,
     rewardsPct: 1.0,
     rewardsValueFactor: 0.85,
   },
@@ -43,7 +46,7 @@ export const AU_CONFIG: CountryConfig = {
     balanceMax: 50000,
     paymentMax: 3000,
   },
-  verifiedBenchmarks: [
+  marketBenchmarks: [
     {
       label: 'Average Australian Purchase Rate',
       value: '18% – 20%+',
@@ -122,12 +125,6 @@ export const AU_CONFIG: CountryConfig = {
     title: 'Australia Credit Card True Cost Calculator (2026) | Fees & APR',
     description:
       'Calculate the real yearly cost of your Australian credit card after 19.5% p.a. interest, 3% international fees, late fees, and rewards.',
-    keywords: [
-      'Australia credit card true cost calculator',
-      'credit card international fee calculator Australia',
-      'credit card payoff calculator Australia',
-      'is credit card annual fee worth it AU',
-    ],
   },
   lastUpdated: 'December 9, 2026',
 };

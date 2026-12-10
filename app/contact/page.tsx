@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
-import { LAST_UPDATED } from '@/lib/seo';
+import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Contact TrueCard',
   description:
-    'Get in touch with the TrueCard editorial team to report outdated bank fee benchmarks, suggest a country edition, or ask a question.',
-  alternates: { canonical: '/contact' },
+    'Get in touch with the TrueCard editorial team to report outdated bank fee ranges, suggest a country edition, or ask a question.',
+  alternates: { canonical: `${SITE_URL}/contact` },
+  openGraph: { url: `${SITE_URL}/contact` },
 };
 
 export default function ContactPage() {
@@ -35,10 +36,10 @@ export default function ContactPage() {
           <p className="mt-1 text-slate-600 dark:text-slate-300">
             Email:{' '}
             <a
-              href="mailto:editorial@truecard.app"
-              className="font-semibold text-teal-600 hover:underline dark:text-teal-400"
+              href="mailto:thisisrakesh21@gmail.com"
+              className="font-semibold text-[#C2462A] hover:underline dark:text-[#E9876C]"
             >
-              editorial@truecard.app
+              thisisrakesh21@gmail.com
             </a>
           </p>
           <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">

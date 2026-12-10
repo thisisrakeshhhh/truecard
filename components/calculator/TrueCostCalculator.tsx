@@ -35,7 +35,12 @@ interface TrueCostCalculatorProps {
   country: CountryConfig;
 }
 
-const PARAM_KEYS: Record<keyof TrueCostInput, string> = {
+type NumericField = Exclude<
+  keyof TrueCostInput,
+  'taxAppliesToInterest' | 'payOnlyMinimum'
+>;
+
+const NUMERIC_PARAM_KEYS: Record<NumericField, string> = {
   monthlySpend: 'ms',
   annualFee: 'af',
   joiningFee: 'jf',
@@ -60,8 +65,8 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
   useEffect(() => {
     const next = { ...country.defaults };
     let changed = false;
-    (Object.keys(PARAM_KEYS) as Array<keyof TrueCostInput>).forEach((field) => {
-      const raw = searchParams.get(PARAM_KEYS[field]);
+    (Object.keys(NUMERIC_PARAM_KEYS) as NumericField[]).forEach((field) => {
+      const raw = searchParams.get(NUMERIC_PARAM_KEYS[field]);
       if (raw !== null) {
         const parsed = parseFloat(raw);
         if (Number.isFinite(parsed) && parsed >= 0) {
@@ -70,11 +75,17 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
         }
       }
     });
-    if (changed) {
-      setInputs(next);
-    } else {
-      setInputs(country.defaults);
+    const pm = searchParams.get('pm');
+    if (pm === '1' || pm === '0') {
+      next.payOnlyMinimum = pm === '1';
+      changed = true;
     }
+    const ti = searchParams.get('ti');
+    if (ti === '1' || ti === '0') {
+      next.taxAppliesToInterest = ti === '1';
+      changed = true;
+    }
+    setInputs(changed ? next : country.defaults);
   }, [country, searchParams]);
 
   const result = useMemo(() => calculateTrueCost(inputs), [inputs]);
@@ -82,9 +93,16 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
   const fmt = (n: number, decimals = 0) =>
     formatCurrency(n, country.currency.locale, country.currency.code, decimals);
 
-  const update = <K extends keyof TrueCostInput>(key: K, val: number) => {
+  const update = <K extends NumericField>(key: K, val: number) => {
     setInputs((prev) => ({ ...prev, [key]: val }));
   };
+
+  const taxLabel =
+    country.code === 'in'
+      ? `GST (${inputs.taxPct}%)`
+      : country.code === 'ae'
+        ? `VAT (${inputs.taxPct}%)`
+        : `Tax (${inputs.taxPct}%)`;
 
   const slices: BreakdownSlice[] = [
     { name: 'Interest', value: result.yearlyInterest, color: '#C2462A' },
@@ -104,14 +122,16 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
       value: result.yearlyFees.cashAdvanceFees,
       color: '#E9876C',
     },
-    { name: 'Tax on Fees', value: result.tax, color: '#A39689' },
+    { name: taxLabel, value: result.tax, color: '#A39689' },
   ];
 
   const handleCopyLink = async () => {
     const url = new URL(window.location.href);
-    (Object.keys(PARAM_KEYS) as Array<keyof TrueCostInput>).forEach((field) => {
-      url.searchParams.set(PARAM_KEYS[field], String(inputs[field]));
+    (Object.keys(NUMERIC_PARAM_KEYS) as NumericField[]).forEach((field) => {
+      url.searchParams.set(NUMERIC_PARAM_KEYS[field], String(inputs[field]));
     });
+    url.searchParams.set('pm', inputs.payOnlyMinimum ? '1' : '0');
+    url.searchParams.set('ti', inputs.taxAppliesToInterest ? '1' : '0');
     window.history.replaceState({}, '', url.toString());
     try {
       await navigator.clipboard.writeText(url.toString());
@@ -126,13 +146,15 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
     const rows = [
       ['Category', `Amount (${country.currency.code})`],
       ['Annual Spend', result.yearlySpend],
-      ['Yearly Interest', result.yearlyInterest],
+      ['Revolving Interest', result.revolvingInterest],
+      ['New Purchase Interest (Minimum Due)', result.newPurchaseInterest],
+      ['Total Yearly Interest', result.yearlyInterest],
       ['Annual Fee', result.yearlyFees.annualFee],
       ['Joining Fee', result.yearlyFees.joiningFee],
       ['Late Fees', result.yearlyFees.lateFees],
       ['Forex Markup', result.yearlyFees.forexMarkup],
       ['Cash Advance Fees', result.yearlyFees.cashAdvanceFees],
-      ['Tax on Fees', result.tax],
+      [taxLabel, result.tax],
       ['Gross Yearly Cost', result.totalYearlyCost],
       ['Estimated Rewards Value', result.rewardsValue],
       ['Net Yearly Cost After Rewards', result.netCostAfterRewards],
@@ -259,6 +281,30 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
               onChange={(v) => update('carriedBalance', v)}
             />
 
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#E3DACF] bg-[#FBF9F6] p-3.5 transition-colors hover:border-[#C2462A] dark:border-white/12 dark:bg-white/[0.04]">
+              <input
+                type="checkbox"
+                checked={Boolean(inputs.payOnlyMinimum)}
+                onChange={(e) =>
+                  setInputs((prev) => ({
+                    ...prev,
+                    payOnlyMinimum: e.target.checked,
+                  }))
+                }
+                className="mt-0.5 h-4 w-4 accent-[#C2462A] cursor-pointer"
+              />
+              <div>
+                <span className="block text-sm font-semibold text-[#16130F] dark:text-white">
+                  I pay only the minimum
+                </span>
+                <span className="block text-xs text-[#6B635A] dark:text-white/60">
+                  Paying only the minimum forfeits your interest-free grace
+                  period and charges interest on new purchases from the
+                  transaction date.
+                </span>
+              </div>
+            </label>
+
             <div className="grid gap-4 sm:grid-cols-2">
               <NumberInput
                 label="Foreign Spend / Year"
@@ -317,7 +363,13 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
               onChange={(v) => update('cashAdvanceFeePct', v)}
             />
             <NumberInput
-              label="Tax on Fees (e.g. GST / VAT)"
+              label={
+                country.code === 'in'
+                  ? 'GST Rate'
+                  : country.code === 'ae'
+                    ? 'VAT Rate'
+                    : 'Tax on Fees'
+              }
               suffix="%"
               step={0.5}
               max={30}
@@ -325,6 +377,25 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
               onChange={(v) => update('taxPct', v)}
             />
           </div>
+
+          {inputs.taxPct > 0 && (
+            <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-xs font-medium text-[#6B635A] dark:text-white/70">
+              <input
+                type="checkbox"
+                checked={Boolean(inputs.taxAppliesToInterest)}
+                onChange={(e) =>
+                  setInputs((prev) => ({
+                    ...prev,
+                    taxAppliesToInterest: e.target.checked,
+                  }))
+                }
+                className="h-4 w-4 accent-[#C2462A] cursor-pointer"
+              />
+              <span>
+                Apply {inputs.taxPct}% tax to interest charges as well as fees
+              </span>
+            </label>
+          )}
         </Card>
       </div>
 
@@ -378,6 +449,21 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
                 </p>
               </div>
             </div>
+
+            {/* Explicit Tax / GST Line */}
+            {(inputs.taxPct > 0 || result.tax > 0) && (
+              <div className="flex items-center justify-between rounded-2xl border border-[#ECE5DC] bg-white px-4 py-2.5 text-xs dark:border-white/10 dark:bg-white/[0.04]">
+                <span className="font-medium text-[#6B635A] dark:text-white/70">
+                  {taxLabel}{' '}
+                  {inputs.taxAppliesToInterest
+                    ? 'on fees & interest'
+                    : 'on fees'}
+                </span>
+                <span className="font-semibold tabular-nums text-[#C2462A] dark:text-[#E9876C]">
+                  {fmt(result.tax)}
+                </span>
+              </div>
+            )}
 
             {/* Rewards vs Fees Bar */}
             <div className="space-y-2.5 rounded-2xl border border-[#ECE5DC] bg-white p-4 dark:border-white/10 dark:bg-white/[0.04]">

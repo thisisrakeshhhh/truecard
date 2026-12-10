@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
-import { LAST_UPDATED } from '@/lib/seo';
+import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'About TrueCard & Calculation Methodology',
   description:
-    'Learn how TrueCard calculates credit card true annual cost, revolving interest, fees, taxes, and payoff schedules using regulator-verified benchmarks.',
-  alternates: { canonical: '/about' },
+    'Learn how TrueCard calculates credit card true annual cost, revolving interest, fees, taxes, and payoff schedules using typical market ranges.',
+  alternates: { canonical: `${SITE_URL}/about` },
+  openGraph: { url: `${SITE_URL}/about` },
 };
 
 export default function AboutPage() {

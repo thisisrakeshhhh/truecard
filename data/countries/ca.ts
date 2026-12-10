@@ -6,6 +6,7 @@ export const CA_CONFIG: CountryConfig = {
   name: 'Canada',
   shortName: 'Canada',
   badge: 'CA',
+  disclosureDocument: 'Information Box and cardholder agreement',
   currency: {
     code: 'CAD',
     symbol: 'CA$',
@@ -24,6 +25,8 @@ export const CA_CONFIG: CountryConfig = {
     cashAdvanceAmount: 0,
     cashAdvanceFeePct: 3.5,
     taxPct: 0,
+    taxAppliesToInterest: false,
+    payOnlyMinimum: false,
     rewardsPct: 1.5,
     rewardsValueFactor: 1.0,
   },
@@ -43,7 +46,7 @@ export const CA_CONFIG: CountryConfig = {
     balanceMax: 50000,
     paymentMax: 3000,
   },
-  verifiedBenchmarks: [
+  marketBenchmarks: [
     {
       label: 'Standard Canadian Purchase APR',
       value: '19.99% – 21.99%',
@@ -125,12 +128,6 @@ export const CA_CONFIG: CountryConfig = {
     title: 'Canada Credit Card True Cost Calculator (2026) | 2.5% FX & APR',
     description:
       'Calculate the real annual cost of your Canadian credit card including 19.99% APR interest, 2.5% foreign transaction fees, annual fees, and rewards.',
-    keywords: [
-      'Canada credit card true cost calculator',
-      '2.5% foreign transaction fee calculator Canada',
-      'credit card payoff calculator Canada',
-      'annual fee worth it Canada',
-    ],
   },
   lastUpdated: 'December 9, 2026',
 };

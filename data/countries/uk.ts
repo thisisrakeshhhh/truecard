@@ -6,6 +6,7 @@ export const UK_CONFIG: CountryConfig = {
   name: 'United Kingdom',
   shortName: 'UK',
   badge: 'UK',
+  disclosureDocument: 'Summary Box and credit agreement',
   currency: {
     code: 'GBP',
     symbol: '£',
@@ -24,6 +25,8 @@ export const UK_CONFIG: CountryConfig = {
     cashAdvanceAmount: 0,
     cashAdvanceFeePct: 3.0,
     taxPct: 0,
+    taxAppliesToInterest: false,
+    payOnlyMinimum: false,
     rewardsPct: 0.5,
     rewardsValueFactor: 1.0,
   },
@@ -43,7 +46,7 @@ export const UK_CONFIG: CountryConfig = {
     balanceMax: 35000,
     paymentMax: 2500,
   },
-  verifiedBenchmarks: [
+  marketBenchmarks: [
     {
       label: 'UK Average Credit Card APR',
       value: '21% – 25%',
@@ -124,12 +127,6 @@ export const UK_CONFIG: CountryConfig = {
     title: 'UK Credit Card True Cost Calculator (2026) | APR, £12 Fee & FX',
     description:
       'Find out what your UK credit card really costs each year after Bank of England-level APRs, £12 default fees, 2.99% non-sterling fees, and rewards.',
-    keywords: [
-      'UK credit card true cost calculator',
-      'non sterling transaction fee calculator UK',
-      'credit card £12 late fee UK',
-      'credit card payoff calculator UK',
-    ],
   },
   lastUpdated: 'December 9, 2026',
 };
