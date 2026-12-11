@@ -72,15 +72,24 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
             </button>
           </div>
 
-          <Slider
-            label="Current Balance"
-            value={balance}
-            min={0}
-            max={country.ranges.balanceMax}
-            step={country.ranges.balanceMax / 100}
-            displayValue={fmt(balance)}
-            onChange={setBalance}
-          />
+          <div className="space-y-2">
+            <NumberInput
+              label="Current Balance"
+              prefix={country.currency.symbol}
+              value={balance}
+              max={country.ranges.balanceMax * 5}
+              onChange={setBalance}
+            />
+            <Slider
+              label="Adjust Balance"
+              value={balance}
+              min={0}
+              max={country.ranges.balanceMax}
+              step={country.ranges.balanceMax / 100}
+              displayValue={fmt(balance)}
+              onChange={setBalance}
+            />
+          </div>
 
           <NumberInput
             label="Purchase APR"
@@ -91,26 +100,45 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
             onChange={setApr}
           />
 
-          <Slider
-            label="Monthly Payment"
-            value={payment}
-            min={0}
-            max={country.ranges.paymentMax}
-            step={Math.max(1, Math.round(country.ranges.paymentMax / 100))}
-            displayValue={`${fmt(payment)}/mo`}
-            hint={`First month's interest is ${fmt(result.firstMonthInterest, 2)}`}
-            onChange={setPayment}
-          />
+          <div className="space-y-2">
+            <NumberInput
+              label="Monthly Payment"
+              prefix={country.currency.symbol}
+              step={0.01}
+              value={payment}
+              max={country.ranges.paymentMax * 10}
+              onChange={setPayment}
+              hint={`First month's interest is ${fmt(result.firstMonthInterest, 2)}`}
+            />
+            <Slider
+              label="Adjust Monthly Payment"
+              value={payment}
+              min={0}
+              max={country.ranges.paymentMax}
+              step={Math.max(1, Math.round(country.ranges.paymentMax / 100))}
+              displayValue={`${fmt(payment)}/mo`}
+              onChange={setPayment}
+            />
+          </div>
 
-          <Slider
-            label="Extra Monthly Payment (What-if)"
-            value={extraPayment}
-            min={0}
-            max={Math.round(country.ranges.paymentMax / 2)}
-            step={Math.max(1, Math.round(country.ranges.paymentMax / 100))}
-            displayValue={`+${fmt(extraPayment)}/mo`}
-            onChange={setExtraPayment}
-          />
+          <div className="space-y-2">
+            <NumberInput
+              label="Extra Monthly Payment (What-if)"
+              prefix={country.currency.symbol}
+              value={extraPayment}
+              max={country.ranges.paymentMax * 5}
+              onChange={setExtraPayment}
+            />
+            <Slider
+              label="Adjust Extra Payment"
+              value={extraPayment}
+              min={0}
+              max={Math.round(country.ranges.paymentMax / 2)}
+              step={Math.max(1, Math.round(country.ranges.paymentMax / 100))}
+              displayValue={`+${fmt(extraPayment)}/mo`}
+              onChange={setExtraPayment}
+            />
+          </div>
         </Card>
 
         {/* Right Results + Chart */}

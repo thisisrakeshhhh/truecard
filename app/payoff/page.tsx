@@ -85,7 +85,7 @@ export default function PayoffPage() {
         </div>
         <Link
           href="/calculator"
-          className="text-sm font-semibold text-[#C2462A] hover:underline dark:text-[#E9876C]"
+          className="text-sm font-semibold text-[#B03A20] hover:underline dark:text-[#E9876C]"
         >
           Check your card’s True Cost →
         </Link>

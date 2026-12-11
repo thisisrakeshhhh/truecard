@@ -37,7 +37,7 @@ export function NumberInput({
       </label>
       <div className="relative flex items-center">
         {prefix && (
-          <span className="pointer-events-none absolute left-3.5 text-sm font-semibold text-[#6B635A] dark:text-white/55">
+          <span className="pointer-events-none absolute left-3.5 text-sm font-semibold text-[#5C544B] dark:text-white/70">
             {prefix}
           </span>
         )}
@@ -58,7 +58,7 @@ export function NumberInput({
           } ${suffix ? 'pr-10' : 'pr-3.5'}`}
         />
         {suffix && (
-          <span className="pointer-events-none absolute right-3.5 text-xs font-semibold text-[#6B635A] dark:text-white/55">
+          <span className="pointer-events-none absolute right-3.5 text-xs font-semibold text-[#5C544B] dark:text-white/70">
             {suffix}
           </span>
         )}

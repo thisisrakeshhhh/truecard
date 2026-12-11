@@ -130,17 +130,17 @@ export default async function CountryPage({
           {country.marketBenchmarks.map((b) => (
             <Card key={b.label} className="flex flex-col justify-between">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#857B70]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#5C544B] dark:text-white/70">
                   {b.label}
                 </p>
-                <p className="mt-2 font-display text-2xl font-semibold text-[#C2462A] dark:text-[#E9876C]">
+                <p className="mt-2 font-display text-2xl font-semibold text-[#B03A20] dark:text-[#E9876C]">
                   {b.value}
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-[#6B635A] dark:text-white/65">
                   {b.note}
                 </p>
               </div>
-              <div className="mt-4 border-t border-[#ECE5DC] pt-3 text-[11px] text-[#857B70] dark:border-white/10">
+              <div className="mt-4 border-t border-[#ECE5DC] pt-3 text-[11px] text-[#5C544B] dark:border-white/10 dark:text-white/70">
                 {b.sourceUrl ? (
                   <a
                     href={b.sourceUrl}

@@ -16,10 +16,10 @@ export function Footer() {
                 TrueCard
               </span>
             </Link>
-            <p className="text-xs leading-relaxed text-white/60">
+            <p className="text-xs leading-relaxed text-white/75">
               Independent credit card cost &amp; payoff calculators. All math runs locally in your browser—no sign-ups, no data collection, no bank affiliate bias.
             </p>
-            <p className="text-xs text-white/45">
+            <p className="text-xs text-white/70">
               Last updated: December 9, 2026
             </p>
           </div>
@@ -91,7 +91,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 text-center text-xs text-white/45">
+        <div className="mt-12 border-t border-white/10 pt-6 text-center text-xs text-white/70">
           © 2026 TrueCard. Educational estimates only — verify exact terms in your cardholder agreement.
         </div>
       </div>

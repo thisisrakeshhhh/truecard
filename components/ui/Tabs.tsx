@@ -1,7 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
-
 export interface TabOption {
   id: string;
   label: string;
@@ -14,12 +12,7 @@ interface TabsProps {
   layoutId?: string;
 }
 
-export function Tabs({
-  tabs,
-  activeId,
-  onChange,
-  layoutId = 'truecard-tab',
-}: TabsProps) {
+export function Tabs({ tabs, activeId, onChange }: TabsProps) {
   return (
     <div
       role="tablist"
@@ -34,20 +27,13 @@ export function Tabs({
             type="button"
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
-            className={`relative rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+            className={`rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
               isActive
-                ? 'text-white'
-                : 'text-[#6B635A] hover:text-[#16130F] dark:text-white/65 dark:hover:text-white'
+                ? 'bg-[#16130F] text-white dark:bg-[#B03A20]'
+                : 'text-[#524B43] hover:text-[#16130F] dark:text-white/75 dark:hover:text-white'
             }`}
           >
-            {isActive && (
-              <motion.span
-                layoutId={layoutId}
-                transition={{ type: 'spring', bounce: 0.15, duration: 0.35 }}
-                className="absolute inset-0 rounded-full bg-[#16130F] dark:bg-[#C2462A]"
-              />
-            )}
-            <span className="relative z-10">{tab.label}</span>
+            {tab.label}
           </button>
         );
       })}

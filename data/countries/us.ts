@@ -6,7 +6,7 @@ export const US_CONFIG: CountryConfig = {
   name: 'United States',
   shortName: 'US',
   badge: 'US',
-  disclosureDocument: 'Schumer Box and cardholder agreement',
+  disclosureDocument: 'account-opening fee & APR table and cardholder agreement',
   currency: {
     code: 'USD',
     symbol: '$',

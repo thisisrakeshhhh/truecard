@@ -36,7 +36,7 @@ export function Slider({
         >
           {label}
         </label>
-        <span className="rounded-full bg-[#F4F1EC] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#C2462A] ring-1 ring-[#E3DACF] dark:bg-white/10 dark:text-[#E9876C] dark:ring-white/15">
+        <span className="rounded-full bg-[#F4F1EC] px-2.5 py-0.5 text-xs font-semibold tabular-nums text-[#B03A20] ring-1 ring-[#E3DACF] dark:bg-white/10 dark:text-[#E9876C] dark:ring-white/15">
           {displayValue ?? clamped}
         </span>
       </div>
@@ -54,7 +54,7 @@ export function Slider({
         }}
       />
       {hint && (
-        <p className="text-xs text-[#6B635A] dark:text-white/55">{hint}</p>
+        <p className="text-xs text-[#524B43] dark:text-white/70">{hint}</p>
       )}
     </div>
   );

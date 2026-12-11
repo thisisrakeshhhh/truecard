@@ -49,6 +49,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${inter.variable} ${archivo.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('truecard-theme-v2')==='dark')document.documentElement.classList.add('dark');}catch(e){}",
+          }}
+        />
+      </head>
       <body className="min-h-screen bg-[#F4F1EC] font-sans text-[#16130F] antialiased dark:bg-[#16130F] dark:text-[#F4F1EC]">
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">

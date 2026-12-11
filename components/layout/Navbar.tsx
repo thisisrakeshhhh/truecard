@@ -30,7 +30,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {navLinks.map((link) => {
             const active = pathname === link.href;
             return (
@@ -40,7 +40,7 @@ export function Navbar() {
                 className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
                   active
                     ? 'bg-white/15 font-medium text-white'
-                    : 'text-white/70 hover:text-white'
+                    : 'text-white/80 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -58,8 +58,8 @@ export function Navbar() {
                   title={`${c.name} Credit Card Calculator`}
                   className={`rounded-full px-2 py-1 text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-[#C2462A] text-white'
-                      : 'text-white/60 hover:bg-white/10 hover:text-white'
+                      ? 'bg-[#B03A20] text-white'
+                      : 'text-white/80 hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   {c.badge}
@@ -81,7 +81,7 @@ export function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white md:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white lg:hidden cursor-pointer"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -89,7 +89,7 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="mx-auto mt-2 max-w-6xl rounded-3xl bg-[#16130F] p-4 text-white shadow-xl ring-1 ring-white/15 md:hidden">
+        <div className="mx-auto mt-2 max-w-6xl rounded-3xl bg-[#16130F] p-4 text-white shadow-xl ring-1 ring-white/15 lg:hidden">
           <div className="flex flex-col gap-1">
             {navLinks.map((link) => (
               <Link

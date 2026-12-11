@@ -114,7 +114,7 @@ export default function HomePage() {
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-7">
-            <p className="text-sm font-medium text-white/60">
+            <p className="text-sm font-medium text-white/80">
               100% browser math • Typical market ranges • Last updated {LAST_UPDATED}
             </p>
 
@@ -153,19 +153,19 @@ export default function HomePage() {
                 <p className="font-display text-2xl font-semibold text-white">
                   6
                 </p>
-                <p className="text-xs text-white/55">Country Editions</p>
+                <p className="text-xs text-white/75">Country Editions</p>
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold text-[#E9876C]">
                   100%
                 </p>
-                <p className="text-xs text-white/55">Client-Side Math</p>
+                <p className="text-xs text-white/75">Client-Side Math</p>
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold text-white">
                   0
                 </p>
-                <p className="text-xs text-white/55">Affiliate Bias</p>
+                <p className="text-xs text-white/75">Affiliate Bias</p>
               </div>
             </div>
           </div>
@@ -226,7 +226,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/about"
-              className="text-sm font-semibold text-[#C2462A] hover:underline dark:text-[#E9876C]"
+              className="text-sm font-semibold text-[#B03A20] hover:underline dark:text-[#E9876C]"
             >
               Read full methodology →
             </Link>
@@ -267,7 +267,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/payoff"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#C2462A] hover:underline dark:text-[#E9876C]"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#B03A20] hover:underline dark:text-[#E9876C]"
           >
             Or open the Payoff Calculator
             <ArrowRight className="h-4 w-4" />

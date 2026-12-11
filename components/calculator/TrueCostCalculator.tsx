@@ -175,8 +175,10 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
 
   const isNetGain = result.netCostAfterRewards < 0;
   const verdictHeadline = isNetGain
-    ? `This card nets you ${fmt(Math.abs(result.netCostAfterRewards))}/year`
-    : `This card costs you ${fmt(result.netCostAfterRewards)}/year`;
+    ? `This card earns you ${fmt(Math.abs(result.netCostAfterRewards))}/year`
+    : result.netCostAfterRewards === 0
+      ? `This card breaks even (${fmt(0)}/year)`
+      : `This card costs you ${fmt(result.netCostAfterRewards)}/year`;
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
@@ -408,7 +410,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
               className={`rounded-2xl border px-4 py-3.5 ${
                 isNetGain
                   ? 'border-[#D99A2B]/40 bg-[#F3E2BF]/60 text-[#7A4F0E] dark:bg-[#D99A2B]/15 dark:text-[#F3E2BF]'
-                  : 'border-[#C2462A]/25 bg-[#C2462A]/10 text-[#C2462A] dark:text-[#E9876C]'
+                  : 'border-[#B03A20]/25 bg-[#B03A20]/10 text-[#B03A20] dark:text-[#E9876C]'
               }`}
             >
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
@@ -501,10 +503,10 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
             {/* Cost Breakdown Donut Chart */}
             <div>
               <div className="mb-1 flex items-center justify-between">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#857B70]">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#5C544B] dark:text-white/70">
                   Annual Cost Breakdown
                 </h3>
-                <span className="text-xs font-medium tabular-nums text-[#6B635A] dark:text-white/60">
+                <span className="text-xs font-medium tabular-nums text-[#524B43] dark:text-white/70">
                   {result.costAsPctOfSpend}% of spend
                 </span>
               </div>
@@ -567,8 +569,8 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
               </Button>
             </div>
 
-            <p className="flex items-center gap-1.5 text-[11px] text-[#857B70]">
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#C2462A]" />
+            <p className="flex items-center gap-1.5 text-[11px] text-[#5C544B] dark:text-white/70">
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#B03A20]" />
               Calculated 100% in your browser. Nothing is uploaded.
             </p>
           </div>

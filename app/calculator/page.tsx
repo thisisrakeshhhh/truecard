@@ -55,7 +55,7 @@ export default function CalculatorPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-xs font-medium text-[#857B70]">
+          <span className="mr-1 text-xs font-medium text-[#5C544B] dark:text-white/70">
             Country preset:
           </span>
           {COUNTRY_LIST.map((c) => (

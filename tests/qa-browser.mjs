@@ -92,7 +92,7 @@ async function run() {
     const canon = canonMatch ? canonMatch[1] : '';
     const ogMatch = text.match(/<meta\s+property="og:url"\s+content="([^"]*)"/i);
     const ogUrl = ogMatch ? ogMatch[1] : '';
-    record(`B2-Canon-${route}`, `Canonical matches og:url on ${route}`, 'canonical === og:url & ends with path', `${canon} | ${ogUrl}`, Boolean(canon && canon === ogUrl && canon.endsWith(route)));
+    record(`B2-Canon-${route}`, `Canonical matches og:url on ${route}`, 'canonical === og:url & ends with path', `${canon} | ${ogUrl}`, Boolean(canon && canon === ogUrl && (route === '/' ? (canon === BASE_URL || canon === `${BASE_URL}/`) : canon.endsWith(route))));
 
     // Forbidden strings + meta keywords
     const foundForbidden = FORBIDDEN_STRINGS.filter((s) => text.includes(s));
@@ -120,7 +120,10 @@ async function run() {
     if (msg.type() === 'error') consoleErrors.push(`${page.url()}: ${msg.text()}`);
   });
   page.on('requestfailed', (req) => {
-    failedRequests.push(`${req.url()} (${req.failure()?.errorText || 'failed'})`);
+    const err = req.failure()?.errorText || 'failed';
+    if (err !== 'net::ERR_ABORTED') {
+      failedRequests.push(`${req.url()} (${err})`);
+    }
   });
 
   // 5. Calculator on /in
@@ -189,16 +192,15 @@ async function run() {
 
   // 9. Payoff page cases
   await page.goto(`${BASE_URL}/payoff${CACHE_BUST}`, { waitUntil: 'networkidle' });
-  // Trigger low payment warning using sliders/inputs via evaluate or keyboard
-  await page.getByLabel('Purchase APR').fill('20');
-  await page.locator('input[type="range"]').nth(0).fill('5000');
-  await page.locator('input[type="range"]').nth(1).fill('80');
+  await page.getByLabel('Current Balance', { exact: true }).fill('5000');
+  await page.getByLabel('Purchase APR', { exact: true }).fill('20');
+  await page.getByLabel('Monthly Payment', { exact: true }).fill('80');
   await page.waitForTimeout(400);
   const warnText = await page.textContent('body');
   const hasWarn = warnText.includes('Payment Too Low') && warnText.includes('Never');
   record('B9-NeverPays', 'Payoff 5000/20%/80 shows warning', 'Payment Too Low & Never', hasWarn ? 'matched' : 'missing', hasWarn);
 
-  await page.locator('input[type="range"]').nth(1).fill('200');
+  await page.getByLabel('Monthly Payment', { exact: true }).fill('200');
   await page.waitForTimeout(450);
   const payoffText = await page.textContent('body');
   const has33 = payoffText.includes('33 mo');

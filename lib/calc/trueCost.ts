@@ -84,23 +84,23 @@ function classifyVerdict(
   netCostAfterRewards: number,
   yearlySpend: number,
 ): TrueCostVerdict {
-  if (netCostAfterRewards < -1) {
-    return { status: 'net_gain', label: 'Net Reward Gain' };
-  }
-  if (Math.abs(netCostAfterRewards) <= 1) {
-    return { status: 'break_even', label: 'Break Even' };
+  if (netCostAfterRewards <= 0) {
+    return { status: 'net_gain', label: 'Net gain' };
   }
 
   const pctOfSpend =
     yearlySpend > 0 ? (netCostAfterRewards / yearlySpend) * 100 : Infinity;
 
-  if (pctOfSpend <= 1.5 && netCostAfterRewards <= 250) {
-    return { status: 'low_cost', label: 'Low Cost' };
+  if (pctOfSpend < 0.3) {
+    return { status: 'break_even', label: 'Break-even / tiny cost' };
   }
-  if (pctOfSpend <= 4 && netCostAfterRewards <= 750) {
-    return { status: 'moderate_cost', label: 'Moderate Cost' };
+  if (pctOfSpend < 0.8) {
+    return { status: 'low_cost', label: 'Low cost' };
   }
-  return { status: 'high_cost', label: 'High Cost' };
+  if (pctOfSpend < 2.0) {
+    return { status: 'moderate_cost', label: 'Moderate cost' };
+  }
+  return { status: 'high_cost', label: 'High cost' };
 }
 
 /**
