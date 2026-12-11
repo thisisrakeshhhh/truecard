@@ -10,6 +10,7 @@ import { ThemeToggle } from './ThemeToggle';
 const navLinks = [
   { href: '/calculator', label: 'True Cost' },
   { href: '/payoff', label: 'Payoff' },
+  { href: '/flow', label: 'Money Flow' },
   { href: '/about', label: 'Methodology' },
   { href: '/contact', label: 'Contact' },
 ];

@@ -39,6 +39,11 @@ export function Footer() {
                   Credit Card Payoff Calculator
                 </Link>
               </li>
+              <li>
+                <Link href="/flow" className="hover:text-white">
+                  Money Flow Map
+                </Link>
+              </li>
             </ul>
           </div>
 
