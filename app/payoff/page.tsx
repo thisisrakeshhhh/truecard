@@ -122,10 +122,13 @@ export default function PayoffPage() {
           'Switch recurring subscriptions to a debit card while paying down revolving debt so new charges do not accrue immediate interest.',
         ]}
         faqs={payoffFaqs}
-        lastUpdated={PAGE_REVIEW_DATES['/payoff']}
+        lastUpdated={PAGE_REVIEW_DATES['/payoff'].lastUpdated}
       />
 
-      <PageReviewFooter lastReviewed={PAGE_REVIEW_DATES['/payoff']} />
+      <PageReviewFooter
+        lastUpdated={PAGE_REVIEW_DATES['/payoff'].lastUpdated}
+        lastReviewed={PAGE_REVIEW_DATES['/payoff'].lastReviewed}
+      />
     </div>
   );
 }

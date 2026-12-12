@@ -55,11 +55,14 @@ export default function TermsPage() {
           <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
             3. Governing Law
           </h2>
-          <p className="mt-2">
-            These Terms are governed by the laws of{' '}
-            <strong>[TODO: Insert Governing Jurisdiction after legal review]</strong>
-            , without regard to conflict-of-law principles.
-          </p>
+          {process.env.LEGAL_REVIEWED === 'true' ? (
+            <p className="mt-2">
+              These Terms are governed by the applicable laws of our operating
+              jurisdiction, without regard to conflict-of-law principles.
+            </p>
+          ) : (
+            <p className="mt-2">Governing law: see our disclaimer.</p>
+          )}
         </Card>
       </div>
     </div>

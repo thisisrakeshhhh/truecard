@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/calculator',
     '/payoff',
     '/flow',
-    '/brain/present-bias',
     '/about',
     '/editorial-policy',
     '/corrections',
@@ -23,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${SITE_URL}${route === '/' ? '' : route}`,
-    lastModified: PAGE_REVIEW_DATES[route],
+    lastModified: PAGE_REVIEW_DATES[route].lastUpdated,
     changeFrequency:
       route === '/' || route === '/calculator' ? 'weekly' : 'monthly',
     priority:
@@ -38,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const route = `/${c.slug}` as ReviewedRoute;
     return {
       url: `${SITE_URL}${route}`,
-      lastModified: PAGE_REVIEW_DATES[route],
+      lastModified: PAGE_REVIEW_DATES[route].lastUpdated,
       changeFrequency: 'monthly',
       priority: 0.8,
     };

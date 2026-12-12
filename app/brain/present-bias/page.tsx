@@ -17,6 +17,10 @@ export const metadata: Metadata = {
   title: 'Present Bias Demo — Implied Annual Rate vs. Credit Card APR',
   description:
     'Interactive timing-choice demo comparing the implied annual rate of waiting for money against your credit card APR and a typical savings rate.',
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: `${SITE_URL}/brain/present-bias`,
   },
@@ -85,7 +89,8 @@ export default function PresentBiasPage() {
       </div>
 
       <PageReviewFooter
-        lastReviewed={PAGE_REVIEW_DATES['/brain/present-bias']}
+        lastUpdated={PAGE_REVIEW_DATES['/brain/present-bias'].lastUpdated}
+        lastReviewed={PAGE_REVIEW_DATES['/brain/present-bias'].lastReviewed}
       />
     </div>
   );

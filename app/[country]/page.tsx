@@ -242,7 +242,12 @@ export default async function CountryPage({
       </div>
 
       <PageReviewFooter
-        lastReviewed={PAGE_REVIEW_DATES[`/${country.slug}` as ReviewedRoute]}
+        lastUpdated={
+          PAGE_REVIEW_DATES[`/${country.slug}` as ReviewedRoute].lastUpdated
+        }
+        lastReviewed={
+          PAGE_REVIEW_DATES[`/${country.slug}` as ReviewedRoute].lastReviewed
+        }
       />
     </div>
   );

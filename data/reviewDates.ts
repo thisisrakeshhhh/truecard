@@ -1,26 +1,29 @@
-/**
- * Per-page last reviewed ISO dates (YYYY-MM-DD).
- * Used for both visible "Last reviewed: <date>" footers and sitemap.xml lastmod.
- */
+export interface PageDateEntry {
+  /** Date the page content was last edited (YYYY-MM-DD). */
+  lastUpdated: string;
+  /** Optional date of manual factual/legal review (YYYY-MM-DD), or null if not yet reviewed. */
+  lastReviewed: string | null;
+}
+
 export const PAGE_REVIEW_DATES = {
-  '/': '2026-12-12',
-  '/calculator': '2026-12-12',
-  '/payoff': '2026-12-10',
-  '/flow': '2026-12-11',
-  '/brain/present-bias': '2026-12-12',
-  '/us': '2026-12-12',
-  '/uk': '2026-12-12',
-  '/ca': '2026-12-12',
-  '/au': '2026-12-12',
-  '/in': '2026-12-12',
-  '/ae': '2026-12-12',
-  '/about': '2026-12-12',
-  '/editorial-policy': '2026-12-12',
-  '/corrections': '2026-12-12',
-  '/contact': '2026-12-10',
-  '/privacy-policy': '2026-12-12',
-  '/terms': '2026-12-12',
-  '/disclaimer': '2026-12-12',
-} as const;
+  '/': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/calculator': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/payoff': { lastUpdated: '2026-12-10', lastReviewed: null },
+  '/flow': { lastUpdated: '2026-12-11', lastReviewed: null },
+  '/brain/present-bias': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/us': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/uk': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/ca': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/au': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/in': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/ae': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/about': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/editorial-policy': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/corrections': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/contact': { lastUpdated: '2026-12-10', lastReviewed: null },
+  '/privacy-policy': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/terms': { lastUpdated: '2026-12-12', lastReviewed: null },
+  '/disclaimer': { lastUpdated: '2026-12-12', lastReviewed: null },
+} as const satisfies Record<string, PageDateEntry>;
 
 export type ReviewedRoute = keyof typeof PAGE_REVIEW_DATES;

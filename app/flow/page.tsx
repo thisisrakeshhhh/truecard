@@ -100,7 +100,10 @@ export default function MoneyFlowPage() {
         </div>
       </section>
 
-      <PageReviewFooter lastReviewed={PAGE_REVIEW_DATES['/flow']} />
+      <PageReviewFooter
+        lastUpdated={PAGE_REVIEW_DATES['/flow'].lastUpdated}
+        lastReviewed={PAGE_REVIEW_DATES['/flow'].lastReviewed}
+      />
     </div>
   );
 }

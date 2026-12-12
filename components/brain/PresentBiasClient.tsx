@@ -343,33 +343,44 @@ export function PresentBiasClient() {
         </div>
       )}
 
-      {/* Evidence Section (Required sources[] with TODO placeholders) */}
-      <Card>
-        <div className="border-b border-[#ECE5DC] pb-3 dark:border-white/10">
-          <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
-            Evidence &amp; Sources
-          </h2>
-          <p className="text-xs text-[#5C544B] dark:text-white/70">
-            Last updated: {PRESENT_BIAS_EVIDENCE.lastUpdated}
-          </p>
-        </div>
-        <ul className="mt-4 space-y-3 text-sm text-[#524B43] dark:text-white/75">
-          {PRESENT_BIAS_EVIDENCE.sources.map((src) => (
-            <li
-              key={src.id}
-              className="rounded-2xl border border-[#ECE5DC] bg-[#FBF9F6] p-4 dark:border-white/10 dark:bg-white/[0.04]"
-            >
-              <p className="font-semibold text-[#16130F] dark:text-white">
-                {src.title}
+      {/* Evidence Section (omits TODO entries until verified sources are added) */}
+      {(() => {
+        const readySources = PRESENT_BIAS_EVIDENCE.sources.filter(
+          (src) =>
+            !src.title.includes('TODO') &&
+            !src.citation.includes('TODO') &&
+            !src.note.includes('TODO'),
+        );
+        if (readySources.length === 0) return null;
+        return (
+          <Card>
+            <div className="border-b border-[#ECE5DC] pb-3 dark:border-white/10">
+              <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
+                Evidence &amp; Sources
+              </h2>
+              <p className="text-xs text-[#5C544B] dark:text-white/70">
+                Last updated: {PRESENT_BIAS_EVIDENCE.lastUpdated}
               </p>
-              <p className="mt-1 text-xs">{src.citation}</p>
-              <p className="mt-1 text-xs text-[#5C544B] dark:text-white/65">
-                {src.note}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Card>
+            </div>
+            <ul className="mt-4 space-y-3 text-sm text-[#524B43] dark:text-white/75">
+              {readySources.map((src) => (
+                <li
+                  key={src.id}
+                  className="rounded-2xl border border-[#ECE5DC] bg-[#FBF9F6] p-4 dark:border-white/10 dark:bg-white/[0.04]"
+                >
+                  <p className="font-semibold text-[#16130F] dark:text-white">
+                    {src.title}
+                  </p>
+                  <p className="mt-1 text-xs">{src.citation}</p>
+                  <p className="mt-1 text-xs text-[#5C544B] dark:text-white/65">
+                    {src.note}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        );
+      })()}
     </div>
   );
 }

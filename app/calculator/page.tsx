@@ -111,10 +111,13 @@ export default function CalculatorPage() {
           'Re-evaluate annual fee cards once a year: if net rewards minus the fee are lower than a 1.5%–2% no-fee card, downgrade instead of canceling.',
         ]}
         faqs={country.faqs}
-        lastUpdated={PAGE_REVIEW_DATES['/calculator']}
+        lastUpdated={PAGE_REVIEW_DATES['/calculator'].lastUpdated}
       />
 
-      <PageReviewFooter lastReviewed={PAGE_REVIEW_DATES['/calculator']} />
+      <PageReviewFooter
+        lastUpdated={PAGE_REVIEW_DATES['/calculator'].lastUpdated}
+        lastReviewed={PAGE_REVIEW_DATES['/calculator'].lastReviewed}
+      />
     </div>
   );
 }
