@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
+import { PageReviewFooter } from '@/components/layout/PageReviewFooter';
 import { TrueCostCalculator } from '@/components/calculator/TrueCostCalculator';
 import { ToolGuideSection } from '@/components/content/ToolGuideSection';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
@@ -111,6 +112,8 @@ export default function CalculatorPage() {
         faqs={country.faqs}
         lastUpdated={LAST_UPDATED}
       />
+
+      <PageReviewFooter lastReviewed={LAST_UPDATED} />
     </div>
   );
 }

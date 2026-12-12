@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { PresentBiasClient } from '@/components/brain/PresentBiasClient';
+import { PageReviewFooter } from '@/components/layout/PageReviewFooter';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AdSlot } from '@/components/ui/AdSlot';
@@ -81,6 +82,8 @@ export default function PresentBiasPage() {
       <div className="mt-10">
         <AdSlot variant="leaderboard" />
       </div>
+
+      <PageReviewFooter lastReviewed={LAST_UPDATED} />
     </div>
   );
 }

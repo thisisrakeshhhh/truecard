@@ -78,6 +78,16 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/editorial-policy" className="hover:text-white">
+                  Editorial Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/corrections" className="hover:text-white">
+                  Corrections &amp; Report an Error
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="hover:text-white">
                   Contact
                 </Link>

@@ -3,8 +3,14 @@ export const SITE_URL = (
   'https://truecard.thisisrakesh21.workers.dev'
 ).replace(/\/+$/, '');
 
-export const LAST_UPDATED = 'December 9, 2026';
-export const LAST_UPDATED_ISO = '2026-12-09';
+export const LAST_UPDATED = 'December 12, 2026';
+export const LAST_UPDATED_ISO = '2026-12-12';
+export const CONTACT_EMAIL =
+  process.env.CONTACT_EMAIL ??
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL ??
+  'thisisrakesh21@gmail.com';
+export const DISCLAIMER_ONE_LINE =
+  'Educational estimates only — not financial, legal, or tax advice. Verify exact terms with your card issuer.';
 
 export function buildWebApplicationJsonLd({
   name,

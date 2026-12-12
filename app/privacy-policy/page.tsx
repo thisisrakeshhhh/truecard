@@ -73,6 +73,22 @@ export default function PrivacyPolicyPage() {
             </p>
           )}
         </Card>
+
+        <Card>
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            4. Regional Privacy Rights (India DPDP Act &amp; EU/UK GDPR)
+          </h2>
+          <p className="mt-2">
+            Because TrueCard performs calculations strictly in your browser and
+            does not require accounts or collect personal profiles, we do not
+            store personal data on our servers. If you email us directly or if
+            advertising cookies are later enabled, applicable rights under
+            India’s Digital Personal Data Protection (DPDP) Act and the EU/UK
+            GDPR (such as access, correction, erasure, or withdrawal of consent)
+            apply. Contact us anytime to request deletion of email
+            correspondence.
+          </p>
+        </Card>
       </div>
     </div>
   );

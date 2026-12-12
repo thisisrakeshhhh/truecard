@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PayoffCalculator } from '@/components/calculator/PayoffCalculator';
+import { PageReviewFooter } from '@/components/layout/PageReviewFooter';
 import { ToolGuideSection } from '@/components/content/ToolGuideSection';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -122,6 +123,8 @@ export default function PayoffPage() {
         faqs={payoffFaqs}
         lastUpdated={LAST_UPDATED}
       />
+
+      <PageReviewFooter lastReviewed={LAST_UPDATED} />
     </div>
   );
 }

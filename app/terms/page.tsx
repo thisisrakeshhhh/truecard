@@ -13,27 +13,55 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
       <Breadcrumbs items={[{ label: 'Terms of Use' }]} />
 
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] dark:text-white">
         Terms of Use
       </h1>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-        Last updated: {LAST_UPDATED}
+      <p className="mt-2 text-xs text-[#5C544B] dark:text-white/70">
+        Last reviewed: {LAST_UPDATED}
       </p>
 
-      <Card className="mt-8 space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-        <p>
-          By accessing TrueCard, you agree to use our calculators and country
-          guides for personal, non-commercial educational purposes only.
-        </p>
-        <p>
-          While we monitor typical market ranges from public sources, credit
-          card terms change frequently. TrueCard makes no warranties regarding the completeness or accuracy of third-party bank terms and
-          is not liable for financial decisions made using these estimates.
-        </p>
-      </Card>
+      <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#524B43] dark:text-white/75">
+        <Card>
+          <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
+            1. Educational Use &amp; No Affiliation
+          </h2>
+          <p className="mt-2">
+            By accessing TrueCard, you agree to use our calculators and guides
+            for personal, educational purposes only. TrueCard is not a lender,
+            bank, or broker and is not affiliated with any bank, card issuer, or
+            regulator. Content is not financial, legal, or tax advice.
+          </p>
+        </Card>
+
+        <Card>
+          <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
+            2. Accuracy &amp; Limitation of Liability
+          </h2>
+          <p className="mt-2">
+            While we monitor typical market ranges, credit card fees and
+            regulatory rules change frequently and figures may be outdated. To
+            the fullest extent permitted by applicable law, TrueCard and its
+            operators provide the site “as is” without warranties of any kind
+            and shall not be liable for any direct, indirect, incidental, or
+            consequential loss arising from your use of, or reliance on, any
+            calculator output or article.
+          </p>
+        </Card>
+
+        <Card>
+          <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
+            3. Governing Law
+          </h2>
+          <p className="mt-2">
+            These Terms are governed by the laws of{' '}
+            <strong>[TODO: Insert Governing Jurisdiction after legal review]</strong>
+            , without regard to conflict-of-law principles.
+          </p>
+        </Card>
+      </div>
     </div>
   );
 }

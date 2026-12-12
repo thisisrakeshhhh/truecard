@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/flow',
     '/brain/present-bias',
     '/about',
+    '/editorial-policy',
+    '/corrections',
     '/contact',
     '/privacy-policy',
     '/terms',

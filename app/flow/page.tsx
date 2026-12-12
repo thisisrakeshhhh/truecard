@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { MoneyFlowClient } from '@/components/flow/MoneyFlowClient';
+import { PageReviewFooter } from '@/components/layout/PageReviewFooter';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Accordion } from '@/components/ui/Accordion';
@@ -97,6 +98,8 @@ export default function MoneyFlowPage() {
           <Accordion items={flowFaqs} />
         </div>
       </section>
+
+      <PageReviewFooter lastReviewed={LAST_UPDATED} />
     </div>
   );
 }

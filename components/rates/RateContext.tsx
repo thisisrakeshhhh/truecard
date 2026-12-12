@@ -3,6 +3,7 @@ import { Card } from '@/components/ui/Card';
 import type { CountryCode } from '@/data/countries';
 import { RATES } from '@/data/rates';
 import { isRateDisplayable } from '@/lib/rates/rateContext';
+import { WhoSetsTheRules } from './WhoSetsTheRules';
 
 interface RateContextProps {
   country: CountryCode;
@@ -108,6 +109,8 @@ export function RateContext({ country }: RateContextProps) {
       <p className="text-xs leading-relaxed text-[#524B43] dark:text-white/75">
         {entry.cardLinkNote}
       </p>
+
+      <WhoSetsTheRules country={country} embedded />
     </Card>
   );
 }

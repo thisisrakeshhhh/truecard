@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
@@ -13,28 +14,47 @@ export const metadata: Metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
       <Breadcrumbs items={[{ label: 'Financial Disclaimer' }]} />
 
-      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+      <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] dark:text-white">
         Financial Disclaimer
       </h1>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-        Last updated: {LAST_UPDATED}
+      <p className="mt-2 text-xs text-[#5C544B] dark:text-white/70">
+        Last reviewed: {LAST_UPDATED}
       </p>
 
-      <Card className="mt-8 space-y-4 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <Card className="mt-8 space-y-4 text-sm leading-relaxed text-[#524B43] dark:text-white/75">
         <p>
-          TrueCard is an independent educational tool, not a licensed
-          financial advisor, credit counselor, tax professional, or lender.
+          <strong>Educational purpose only:</strong> TrueCard is an independent
+          educational resource designed to illustrate credit card fee and
+          interest math. Nothing on this site constitutes financial, legal, tax,
+          or investment advice.
         </p>
         <p>
-          Calculator outputs are mathematical approximations based on the inputs
-          you provide. Actual credit card interest depends on daily average
-          balance compounding, grace period loss rules, minimum fee floors, and
-          issuer-specific billing cycles. Always review your official
-          cardholder agreement or consult a qualified advisor before making
-          borrowing or repayment decisions.
+          <strong>Not a lender, bank, or broker:</strong> TrueCard does not
+          issue credit cards, offer loans, broker financial products, or act as
+          a licensed financial advisor. We have <strong>no affiliation</strong>{' '}
+          with any bank, card network, credit bureau, or government regulator.
+        </p>
+        <p>
+          <strong>Figures may be outdated or approximate:</strong> Calculator
+          outputs and market ranges are mathematical estimates based on the
+          inputs you enter. Actual card charges depend on daily average balance
+          compounding, grace period loss rules, minimum fee floors, and your
+          issuer’s specific terms (e.g. MITC / Key Fact Statement, Summary Box,
+          or cardholder agreement). Always verify exact terms directly with your
+          issuer before making borrowing or repayment decisions.
+        </p>
+        <p>
+          Spotted an inaccuracy? Please visit our{' '}
+          <Link
+            href="/corrections"
+            className="font-semibold text-[#B03A20] hover:underline dark:text-[#E9876C]"
+          >
+            Corrections &amp; Report an Error page
+          </Link>
+          .
         </p>
       </Card>
     </div>
