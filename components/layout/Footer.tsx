@@ -44,6 +44,11 @@ export function Footer() {
                   Money Flow Map
                 </Link>
               </li>
+              <li>
+                <Link href="/brain/present-bias" className="hover:text-white">
+                  Present Bias Demo
+                </Link>
+              </li>
             </ul>
           </div>
 
