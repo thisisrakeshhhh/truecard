@@ -163,9 +163,9 @@ export default function HomePage() {
               </div>
               <div>
                 <p className="font-display text-2xl font-semibold text-white">
-                  0
+                  No
                 </p>
-                <p className="text-xs text-white/75">Affiliate Bias</p>
+                <p className="text-xs text-white/75">affiliate links</p>
               </div>
             </div>
           </div>

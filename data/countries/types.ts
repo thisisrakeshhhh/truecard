@@ -21,6 +21,13 @@ export interface CountryFaq {
   answer: string;
 }
 
+export interface CountryWorkedExample {
+  title: string;
+  scenario: string;
+  lines: Array<{ label: string; value: string }>;
+  takeaway: string;
+}
+
 export interface CountryConfig {
   code: CountryCode;
   slug: CountryCode;
@@ -51,6 +58,7 @@ export interface CountryConfig {
     paymentMax: number;
   };
   marketBenchmarks: MarketBenchmark[];
+  workedExample: CountryWorkedExample;
   localRules: LocalRule[];
   faqs: CountryFaq[];
   seo: {

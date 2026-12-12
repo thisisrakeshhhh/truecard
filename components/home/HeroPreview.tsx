@@ -86,16 +86,20 @@ export function HeroPreview() {
               Estimated Net Yearly Outcome
             </span>
             <span
-              className={`font-display text-2xl font-semibold tabular-nums ${
+              className={`font-display text-xl font-semibold tabular-nums ${
                 result.netCostAfterRewards <= 0
                   ? 'text-[#16130F]'
                   : 'text-[#B03A20]'
               }`}
             >
               <AnimatedNumber
-                value={result.netCostAfterRewards}
+                value={Math.abs(result.netCostAfterRewards)}
                 formatter={(n) =>
-                  n < 0 ? `Earns ${fmt(Math.abs(n))}/yr` : `${fmt(n)}/yr`
+                  result.netCostAfterRewards < 0
+                    ? `You gain ${fmt(n)} a year`
+                    : result.netCostAfterRewards === 0
+                      ? `Break even (${fmt(0)})`
+                      : `You lose ${fmt(n)} a year`
                 }
               />
             </span>

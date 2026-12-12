@@ -75,6 +75,22 @@ export const US_CONFIG: CountryConfig = {
       lastUpdated: 'December 2026',
     },
   ],
+  workedExample: {
+    title: 'Everyday $95 US Cash-Back Card With a Carried Balance',
+    scenario:
+      'A US cardholder spends $2,200/month ($26,400/year), carries $1,800 on average at 22.8% APR, pays one $32 late fee, and spends $1,200 abroad at a 3% foreign transaction fee.',
+    lines: [
+      { label: 'Yearly Interest ($1,800 × 22.8%)', value: '$410.40' },
+      { label: 'Annual Fee', value: '$95.00' },
+      { label: 'Late Payment Fee (1 × $32)', value: '$32.00' },
+      { label: 'Foreign Transaction Fee ($1,200 × 3%)', value: '$36.00' },
+      { label: 'Gross Yearly Cost', value: '$573.40' },
+      { label: 'Cash-Back Rewards ($26,400 × 1.5%)', value: '-$396.00' },
+      { label: 'Net Yearly Outcome', value: 'You lose $177.40' },
+    ],
+    takeaway:
+      'Interest alone ($410.40) exceeds every dollar of cash back ($396.00)—clearing the carried balance flips this card from a loss to a gain.',
+  },
   localRules: [
     {
       title: 'Penalty APR & Loss of Grace Period',

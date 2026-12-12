@@ -74,6 +74,21 @@ export const UK_CONFIG: CountryConfig = {
       lastUpdated: 'December 2026',
     },
   ],
+  workedExample: {
+    title: 'No-Fee UK Card With Holiday Spend & One £12 Default Charge',
+    scenario:
+      'A UK cardholder spends £1,400/month (£16,800/year) earning 0.5% cashback, carries £1,200 at 23.5% APR, incurs one £12 default fee, and puts £1,000 of European travel on a 2.99% non-sterling card.',
+    lines: [
+      { label: 'Yearly Interest (£1,200 × 23.5%)', value: '£282.00' },
+      { label: 'Default Late Fee (1 × £12)', value: '£12.00' },
+      { label: 'Non-Sterling Fee (£1,000 × 2.99%)', value: '£29.90' },
+      { label: 'Gross Yearly Cost', value: '£323.90' },
+      { label: 'Cashback Earned (£16,800 × 0.5%)', value: '-£84.00' },
+      { label: 'Net Yearly Outcome', value: 'You lose £239.90' },
+    ],
+    takeaway:
+      'Because UK interchange caps keep cashback modest (often 0.25%–0.5%), even a single £12 fee and occasional non-sterling spending can quickly outstrip rewards.',
+  },
   localRules: [
     {
       title: 'Representative APR vs. Purchase Interest Rate',

@@ -175,6 +175,34 @@ export default async function CountryPage({
         </div>
       </section>
 
+      {/* Unique Worked Example */}
+      <section className="mt-12">
+        <Card variant="dark">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-white">
+            Worked Example: {country.workedExample.title}
+          </h2>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-white/75">
+            {country.workedExample.scenario}
+          </p>
+          <dl className="mt-5 divide-y divide-white/10 text-sm">
+            {country.workedExample.lines.map((line) => (
+              <div
+                key={line.label}
+                className="flex items-center justify-between gap-4 py-2.5"
+              >
+                <dt className="text-white/75">{line.label}</dt>
+                <dd className="font-semibold tabular-nums text-white">
+                  {line.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 rounded-2xl bg-white/[0.06] px-4 py-3 text-xs leading-relaxed font-medium text-[#E9876C] ring-1 ring-white/10">
+            {country.workedExample.takeaway}
+          </p>
+        </Card>
+      </section>
+
       {/* Local Rules Explained */}
       <section className="mt-12 space-y-4">
         <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-[#16130F] dark:text-white">

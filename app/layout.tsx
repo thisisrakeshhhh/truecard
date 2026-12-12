@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Archivo, Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
+import { ConsentBanner } from '@/components/layout/ConsentBanner';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
+          <ConsentBanner />
         </ThemeProvider>
       </body>
     </html>

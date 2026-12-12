@@ -56,8 +56,8 @@ export const AE_CONFIG: CountryConfig = {
     },
     {
       label: 'Typical UAE Monthly Interest Rate',
-      value: '3.19% – 3.5% / mo',
-      note: 'Quoted monthly in the UAE, translating to roughly 38%–42% annualized APR on revolving balances.',
+      value: '38.3%–42% APR (3.19%–3.5%/mo, simple annual)',
+      note: 'Quoted monthly in the UAE. For example, 3.5%/month equals 42% APR (simple annual) and 51.1% effective annual rate if compounded monthly via (1 + m)^12 − 1.',
       sourceName: 'UAE Banking Key Facts Statements',
       lastUpdated: 'December 2026',
     },
@@ -69,11 +69,28 @@ export const AE_CONFIG: CountryConfig = {
       lastUpdated: 'December 2026',
     },
   ],
+  workedExample: {
+    title: 'UAE Expat Card With AED 230 Late Fee Cap & 5% VAT',
+    scenario:
+      'A UAE resident spends AED 6,000/month (AED 72,000/year) on an AED 400 card earning 1.5% cashback, carries AED 4,000 at 39.9% APR (3.325%/month, simple annual), hits the AED 230 late fee cap once, and spends AED 8,000 in non-AED currencies at 3%.',
+    lines: [
+      { label: 'Yearly Interest (AED 4,000 × 39.9%)', value: 'AED 1,596.00' },
+      { label: 'Annual Fee', value: 'AED 400.00' },
+      { label: 'Capped Late Fee (1 × AED 230)', value: 'AED 230.00' },
+      { label: 'Non-AED FX Markup (AED 8,000 × 3%)', value: 'AED 240.00' },
+      { label: '5% VAT (on AED 870 bank fees only)', value: 'AED 43.50' },
+      { label: 'Gross Yearly Cost', value: 'AED 2,509.50' },
+      { label: 'Cashback Earned (AED 72,000 × 1.5%)', value: '-AED 1,080.00' },
+      { label: 'Net Yearly Outcome', value: 'You lose AED 1,429.50' },
+    ],
+    takeaway:
+      'UAE 5% VAT applies to explicit fees (making an AED 230 late fee bill at AED 241.50), while revolving interest at 3.325%/month drives over 60% of the total bill.',
+  },
   localRules: [
     {
-      title: 'Monthly Rate Quoting vs. Effective APR',
+      title: 'Monthly Rate Quoting vs. Simple & Effective APR',
       summary:
-        'UAE banks advertise 3.19%–3.5% monthly interest rather than an annual rate. On an annualized basis, carrying a balance costs ~39%–42% per year.',
+        'UAE banks advertise 3.19%–3.5% monthly interest rather than an annual rate. On a simple annual basis that is 38.3%–42% APR; if compounded monthly via (1 + m)^12 − 1, 3.5%/month equals a 51.1% effective annual rate.',
     },
     {
       title: '5% VAT on Fees (Capped Fees Are Pre-VAT)',
@@ -98,9 +115,9 @@ export const AE_CONFIG: CountryConfig = {
         'No. Margin/interest charges are exempt from VAT, but 5% VAT applies to explicit service fees such as annual fees, late fees, and foreign transaction fees.',
     },
     {
-      question: 'Why does a 3.25% monthly rate equal nearly 40% APR?',
+      question: 'Why is 3.25% monthly shown as 39% APR (simple annual)?',
       answer:
-        'Because 3.25% × 12 = 39% nominal APR, and daily compounding pushes the effective annual cost even higher if you carry a balance all year.',
+        'Because 3.25% × 12 = 39% APR (simple annual). If interest compounds monthly via (1 + 0.0325)^12 − 1, the effective annual rate is 46.8% (and at 3.5%/month, 42% simple APR equals 51.1% effective).',
     },
     {
       question: 'What happens if I only pay the 5% minimum in the UAE?',

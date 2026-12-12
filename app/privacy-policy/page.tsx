@@ -53,14 +53,25 @@ export default function PrivacyPolicyPage() {
 
         <Card>
           <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            3. Advertising &amp; Google AdSense
+            3. Advertising &amp; Consent
           </h2>
-          <p className="mt-2">
-            TrueCard may display advertisements served by Google AdSense.
-            Third-party vendors, including Google, use cookies to serve ads
-            based on prior visits to this or other websites. You may opt out of
-            personalized advertising by visiting Google’s Ads Settings.
-          </p>
+          {process.env.NEXT_PUBLIC_ADS_ENABLED === 'true' ? (
+            <p className="mt-2">
+              Advertising is currently enabled. Third-party vendors, including
+              Google AdSense, may use cookies or similar identifiers to serve
+              ads based on visits to this or other websites, subject to your
+              consent choices. You can manage ad personalization via Google’s
+              Ads Settings. Your calculator inputs never leave your browser.
+            </p>
+          ) : (
+            <p className="mt-2">
+              Advertising is currently disabled (<code>ADS_ENABLED=false</code>),
+              so TrueCard does not serve ad scripts or set advertising cookies.
+              If advertising is enabled in the future, a consent banner will
+              appear before advertising cookies are used. Your calculator inputs
+              never leave your browser.
+            </p>
+          )}
         </Card>
       </div>
     </div>

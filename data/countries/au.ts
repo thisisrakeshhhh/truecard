@@ -72,6 +72,22 @@ export const AU_CONFIG: CountryConfig = {
       lastUpdated: 'December 2026',
     },
   ],
+  workedExample: {
+    title: 'Australian Points Card With 85% Redemption Value',
+    scenario:
+      'An Australian cardholder spends A$2,200/month (A$26,400/year) on a A$149 card earning 1.0% headline points valued at 85%, carries A$1,600 at 19.5% p.a., misses one payment (A$20), and spends A$1,500 with overseas merchants at 3%.',
+    lines: [
+      { label: 'Yearly Interest (A$1,600 × 19.5%)', value: 'A$312.00' },
+      { label: 'Annual Fee', value: 'A$149.00' },
+      { label: 'Late Payment Fee (1 × A$20)', value: 'A$20.00' },
+      { label: 'International Fee (A$1,500 × 3%)', value: 'A$45.00' },
+      { label: 'Gross Yearly Cost', value: 'A$526.00' },
+      { label: 'Adjusted Rewards (A$26,400 × 1% × 0.85)', value: '-A$224.40' },
+      { label: 'Net Yearly Outcome', value: 'You lose A$301.60' },
+    ],
+    takeaway:
+      'When points redeem below 1 cent each, a A$149 annual fee plus overseas merchant fees leaves the card firmly in net loss even before revolving interest.',
+  },
   localRules: [
     {
       title: 'Overseas Merchant AUD Billing Still Triggers FX Fees',

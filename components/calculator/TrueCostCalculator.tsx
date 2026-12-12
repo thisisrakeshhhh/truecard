@@ -184,10 +184,10 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
 
   const isNetGain = result.netCostAfterRewards < 0;
   const verdictHeadline = isNetGain
-    ? `This card earns you ${fmt(Math.abs(result.netCostAfterRewards))}/year`
+    ? `You gain ${fmt(Math.abs(result.netCostAfterRewards))} a year`
     : result.netCostAfterRewards === 0
-      ? `This card breaks even (${fmt(0)}/year)`
-      : `This card costs you ${fmt(result.netCostAfterRewards)}/year`;
+      ? `You break even (${fmt(0)} a year)`
+      : `You lose ${fmt(result.netCostAfterRewards)} a year`;
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-start">

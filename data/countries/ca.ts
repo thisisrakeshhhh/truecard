@@ -75,6 +75,22 @@ export const CA_CONFIG: CountryConfig = {
       lastUpdated: 'December 2026',
     },
   ],
+  workedExample: {
+    title: 'CA$120 Canadian Rewards Card Used for US Online Shopping',
+    scenario:
+      'A Canadian household spends CA$2,000/month (CA$24,000/year) earning 1.5%, carries CA$1,500 at 19.99% APR, pays one CA$29 late charge, and buys CA$1,500 of USD-billed goods at the standard 2.5% conversion fee.',
+    lines: [
+      { label: 'Yearly Interest (CA$1,500 × 19.99%)', value: 'CA$299.85' },
+      { label: 'Annual Fee', value: 'CA$120.00' },
+      { label: 'Late Payment Fee (1 × CA$29)', value: 'CA$29.00' },
+      { label: 'FX Conversion Fee (CA$1,500 × 2.5%)', value: 'CA$37.50' },
+      { label: 'Gross Yearly Cost', value: 'CA$486.35' },
+      { label: 'Rewards Earned (CA$24,000 × 1.5%)', value: '-CA$360.00' },
+      { label: 'Net Yearly Outcome', value: 'You lose CA$126.35' },
+    ],
+    takeaway:
+      'Moving USD spend to a no-FX-fee card saves CA$37.50 instantly, while clearing the CA$1,500 revolving balance removes CA$299.85 in interest.',
+  },
   localRules: [
     {
       title: 'The 2.5% Foreign Currency Conversion Fee',

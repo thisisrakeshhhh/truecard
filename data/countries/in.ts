@@ -49,8 +49,8 @@ export const IN_CONFIG: CountryConfig = {
   marketBenchmarks: [
     {
       label: 'Typical Indian Card APR',
-      value: '35% – 45% p.a.',
-      note: 'Finance charges typically run 3.0%–3.75% per month (~36%–45% annualized) on revolving balances.',
+      value: '36%–45% APR (3.0%–3.75%/mo, simple annual)',
+      note: 'At 3.5%/month, the simple annual rate is 42% APR; if compounded monthly via (1 + m)^12 − 1, the effective annual rate is 51.1%.',
       sourceName: 'RBI Master Direction on Credit Cards',
       lastUpdated: 'December 2026',
     },
@@ -69,6 +69,23 @@ export const IN_CONFIG: CountryConfig = {
       lastUpdated: 'December 2026',
     },
   ],
+  workedExample: {
+    title: 'First-Year Indian Card With 18% GST on Fees & Interest',
+    scenario:
+      'A cardholder in India spends ₹35,000/month (₹4,20,000/year) on a card with a ₹1,000 joining fee and ₹1,000 annual fee, carries ₹15,000 at 42% APR (3.5%/month, simple annual), pays one ₹750 late fee, spends ₹25,000 abroad at 3.5% markup, and earns 1.5% points valued at 75%.',
+    lines: [
+      { label: 'Yearly Interest (₹15,000 × 42%)', value: '₹6,300.00' },
+      { label: 'Joining + Annual Fee', value: '₹2,000.00' },
+      { label: 'Late Fee (1 × ₹750)', value: '₹750.00' },
+      { label: 'Forex Markup (₹25,000 × 3.5%)', value: '₹875.00' },
+      { label: '18% GST (on ₹9,925 fees + interest)', value: '₹1,786.50' },
+      { label: 'Gross Yearly Cost', value: '₹11,711.50' },
+      { label: 'Adjusted Rewards (₹4,20,000 × 1.5% × 0.75)', value: '-₹4,725.00' },
+      { label: 'Net Yearly Outcome', value: 'You lose ₹6,986.50' },
+    ],
+    takeaway:
+      'GST adds ₹1,786.50 on top of the headline bank charges—and if you pay only the minimum due, lost grace-period interest pushes the loss far higher.',
+  },
   localRules: [
     {
       title: '18% GST Multiplier on Every Fee',
@@ -93,9 +110,9 @@ export const IN_CONFIG: CountryConfig = {
         'Yes. In India, 18% GST is mandatorily added to joining fees, annual renewal fees, late payment fees, forex markup fees, cash advance fees, and finance charges.',
     },
     {
-      question: 'Why is Indian credit card interest so high (36%–45% APR)?',
+      question: 'Why is Indian credit card interest so high (42% APR / 3.5% monthly)?',
       answer:
-        'Unsecured revolving credit in India is typically priced at 3.0%–3.75% per month, compounding to roughly 42%–45% annualized.',
+        'Unsecured revolving credit in India is typically priced at 3.0%–3.75% per month (36%–45% APR, simple annual). At 3.5%/month, the effective annual rate if compounded monthly is (1 + 0.035)^12 − 1 = 51.1%.',
     },
     {
       question: 'What happens if I pay only the Minimum Amount Due (5%)?',

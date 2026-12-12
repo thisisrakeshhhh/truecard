@@ -17,7 +17,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-xs leading-relaxed text-white/75">
-              Independent credit card cost &amp; payoff calculators. All math runs locally in your browser—no sign-ups, no data collection, no bank affiliate bias.
+              Independent credit card cost &amp; payoff calculators. Your calculator inputs never leave your browser.
             </p>
             <p className="text-xs text-white/70">
               Last updated: December 9, 2026
