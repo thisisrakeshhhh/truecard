@@ -1,13 +1,12 @@
 import Link from 'next/link';
-import { DISCLAIMER_ONE_LINE, LAST_UPDATED } from '@/lib/seo';
+import { DISCLAIMER_ONE_LINE } from '@/lib/seo';
 
 interface PageReviewFooterProps {
-  lastReviewed?: string;
+  /** Required per-page ISO review date (YYYY-MM-DD) from PAGE_REVIEW_DATES. */
+  lastReviewed: string;
 }
 
-export function PageReviewFooter({
-  lastReviewed = LAST_UPDATED,
-}: PageReviewFooterProps) {
+export function PageReviewFooter({ lastReviewed }: PageReviewFooterProps) {
   return (
     <div className="mt-8 flex flex-col gap-2 rounded-2xl border border-[#E3DACF] bg-[#FBF9F6] px-4 py-3 text-xs text-[#5C544B] sm:flex-row sm:items-center sm:justify-between dark:border-white/12 dark:bg-white/[0.04] dark:text-white/70">
       <p>

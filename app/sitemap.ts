@@ -1,14 +1,13 @@
 import type { MetadataRoute } from 'next';
 import { COUNTRY_LIST } from '@/data/countries';
-import { RATES } from '@/data/rates';
-import { isValidIsoDate } from '@/lib/rates/rateContext';
-import { LAST_UPDATED_ISO, SITE_URL } from '@/lib/seo';
+import { PAGE_REVIEW_DATES, type ReviewedRoute } from '@/data/reviewDates';
+import { SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = [
-    '',
+  const staticRoutes: ReviewedRoute[] = [
+    '/',
     '/calculator',
     '/payoff',
     '/flow',
@@ -23,12 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
-    url: `${SITE_URL}${route}`,
-    lastModified: LAST_UPDATED_ISO,
+    url: `${SITE_URL}${route === '/' ? '' : route}`,
+    lastModified: PAGE_REVIEW_DATES[route],
     changeFrequency:
-      route === '' || route === '/calculator' ? 'weekly' : 'monthly',
+      route === '/' || route === '/calculator' ? 'weekly' : 'monthly',
     priority:
-      route === ''
+      route === '/'
         ? 1.0
         : route === '/calculator' || route === '/payoff'
           ? 0.9
@@ -36,10 +35,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const countryEntries: MetadataRoute.Sitemap = COUNTRY_LIST.map((c) => {
-    const checkedOn = RATES[c.code].checkedOn;
+    const route = `/${c.slug}` as ReviewedRoute;
     return {
-      url: `${SITE_URL}/${c.slug}`,
-      lastModified: isValidIsoDate(checkedOn) ? checkedOn : LAST_UPDATED_ISO,
+      url: `${SITE_URL}${route}`,
+      lastModified: PAGE_REVIEW_DATES[route],
       changeFrequency: 'monthly',
       priority: 0.8,
     };

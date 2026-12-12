@@ -6,6 +6,7 @@ import { ToolGuideSection } from '@/components/content/ToolGuideSection';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { US_CONFIG } from '@/data/countries';
+import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -121,10 +122,10 @@ export default function PayoffPage() {
           'Switch recurring subscriptions to a debit card while paying down revolving debt so new charges do not accrue immediate interest.',
         ]}
         faqs={payoffFaqs}
-        lastUpdated={LAST_UPDATED}
+        lastUpdated={PAGE_REVIEW_DATES['/payoff']}
       />
 
-      <PageReviewFooter lastReviewed={LAST_UPDATED} />
+      <PageReviewFooter lastReviewed={PAGE_REVIEW_DATES['/payoff']} />
     </div>
   );
 }

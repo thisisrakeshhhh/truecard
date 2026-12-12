@@ -12,6 +12,7 @@ import { AdSlot } from '@/components/ui/AdSlot';
 import { Card } from '@/components/ui/Card';
 import { COUNTRY_LIST, getCountryConfig } from '@/data/countries';
 import { RATES } from '@/data/rates';
+import { PAGE_REVIEW_DATES, type ReviewedRoute } from '@/data/reviewDates';
 import { isValidIsoDate } from '@/lib/rates/rateContext';
 import {
   buildFaqJsonLd,
@@ -240,7 +241,9 @@ export default async function CountryPage({
         {country.disclosureDocument} for exact terms.
       </div>
 
-      <PageReviewFooter lastReviewed={lastUpdatedText} />
+      <PageReviewFooter
+        lastReviewed={PAGE_REVIEW_DATES[`/${country.slug}` as ReviewedRoute]}
+      />
     </div>
   );
 }

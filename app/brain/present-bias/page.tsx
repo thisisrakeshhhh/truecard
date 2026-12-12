@@ -5,6 +5,7 @@ import { PageReviewFooter } from '@/components/layout/PageReviewFooter';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AdSlot } from '@/components/ui/AdSlot';
+import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -83,7 +84,9 @@ export default function PresentBiasPage() {
         <AdSlot variant="leaderboard" />
       </div>
 
-      <PageReviewFooter lastReviewed={LAST_UPDATED} />
+      <PageReviewFooter
+        lastReviewed={PAGE_REVIEW_DATES['/brain/present-bias']}
+      />
     </div>
   );
 }

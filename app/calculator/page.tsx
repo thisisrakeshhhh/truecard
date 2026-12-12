@@ -7,6 +7,7 @@ import { ToolGuideSection } from '@/components/content/ToolGuideSection';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COUNTRY_LIST, US_CONFIG } from '@/data/countries';
+import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -110,10 +111,10 @@ export default function CalculatorPage() {
           'Re-evaluate annual fee cards once a year: if net rewards minus the fee are lower than a 1.5%–2% no-fee card, downgrade instead of canceling.',
         ]}
         faqs={country.faqs}
-        lastUpdated={LAST_UPDATED}
+        lastUpdated={PAGE_REVIEW_DATES['/calculator']}
       />
 
-      <PageReviewFooter lastReviewed={LAST_UPDATED} />
+      <PageReviewFooter lastReviewed={PAGE_REVIEW_DATES['/calculator']} />
     </div>
   );
 }

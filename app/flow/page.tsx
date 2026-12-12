@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Accordion } from '@/components/ui/Accordion';
 import { AdSlot } from '@/components/ui/AdSlot';
+import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -99,7 +100,7 @@ export default function MoneyFlowPage() {
         </div>
       </section>
 
-      <PageReviewFooter lastReviewed={LAST_UPDATED} />
+      <PageReviewFooter lastReviewed={PAGE_REVIEW_DATES['/flow']} />
     </div>
   );
 }
