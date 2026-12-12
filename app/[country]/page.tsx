@@ -3,12 +3,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CountryEditionClient } from '@/components/country/CountryEditionClient';
+import { RateContext } from '@/components/rates/RateContext';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Accordion } from '@/components/ui/Accordion';
 import { AdSlot } from '@/components/ui/AdSlot';
 import { Card } from '@/components/ui/Card';
 import { COUNTRY_LIST, getCountryConfig } from '@/data/countries';
+import { RATES } from '@/data/rates';
+import { isValidIsoDate } from '@/lib/rates/rateContext';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -53,6 +56,11 @@ export default async function CountryPage({
     notFound();
   }
 
+  const rateEntry = RATES[country.code];
+  const lastUpdatedText = isValidIsoDate(rateEntry.checkedOn)
+    ? `${country.lastUpdated} (rate checked ${rateEntry.checkedOn})`
+    : country.lastUpdated;
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd
@@ -79,7 +87,7 @@ export default async function CountryPage({
             <ShieldCheck className="h-3.5 w-3.5 text-[#C2462A]" />
             <span>
               {country.name} Edition • {country.currency.code} • Last updated{' '}
-              {country.lastUpdated}
+              {lastUpdatedText}
             </span>
           </div>
           <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] sm:text-4xl dark:text-white">
@@ -109,6 +117,10 @@ export default async function CountryPage({
       </div>
 
       <CountryEditionClient country={country} />
+
+      <div className="mt-10">
+        <RateContext country={country.code} />
+      </div>
 
       <div className="my-12">
         <AdSlot variant="leaderboard" />

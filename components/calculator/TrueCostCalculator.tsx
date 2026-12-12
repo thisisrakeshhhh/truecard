@@ -20,6 +20,7 @@ import { Slider } from '@/components/ui/Slider';
 import type { CountryConfig } from '@/data/countries';
 import { calculateTrueCost, type TrueCostInput } from '@/lib/calc';
 import { formatCurrency } from '@/lib/format';
+import { calculateAprScenario } from '@/lib/rates/rateContext';
 import type { BreakdownSlice } from './CostBreakdownChart';
 
 const CostBreakdownChart = dynamic(() => import('./CostBreakdownChart'), {
@@ -60,6 +61,7 @@ const NUMERIC_PARAM_KEYS: Record<NumericField, string> = {
 export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
   const searchParams = useSearchParams();
   const [inputs, setInputs] = useState<TrueCostInput>(country.defaults);
+  const [aprScenarioDelta, setAprScenarioDelta] = useState<number>(0);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -89,6 +91,13 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
   }, [country, searchParams]);
 
   const result = useMemo(() => calculateTrueCost(inputs), [inputs]);
+  const aprScenario = useMemo(
+    () =>
+      aprScenarioDelta > 0
+        ? calculateAprScenario(inputs, aprScenarioDelta)
+        : null,
+    [inputs, aprScenarioDelta],
+  );
 
   const fmt = (n: number, decimals = 0) =>
     formatCurrency(n, country.currency.locale, country.currency.code, decimals);
@@ -466,6 +475,47 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
                 </span>
               </div>
             )}
+
+            {/* What if my APR changes? (Scenario, not a forecast) */}
+            <div className="space-y-2.5 rounded-2xl border border-[#ECE5DC] bg-white p-3.5 text-xs dark:border-white/10 dark:bg-white/[0.04]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-semibold text-[#16130F] dark:text-white">
+                  What if my APR changes?
+                </span>
+                <span className="text-[11px] font-medium text-[#5C544B] dark:text-white/65">
+                  scenario, not a forecast
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {[0, 0.25, 0.5, 1, 2].map((delta) => (
+                  <button
+                    key={delta}
+                    type="button"
+                    onClick={() => setAprScenarioDelta(delta)}
+                    className={`rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+                      aprScenarioDelta === delta
+                        ? 'bg-[#16130F] text-white dark:bg-[#B03A20]'
+                        : 'border border-[#E3DACF] bg-[#FBF9F6] text-[#16130F] hover:border-[#B03A20] dark:border-white/15 dark:bg-white/5 dark:text-white'
+                    }`}
+                  >
+                    {delta === 0 ? 'Base' : `+${delta} pp`}
+                  </button>
+                ))}
+              </div>
+              {aprScenario && (
+                <p className="text-[11px] leading-relaxed text-[#524B43] tabular-nums dark:text-white/75">
+                  At <strong>{aprScenario.scenarioApr}% APR</strong> (+
+                  {aprScenario.deltaPctPoints} pp), yearly interest changes by{' '}
+                  <strong className="text-[#B03A20] dark:text-[#E9876C]">
+                    +{fmt(aprScenario.yearlyInterestChange)}/yr
+                  </strong>
+                  {aprScenario.netCostChange !== aprScenario.yearlyInterestChange
+                    ? ` (+${fmt(aprScenario.netCostChange)}/yr net including tax)`
+                    : ''}
+                  .
+                </p>
+              )}
+            </div>
 
             {/* Rewards vs Fees Bar */}
             <div className="space-y-2.5 rounded-2xl border border-[#ECE5DC] bg-white p-4 dark:border-white/10 dark:bg-white/[0.04]">
