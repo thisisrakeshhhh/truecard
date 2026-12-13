@@ -1,0 +1,16 @@
+[
+  {
+    "claim": "A credit card grace period generally requires paying the full statement balance on time; carrying a balance or taking a cash advance typically removes the interest-free window.",
+    "sourceUrl": "https://www.consumerfinance.gov/consumer-tools/credit-cards/",
+    "sourceSection": "Grace Periods and How Interest Works",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "In Canada, federal rules require at least a 21-day interest-free grace period on new purchases when the balance is paid in full.",
+    "sourceUrl": "https://www.canada.ca/en/financial-consumer-agency/services/credit-cards/how-credit-cards-work.html",
+    "sourceSection": "Grace Period Rules",
+    "verified": false,
+    "checkedOn": null
+  }
+]
