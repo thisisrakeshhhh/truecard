@@ -1,0 +1,16 @@
+[
+  {
+    "claim": "Many US variable-rate credit cards are indexed to the prime rate, which generally moves with changes in the Federal Reserve's federal funds target range.",
+    "sourceUrl": "https://www.consumerfinance.gov/data-research/research-reports/the-consumer-credit-card-market/",
+    "sourceSection": "Interest Rates and Variable APR Pricing",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "Outside the US (UK, Canada, Australia, India, UAE), credit card interest rates are typically set by individual issuers under their cardholder agreements rather than automatically indexed one-for-one to central bank policy rates.",
+    "sourceUrl": "https://www.fca.org.uk/consumers/credit-cards",
+    "sourceSection": "Interest Rates and Card Agreements",
+    "verified": false,
+    "checkedOn": null
+  }
+]
