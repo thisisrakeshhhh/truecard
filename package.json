@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/check-no-todo.mjs",
+    "build": "next build && node scripts/check-no-todo.mjs && node scripts/check-content.mjs",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
@@ -12,8 +12,10 @@
   },
   "dependencies": {
     "framer-motion": "^15.0.2",
+    "gray-matter": "^4.0.3",
     "lucide-react": "^1.89.0",
     "next": "^15.1.0",
+    "next-mdx-remote": "^6.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "recharts": "^3.11.3"

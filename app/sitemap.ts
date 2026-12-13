@@ -1,6 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { COUNTRY_LIST } from '@/data/countries';
 import { PAGE_REVIEW_DATES, type ReviewedRoute } from '@/data/reviewDates';
+import {
+  CATEGORY_SLUGS,
+  getPublishedArticles,
+  LEARN_CATEGORIES,
+} from '@/lib/learn/content';
 import { SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-static';
@@ -43,5 +48,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticEntries, ...countryEntries];
+  const publishedArticles = getPublishedArticles();
+  const learnEntries: MetadataRoute.Sitemap =
+    publishedArticles.length > 0
+      ? [
+          {
+            url: `${SITE_URL}/learn`,
+            lastModified: PAGE_REVIEW_DATES['/'].lastUpdated,
+            changeFrequency: 'weekly',
+            priority: 0.85,
+          },
+          ...LEARN_CATEGORIES.map((cat) => ({
+            url: `${SITE_URL}/learn/category/${CATEGORY_SLUGS[cat]}`,
+            lastModified: PAGE_REVIEW_DATES['/'].lastUpdated,
+            changeFrequency: 'weekly' as const,
+            priority: 0.75,
+          })),
+          ...publishedArticles.map((a) => ({
+            url: `${SITE_URL}/learn/${a.frontmatter.slug}`,
+            lastModified: a.frontmatter.updated,
+            changeFrequency: 'monthly' as const,
+            priority: 0.8,
+          })),
+        ]
+      : [];
+
+  return [...staticEntries, ...countryEntries, ...learnEntries];
 }

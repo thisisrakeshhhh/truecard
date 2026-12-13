@@ -1,0 +1,373 @@
+{
+  "minimum-amount-due-interest-india": {
+    "id": "minimum-amount-due-interest-india",
+    "title": "Carrying ₹15,000 + ₹35,000 Monthly Spend at 42% APR (18% GST)",
+    "scenario": "Compares paying an average carried balance of ₹15,000 with grace period intact versus losing the grace period on new purchases when paying only the minimum.",
+    "lines": [
+      {
+        "label": "Revolving Interest (₹15,000 × 42%)",
+        "value": "₹6,300"
+      },
+      {
+        "label": "New Purchase Interest Estimate (Minimum Due ON)",
+        "value": "₹7,350"
+      },
+      {
+        "label": "Total Yearly Interest (Minimum Due ON)",
+        "value": "₹13,650"
+      },
+      {
+        "label": "18% GST on Interest",
+        "value": "₹2,457"
+      },
+      {
+        "label": "Gross Yearly Cost (Minimum Due ON)",
+        "value": "₹16,107"
+      }
+    ],
+    "takeaway": "With minimum-due interest active, annual interest and GST total ₹16,107 compared to ₹7,434 without new-purchase interest.",
+    "raw": {
+      "revolvingInterest": 6300,
+      "newPurchaseInterest": 7350,
+      "yearlyInterestOn": 13650,
+      "taxOn": 2457,
+      "totalYearlyCostOn": 16107,
+      "totalYearlyCostOff": 7434
+    }
+  },
+  "gst-on-credit-card-interest-and-fees-india": {
+    "id": "gst-on-credit-card-interest-and-fees-india",
+    "title": "18% GST on Fees and Interest (India Defaults)",
+    "scenario": "Annual spend ₹4,20,000, ₹1,000 joining + ₹1,000 annual fee, ₹15,000 carried balance at 42% APR, one ₹750 late fee, and ₹25,000 foreign spend at 3.5%.",
+    "lines": [
+      {
+        "label": "Yearly Interest",
+        "value": "₹6,300"
+      },
+      {
+        "label": "Total Card Fees",
+        "value": "₹3,625"
+      },
+      {
+        "label": "18% GST (Fees + Interest)",
+        "value": "₹1,786.5"
+      },
+      {
+        "label": "Gross Yearly Cost",
+        "value": "₹11,711.5"
+      },
+      {
+        "label": "Estimated Rewards",
+        "value": "-₹4,725"
+      },
+      {
+        "label": "Net Yearly Cost",
+        "value": "₹6,986.5"
+      }
+    ],
+    "takeaway": "18% GST adds ₹1,786.5 to the annual bill before subtracting rewards.",
+    "raw": {
+      "yearlyInterest": 6300,
+      "feesTotal": 3625,
+      "tax": 1786.5,
+      "totalYearlyCost": 11711.5,
+      "netCostAfterRewards": 6986.5
+    }
+  },
+  "credit-card-late-fee-india-how-it-is-charged": {
+    "id": "credit-card-late-fee-india-how-it-is-charged",
+    "title": "Two ₹750 Late Fees With 18% GST",
+    "scenario": "Assumes two missed due dates in a year at ₹750 per late fee and 18% GST, with zero carried balance.",
+    "lines": [
+      {
+        "label": "Base Late Fees (2 × ₹750)",
+        "value": "₹1,500"
+      },
+      {
+        "label": "18% GST on Late Fees",
+        "value": "₹270"
+      },
+      {
+        "label": "Total Yearly Late-Fee Cost",
+        "value": "₹1,770"
+      }
+    ],
+    "takeaway": "Each ₹750 late fee bills at ₹885 once 18% GST is included.",
+    "raw": {
+      "lateFees": 1500,
+      "tax": 270,
+      "totalYearlyCost": 1770
+    }
+  },
+  "forex-markup-with-gst-india": {
+    "id": "forex-markup-with-gst-india",
+    "title": "₹1,00,000 International Spend at 3.5% Markup + 18% GST",
+    "scenario": "Models ₹1,00,000 in annual foreign currency spending on a card with a 3.5% forex markup and 18% GST.",
+    "lines": [
+      {
+        "label": "Forex Markup (3.5% × ₹1,00,000)",
+        "value": "₹3,500"
+      },
+      {
+        "label": "18% GST on Forex Markup",
+        "value": "₹630"
+      },
+      {
+        "label": "Total Forex + GST Cost",
+        "value": "₹4,130"
+      }
+    ],
+    "takeaway": "A 3.5% markup effectively costs 4.13% (₹4,130 on ₹1,00,000) after 18% GST.",
+    "raw": {
+      "forexMarkup": 3500,
+      "tax": 630,
+      "totalYearlyCost": 4130
+    }
+  },
+  "is-my-credit-card-annual-fee-worth-it": {
+    "id": "is-my-credit-card-annual-fee-worth-it",
+    "title": "$250 Annual Fee Card With $1,500 Monthly Spend",
+    "scenario": "Spend $1,500/month ($18,000/year) on a card with a $250 annual fee, 2% headline rewards, and a 75% redemption value factor (no carried balance).",
+    "lines": [
+      {
+        "label": "Annual Spend",
+        "value": "$18,000"
+      },
+      {
+        "label": "Annual Fee",
+        "value": "$250"
+      },
+      {
+        "label": "Adjusted Rewards (2% × 0.75)",
+        "value": "$270"
+      },
+      {
+        "label": "Net Yearly Gain",
+        "value": "$20"
+      }
+    ],
+    "takeaway": "At 75% point value, rewards ($270) barely exceed the $250 fee—leaving a $20 net gain before comparing against a $0-fee card.",
+    "raw": {
+      "yearlySpend": 18000,
+      "annualFee": 250,
+      "rewardsValue": 270,
+      "netCostAfterRewards": -20
+    }
+  },
+  "minimum-payment-trap-explained": {
+    "id": "minimum-payment-trap-explained",
+    "title": "$5,000 Balance at 22.8% APR: $120/mo vs. $200/mo",
+    "scenario": "Simulates paying $120/month versus adding $80/month extra ($200/month total) on a $5,000 balance.",
+    "lines": [
+      {
+        "label": "Months at $120/mo",
+        "value": "84 months"
+      },
+      {
+        "label": "Total Interest at $120/mo",
+        "value": "$5,001.17"
+      },
+      {
+        "label": "Months at $200/mo (+$80)",
+        "value": "35 months"
+      },
+      {
+        "label": "Interest Saved With +$80/mo",
+        "value": "$3,153.87"
+      }
+    ],
+    "takeaway": "Adding $80/month cuts 49 months off payoff and saves $3,153.87 in interest.",
+    "raw": {
+      "months": 84,
+      "totalInterest": 5001.17,
+      "monthsWithExtra": 35,
+      "interestSaved": 3153.87
+    }
+  },
+  "credit-card-grace-period-explained": {
+    "id": "credit-card-grace-period-explained",
+    "title": "Impact of Losing the Grace Period ($2,000/mo Spend, 24% APR)",
+    "scenario": "Models carrying a $1,000 balance at 24% APR while continuing to spend $2,000/month with the grace period lost.",
+    "lines": [
+      {
+        "label": "Revolving Interest ($1,000 × 24%)",
+        "value": "$240"
+      },
+      {
+        "label": "Estimated New-Purchase Interest",
+        "value": "$240"
+      },
+      {
+        "label": "Total Yearly Interest",
+        "value": "$480"
+      }
+    ],
+    "takeaway": "Losing the grace period doubles annual interest from $240 to $480 in this scenario.",
+    "raw": {
+      "revolvingInterest": 240,
+      "newPurchaseInterest": 240,
+      "yearlyInterest": 480
+    }
+  },
+  "apr-vs-monthly-rate-vs-effective-rate": {
+    "id": "apr-vs-monthly-rate-vs-effective-rate",
+    "title": "3.5% Monthly Rate: Simple Annual vs. Monthly Compounded",
+    "scenario": "Compares multiplying 3.5%/month by 12 against compounding monthly via (1 + 0.035)^12 − 1.",
+    "lines": [
+      {
+        "label": "Monthly Rate",
+        "value": "3.5%/month"
+      },
+      {
+        "label": "Simple Annual APR (3.5% × 12)",
+        "value": "42%"
+      },
+      {
+        "label": "Effective Rate if Compounded Monthly",
+        "value": "51.1%"
+      }
+    ],
+    "takeaway": "A 3.5%/month rate equals 42% simple annual APR, or 51.1% effective if compounded monthly.",
+    "raw": {
+      "simpleApr": 42,
+      "effectiveApr": 51.1
+    }
+  },
+  "credit-card-cash-advance-fees-and-interest": {
+    "id": "credit-card-cash-advance-fees-and-interest",
+    "title": "$1,000 Annual Cash Advance (5% Fee + $500 Average Balance @ 28% APR)",
+    "scenario": "Models $1,000 in annual ATM cash advances with a 5% upfront fee and an average $500 balance accruing 28% APR.",
+    "lines": [
+      {
+        "label": "Upfront Cash Advance Fee (5%)",
+        "value": "$50"
+      },
+      {
+        "label": "Yearly Interest ($500 × 28%)",
+        "value": "$140"
+      },
+      {
+        "label": "Total Annual Cost",
+        "value": "$190"
+      }
+    ],
+    "takeaway": "The 5% upfront fee ($50) plus interest ($140) totals $190/year.",
+    "raw": {
+      "cashAdvanceFees": 50,
+      "yearlyInterest": 140,
+      "totalYearlyCost": 190
+    }
+  },
+  "does-the-central-bank-rate-change-your-card-interest": {
+    "id": "does-the-central-bank-rate-change-your-card-interest",
+    "title": "APR Sensitivity Scenario: +1.00 pp on a $3,000 Carried Balance",
+    "scenario": "Compares carrying $3,000 at 22.0% APR versus a 23.0% APR scenario (+1 percentage point).",
+    "lines": [
+      {
+        "label": "Interest at 22.0% APR",
+        "value": "$660"
+      },
+      {
+        "label": "Interest at 23.0% APR",
+        "value": "$690"
+      },
+      {
+        "label": "Annual Interest Difference",
+        "value": "+$30/yr"
+      }
+    ],
+    "takeaway": "Each 1 percentage point APR change shifts annual interest by $30 on a $3,000 carried balance.",
+    "raw": {
+      "baseInterest": 660,
+      "plus1Interest": 690,
+      "delta": 30
+    }
+  },
+  "dynamic-currency-conversion-explained": {
+    "id": "dynamic-currency-conversion-explained",
+    "title": "$2,000 Foreign Spend at 3.0% Card FX Fee",
+    "scenario": "Baseline issuer foreign transaction fee (3.0%) on $2,000 of annual international spending when paying in local currency.",
+    "lines": [
+      {
+        "label": "Foreign Spend",
+        "value": "$2,000"
+      },
+      {
+        "label": "Issuer FX Fee (3.0%)",
+        "value": "$60"
+      },
+      {
+        "label": "Total Card FX Cost",
+        "value": "$60"
+      }
+    ],
+    "takeaway": "Paying in local currency limits bank FX charges to $60 at 3.0%, avoiding extra merchant conversion markups.",
+    "raw": {
+      "forexMarkup": 60,
+      "totalYearlyCost": 60
+    }
+  },
+  "avalanche-vs-snowball-payoff": {
+    "id": "avalanche-vs-snowball-payoff",
+    "title": "Putting +$70/mo Extra Toward 24% APR ($4,000) vs. 14% APR ($2,000)",
+    "scenario": "Compares payoff interest saved when directing an extra $70/month toward a 24% APR balance versus a 14% APR balance.",
+    "lines": [
+      {
+        "label": "24% APR Card ($4,000) Interest Saved (+$70/mo)",
+        "value": "$473.75"
+      },
+      {
+        "label": "24% APR Card Months Saved",
+        "value": "10 months"
+      },
+      {
+        "label": "14% APR Card ($2,000) Interest Saved (+$70/mo)",
+        "value": "$126.79"
+      },
+      {
+        "label": "14% APR Card Months Saved",
+        "value": "10 months"
+      }
+    ],
+    "takeaway": "Directing the extra $70/month to the 24% APR balance saves $473.75 vs. $126.79 on the 14% balance.",
+    "raw": {
+      "highAprSaved": 473.75,
+      "lowAprSaved": 126.79
+    }
+  },
+  "credit-card-traps-complete-guide": {
+    "id": "credit-card-traps-complete-guide",
+    "title": "Combined Cost of Interest, $95 Fee, 1 Late Fee & 3% FX",
+    "scenario": "Spend $2,200/month ($26,400/year), $95 annual fee, $1,800 carried balance at 22.8% APR, one $32 late fee, $1,200 foreign spend at 3%, and 1.5% rewards.",
+    "lines": [
+      {
+        "label": "Yearly Interest",
+        "value": "$410.4"
+      },
+      {
+        "label": "Annual + Late + FX Fees",
+        "value": "$163"
+      },
+      {
+        "label": "Gross Yearly Cost",
+        "value": "$573.4"
+      },
+      {
+        "label": "Rewards Earned",
+        "value": "-$396"
+      },
+      {
+        "label": "Net Yearly Cost",
+        "value": "$177.4"
+      }
+    ],
+    "takeaway": "Combined interest and fees ($573.4) exceed rewards ($396), resulting in a $177.4 net annual cost.",
+    "raw": {
+      "yearlyInterest": 410.4,
+      "feesTotal": 163,
+      "totalYearlyCost": 573.4,
+      "rewardsValue": 396,
+      "netCostAfterRewards": 177.4
+    }
+  }
+}
