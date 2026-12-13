@@ -1,0 +1,16 @@
+[
+  {
+    "claim": "Under RBI credit card conduct rules, issuers provide a three-day grace period past the payment due date before levying late payment charges or reporting past-due status to credit bureaus.",
+    "sourceUrl": "https://www.rbi.org.in/",
+    "sourceSection": "Master Direction – Credit Card and Debit Card – Issuance and Conduct",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "Late payment fees on Indian credit cards are typically slabbed by unpaid balance and attract 18% GST.",
+    "sourceUrl": "https://www.cbic.gov.in/",
+    "sourceSection": "GST Banking and Financial Services Notifications",
+    "verified": false,
+    "checkedOn": null
+  }
+]
