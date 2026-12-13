@@ -4,7 +4,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CountryEditionClient } from '@/components/country/CountryEditionClient';
 import { PageReviewFooter } from '@/components/layout/PageReviewFooter';
+import { RelatedLearnLinks } from '@/components/learn/RelatedLearnLinks';
 import { RateContext } from '@/components/rates/RateContext';
+import { getPublishedArticles } from '@/lib/learn/content';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Accordion } from '@/components/ui/Accordion';
@@ -240,6 +242,14 @@ export default async function CountryPage({
         {country.lastUpdated}. Always check your issuer’s{' '}
         {country.disclosureDocument} for exact terms.
       </div>
+
+      <RelatedLearnLinks
+        articles={getPublishedArticles().filter(
+          (a) =>
+            a.frontmatter.country === country.code ||
+            a.frontmatter.country === 'global',
+        )}
+      />
 
       <PageReviewFooter
         lastUpdated={

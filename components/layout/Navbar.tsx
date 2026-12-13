@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { COUNTRY_LIST } from '@/data/countries';
 import { ThemeToggle } from './ThemeToggle';
 
-const navLinks = [
+const baseNavLinks = [
   { href: '/calculator', label: 'True Cost' },
   { href: '/payoff', label: 'Payoff' },
   { href: '/flow', label: 'Money Flow' },
@@ -15,9 +15,16 @@ const navLinks = [
   { href: '/contact', label: 'Contact' },
 ];
 
-export function Navbar() {
+export function Navbar({ showLearn = false }: { showLearn?: boolean }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const navLinks = showLearn
+    ? [
+        ...baseNavLinks.slice(0, 3),
+        { href: '/learn', label: 'Learn' },
+        ...baseNavLinks.slice(3),
+      ]
+    : baseNavLinks;
 
   return (
     <header className="sticky top-0 z-40 px-4 pt-3">

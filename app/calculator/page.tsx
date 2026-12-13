@@ -4,10 +4,12 @@ import { Suspense } from 'react';
 import { PageReviewFooter } from '@/components/layout/PageReviewFooter';
 import { TrueCostCalculator } from '@/components/calculator/TrueCostCalculator';
 import { ToolGuideSection } from '@/components/content/ToolGuideSection';
+import { RelatedLearnLinks } from '@/components/learn/RelatedLearnLinks';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COUNTRY_LIST, US_CONFIG } from '@/data/countries';
 import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
+import { getPublishedArticles } from '@/lib/learn/content';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -112,6 +114,12 @@ export default function CalculatorPage() {
         ]}
         faqs={country.faqs}
         lastUpdated={PAGE_REVIEW_DATES['/calculator'].lastUpdated}
+      />
+
+      <RelatedLearnLinks
+        articles={getPublishedArticles().filter(
+          (a) => a.frontmatter.calculator === 'calculator',
+        )}
       />
 
       <PageReviewFooter

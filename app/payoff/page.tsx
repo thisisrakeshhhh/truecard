@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { PayoffCalculator } from '@/components/calculator/PayoffCalculator';
 import { PageReviewFooter } from '@/components/layout/PageReviewFooter';
 import { ToolGuideSection } from '@/components/content/ToolGuideSection';
+import { RelatedLearnLinks } from '@/components/learn/RelatedLearnLinks';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { US_CONFIG } from '@/data/countries';
 import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
+import { getPublishedArticles } from '@/lib/learn/content';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -123,6 +125,12 @@ export default function PayoffPage() {
         ]}
         faqs={payoffFaqs}
         lastUpdated={PAGE_REVIEW_DATES['/payoff'].lastUpdated}
+      />
+
+      <RelatedLearnLinks
+        articles={getPublishedArticles().filter(
+          (a) => a.frontmatter.calculator === 'payoff',
+        )}
       />
 
       <PageReviewFooter

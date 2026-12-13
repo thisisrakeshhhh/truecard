@@ -2,7 +2,7 @@ import { CreditCard } from 'lucide-react';
 import Link from 'next/link';
 import { COUNTRY_LIST } from '@/data/countries';
 
-export function Footer() {
+export function Footer({ showLearn = false }: { showLearn?: boolean }) {
   return (
     <footer className="mt-20 border-t border-white/10 bg-[#16130F] text-white">
       <div className="mx-auto max-w-6xl px-6 py-14">
@@ -44,6 +44,13 @@ export function Footer() {
                   Money Flow Map
                 </Link>
               </li>
+              {showLearn && (
+                <li>
+                  <Link href="/learn" className="hover:text-white">
+                    Learn Guides
+                  </Link>
+                </li>
+              )}
             </ul>
           </div>
 

@@ -6,7 +6,9 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Accordion } from '@/components/ui/Accordion';
 import { AdSlot } from '@/components/ui/AdSlot';
+import { RelatedLearnLinks } from '@/components/learn/RelatedLearnLinks';
 import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
+import { getPublishedArticles } from '@/lib/learn/content';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -99,6 +101,12 @@ export default function MoneyFlowPage() {
           <Accordion items={flowFaqs} />
         </div>
       </section>
+
+      <RelatedLearnLinks
+        articles={getPublishedArticles().filter(
+          (a) => a.frontmatter.calculator === 'flow',
+        )}
+      />
 
       <PageReviewFooter
         lastUpdated={PAGE_REVIEW_DATES['/flow'].lastUpdated}
