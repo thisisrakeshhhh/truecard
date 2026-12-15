@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import {
   CATEGORY_SLUGS,
   getAllArticles,
+  getPublishedArticles,
   LEARN_CATEGORIES,
   slugToCategory,
 } from '@/lib/learn/content';
@@ -26,12 +27,14 @@ export async function generateMetadata({
   const { category: slug } = await params;
   const category = slugToCategory(slug);
   if (!category) return {};
+  const hasPublished = getPublishedArticles().length > 0;
 
   return {
     title: `${category} — Credit Card Guides | TrueCard`,
     description: `Educational guides and worked examples on ${category.toLowerCase()}.`,
     alternates: { canonical: `${SITE_URL}/learn/category/${slug}` },
     openGraph: { url: `${SITE_URL}/learn/category/${slug}` },
+    ...(hasPublished ? {} : { robots: { index: false, follow: false } }),
   };
 }
 

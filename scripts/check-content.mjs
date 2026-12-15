@@ -43,7 +43,7 @@ export function validateLearnDirectory(
     const title = String(fm.title || '');
     const description = String(fm.description || '');
 
-    // (a) claims verified=true
+    // (a) claims verified=true and non-empty sourceUrl
     const claimsPath = path.join(contentDir, `${slug}.claims.json`);
     if (fs.existsSync(claimsPath)) {
       const claims = JSON.parse(fs.readFileSync(claimsPath, 'utf8'));
@@ -51,6 +51,14 @@ export function validateLearnDirectory(
       if (unverified.length > 0) {
         errors.push(
           `${file}: ${unverified.length} claim(s) have verified !== true`,
+        );
+      }
+      const missingSourceUrl = claims.filter(
+        (c) => typeof c.sourceUrl !== 'string' || c.sourceUrl.trim() === '',
+      );
+      if (missingSourceUrl.length > 0) {
+        errors.push(
+          `${file}: ${missingSourceUrl.length} claim(s) have an empty sourceUrl`,
         );
       }
     }

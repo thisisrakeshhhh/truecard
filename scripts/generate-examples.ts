@@ -28,43 +28,162 @@ function fmtUsd(n: number): string {
   return `$${n.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
 }
 
+export interface DailyInterestStep {
+  carriedBalance: number;
+  purchaseAmount: number;
+  purchaseDay: number;
+  cycleDays: number;
+  purchaseDays: number;
+  monthlyRatePct: number;
+  simpleAnnualRatePct: number;
+  dailyRatePct: number;
+  carriedInterest: number;
+  purchaseInterest: number;
+  totalInterest: number;
+  gstPct: number;
+  gstAmount: number;
+  totalWithGst: number;
+}
+
+function paiseToRupees(paise: number): number {
+  return paise / 100;
+}
+
+function rupeesToPaise(rupees: number): number {
+  return Math.round(Number((rupees * 100).toFixed(8)));
+}
+
+function roundHalfUpPaise(exactPaise: number): number {
+  return Math.round(Number(exactPaise.toFixed(8)));
+}
+
+export function computeDailyInterestIllustration(params: {
+  carriedBalance: number;
+  purchaseAmount: number;
+  purchaseDay: number;
+  cycleDays: number;
+  monthlyRatePct: number;
+  gstPct: number;
+}): DailyInterestStep {
+  const {
+    carriedBalance,
+    purchaseAmount,
+    purchaseDay,
+    cycleDays,
+    monthlyRatePct,
+    gstPct,
+  } = params;
+  const simpleAnnualRatePct = simpleAnnualRateFromMonthly(monthlyRatePct);
+  const dailyRateDecimal = simpleAnnualRatePct / 100 / 365;
+  const dailyRatePct = Math.round(Number((dailyRateDecimal * 100 * 10000).toFixed(8))) / 10000;
+  const purchaseDays = cycleDays - purchaseDay + 1;
+
+  const carriedPaise = rupeesToPaise(carriedBalance);
+  const purchasePaise = rupeesToPaise(purchaseAmount);
+  const carriedInterestPaise = roundHalfUpPaise(carriedPaise * dailyRateDecimal * cycleDays);
+  const purchaseInterestPaise = roundHalfUpPaise(purchasePaise * dailyRateDecimal * purchaseDays);
+  const totalInterestPaise = carriedInterestPaise + purchaseInterestPaise;
+  const gstPaise = roundHalfUpPaise((totalInterestPaise * gstPct) / 100);
+  const totalWithGstPaise = totalInterestPaise + gstPaise;
+
+  return {
+    carriedBalance,
+    purchaseAmount,
+    purchaseDay,
+    cycleDays,
+    purchaseDays,
+    monthlyRatePct,
+    simpleAnnualRatePct,
+    dailyRatePct,
+    carriedInterest: paiseToRupees(carriedInterestPaise),
+    purchaseInterest: paiseToRupees(purchaseInterestPaise),
+    totalInterest: paiseToRupees(totalInterestPaise),
+    gstPct,
+    gstAmount: paiseToRupees(gstPaise),
+    totalWithGst: paiseToRupees(totalWithGstPaise),
+  };
+}
+
+export interface Month2MinDueStep {
+  outstandingPrincipal: number;
+  month1Interest: number;
+  month1Gst: number;
+  principalPct: number;
+  principalPaid: number;
+  minimumDue: number;
+  principalSharePct: number;
+  remainingPrincipal: number;
+  cycleDays: number;
+  dailyRatePct: number;
+  month2Interest: number;
+  gstPct: number;
+  month2Gst: number;
+  month2TotalWithGst: number;
+  twoMonthInterestAndGst: number;
+}
+
+export function computeMonth2MinDueIllustration(params: {
+  month1: DailyInterestStep;
+  principalPct: number;
+}): Month2MinDueStep {
+  const { month1, principalPct } = params;
+  const outstandingPrincipalPaise =
+    rupeesToPaise(month1.carriedBalance) + rupeesToPaise(month1.purchaseAmount);
+  const month1InterestPaise = rupeesToPaise(month1.totalInterest);
+  const month1GstPaise = rupeesToPaise(month1.gstAmount);
+  const principalPaidPaise = roundHalfUpPaise(
+    (outstandingPrincipalPaise * principalPct) / 100,
+  );
+  const minimumDuePaise =
+    month1InterestPaise + month1GstPaise + principalPaidPaise;
+  const principalSharePct =
+    minimumDuePaise > 0
+      ? roundHalfUpPaise((principalPaidPaise / minimumDuePaise) * 10000) / 100
+      : 0;
+  const remainingPrincipalPaise = outstandingPrincipalPaise - principalPaidPaise;
+  const dailyRateDecimal = month1.simpleAnnualRatePct / 100 / 365;
+  const month2InterestPaise = roundHalfUpPaise(
+    remainingPrincipalPaise * dailyRateDecimal * month1.cycleDays,
+  );
+  const month2GstPaise = roundHalfUpPaise(
+    (month2InterestPaise * month1.gstPct) / 100,
+  );
+  const month2TotalWithGstPaise = month2InterestPaise + month2GstPaise;
+  const twoMonthInterestAndGstPaise =
+    rupeesToPaise(month1.totalWithGst) + month2TotalWithGstPaise;
+
+  return {
+    outstandingPrincipal: paiseToRupees(outstandingPrincipalPaise),
+    month1Interest: paiseToRupees(month1InterestPaise),
+    month1Gst: paiseToRupees(month1GstPaise),
+    principalPct,
+    principalPaid: paiseToRupees(principalPaidPaise),
+    minimumDue: paiseToRupees(minimumDuePaise),
+    principalSharePct,
+    remainingPrincipal: paiseToRupees(remainingPrincipalPaise),
+    cycleDays: month1.cycleDays,
+    dailyRatePct: month1.dailyRatePct,
+    month2Interest: paiseToRupees(month2InterestPaise),
+    gstPct: month1.gstPct,
+    month2Gst: paiseToRupees(month2GstPaise),
+    month2TotalWithGst: paiseToRupees(month2TotalWithGstPaise),
+    twoMonthInterestAndGst: paiseToRupees(twoMonthInterestAndGstPaise),
+  };
+}
+
 export function buildAllExamples(): Record<string, GeneratedExample> {
-  // 1. minimum-amount-due-interest-india
-  const minDueOff = calculateTrueCost({
-    monthlySpend: 35000,
-    annualFee: 0,
-    joiningFee: 0,
-    apr: 42,
+  // 1. minimum-amount-due-interest-india (transparent daily interest illustration)
+  const dailyIllus = computeDailyInterestIllustration({
     carriedBalance: 15000,
-    lateFeeAmount: 0,
-    lateCountPerYear: 0,
-    foreignSpendPerYear: 0,
-    forexMarkupPct: 0,
-    cashAdvanceAmount: 0,
-    cashAdvanceFeePct: 0,
-    taxPct: 18,
-    taxAppliesToInterest: true,
-    payOnlyMinimum: false,
-    rewardsPct: 0,
-    rewardsValueFactor: 1,
+    purchaseAmount: 10000,
+    purchaseDay: 5,
+    cycleDays: 30,
+    monthlyRatePct: 3.5,
+    gstPct: 18,
   });
-  const minDueOn = calculateTrueCost({
-    monthlySpend: 35000,
-    annualFee: 0,
-    joiningFee: 0,
-    apr: 42,
-    carriedBalance: 15000,
-    lateFeeAmount: 0,
-    lateCountPerYear: 0,
-    foreignSpendPerYear: 0,
-    forexMarkupPct: 0,
-    cashAdvanceAmount: 0,
-    cashAdvanceFeePct: 0,
-    taxPct: 18,
-    taxAppliesToInterest: true,
-    payOnlyMinimum: true,
-    rewardsPct: 0,
-    rewardsValueFactor: 1,
+  const month2Illus = computeMonth2MinDueIllustration({
+    month1: dailyIllus,
+    principalPct: 2,
   });
 
   // 2. gst-on-credit-card-interest-and-fees-india
@@ -294,25 +413,115 @@ export function buildAllExamples(): Record<string, GeneratedExample> {
   return {
     'minimum-amount-due-interest-india': {
       id: 'minimum-amount-due-interest-india',
-      title: 'Carrying ₹15,000 + ₹35,000 Monthly Spend at 42% APR (18% GST)',
+      title: '30-Day Daily Interest Illustration (₹15,000 Carried + ₹10,000 on Day 5)',
       scenario:
-        'Compares paying an average carried balance of ₹15,000 with grace period intact versus losing the grace period on new purchases when paying only the minimum.',
+        'Assumes a ₹15,000 carried balance across a 30-day billing cycle, one ₹10,000 purchase on day 5 (26 days in cycle), a 3.5% monthly rate, daily rate = (3.5% × 12) / 365, and 18% GST on interest.',
       lines: [
-        { label: 'Revolving Interest (₹15,000 × 42%)', value: fmtInr(minDueOff.revolvingInterest) },
-        { label: 'New Purchase Interest Estimate (Minimum Due ON)', value: fmtInr(minDueOn.newPurchaseInterest) },
-        { label: 'Total Yearly Interest (Minimum Due ON)', value: fmtInr(minDueOn.yearlyInterest) },
-        { label: '18% GST on Interest', value: fmtInr(minDueOn.tax) },
-        { label: 'Gross Yearly Cost (Minimum Due ON)', value: fmtInr(minDueOn.totalYearlyCost) },
+        {
+          label: 'Step 1: Daily Rate ((3.5% × 12) / 365)',
+          value: `${dailyIllus.dailyRatePct.toFixed(4)}% / day`,
+        },
+        {
+          label: 'Step 2: Interest on ₹15,000 Carried Balance (30 days)',
+          value: fmtInr(dailyIllus.carriedInterest),
+        },
+        {
+          label: 'Step 3: Interest on ₹10,000 Day-5 Purchase (26 days)',
+          value: fmtInr(dailyIllus.purchaseInterest),
+        },
+        {
+          label: 'Step 4: Total Interest for 30-Day Cycle',
+          value: fmtInr(dailyIllus.totalInterest),
+        },
+        {
+          label: 'Step 5: 18% GST on Interest',
+          value: fmtInr(dailyIllus.gstAmount),
+        },
+        {
+          label: 'Total Interest + 18% GST',
+          value: fmtInr(dailyIllus.totalWithGst),
+        },
       ],
       takeaway:
-        `With minimum-due interest active, annual interest and GST total ${fmtInr(minDueOn.totalYearlyCost)} compared to ${fmtInr(minDueOff.totalYearlyCost)} without new-purchase interest.`,
+        `Total interest for the 30-day cycle is ${fmtInr(dailyIllus.totalInterest)} before GST, or ${fmtInr(dailyIllus.totalWithGst)} after adding 18% GST.`,
       raw: {
-        revolvingInterest: minDueOff.revolvingInterest,
-        newPurchaseInterest: minDueOn.newPurchaseInterest,
-        yearlyInterestOn: minDueOn.yearlyInterest,
-        taxOn: minDueOn.tax,
-        totalYearlyCostOn: minDueOn.totalYearlyCost,
-        totalYearlyCostOff: minDueOff.totalYearlyCost,
+        carriedBalance: dailyIllus.carriedBalance,
+        purchaseAmount: dailyIllus.purchaseAmount,
+        purchaseDay: dailyIllus.purchaseDay,
+        cycleDays: dailyIllus.cycleDays,
+        purchaseDays: dailyIllus.purchaseDays,
+        monthlyRatePct: dailyIllus.monthlyRatePct,
+        simpleAnnualRatePct: dailyIllus.simpleAnnualRatePct,
+        dailyRatePct: dailyIllus.dailyRatePct,
+        carriedInterest: dailyIllus.carriedInterest,
+        purchaseInterest: dailyIllus.purchaseInterest,
+        totalInterest: dailyIllus.totalInterest,
+        gstPct: dailyIllus.gstPct,
+        gstAmount: dailyIllus.gstAmount,
+        totalWithGst: dailyIllus.totalWithGst,
+      },
+    },
+    'minimum-amount-due-month-2-india': {
+      id: 'minimum-amount-due-month-2-india',
+      title: 'Month 2 After Paying Only the Minimum (100% Interest & GST + 2% Principal)',
+      scenario:
+        "Illustration based on one issuer's published method; other issuers use different percentages and inclusions. Starts with ₹25,000 outstanding principal (₹15,000 carried + ₹10,000 purchase), plus Month 1 interest (₹816.99) and GST (₹147.06). Minimum due = 100% of interest + 100% of GST + 2% of outstanding principal, then Month 2 interest is computed on the remaining principal over 30 days at the same daily rate ((3.5% × 12) / 365).",
+      lines: [
+        {
+          label: 'Outstanding Principal Entering Statement',
+          value: fmtInr(month2Illus.outstandingPrincipal),
+        },
+        {
+          label: 'Minimum Due: 100% Interest + 100% GST + 2% Principal',
+          value: fmtInr(month2Illus.minimumDue),
+        },
+        {
+          label: 'Principal Reduction (only ~2% of ₹25,000)',
+          value: `-${fmtInr(month2Illus.principalPaid)}`,
+        },
+        {
+          label: 'Share of Minimum Payment Reducing Principal',
+          value: `${month2Illus.principalSharePct.toFixed(2)}%`,
+        },
+        {
+          label: 'Remaining Principal Entering Month 2',
+          value: fmtInr(month2Illus.remainingPrincipal),
+        },
+        {
+          label: `Month 2 Interest on Remaining Principal (${month2Illus.cycleDays} days at ${month2Illus.dailyRatePct.toFixed(4)}% / day)`,
+          value: fmtInr(month2Illus.month2Interest),
+        },
+        {
+          label: 'Month 2 18% GST on Interest',
+          value: fmtInr(month2Illus.month2Gst),
+        },
+        {
+          label: 'Month 2 Total Interest + 18% GST',
+          value: fmtInr(month2Illus.month2TotalWithGst),
+        },
+        {
+          label: 'Total Interest + GST (Month 1 + Month 2)',
+          value: fmtInr(month2Illus.twoMonthInterestAndGst),
+        },
+      ],
+      takeaway:
+        `Of the ${fmtInr(month2Illus.minimumDue)} minimum due paid, ${month2Illus.principalSharePct.toFixed(2)}% reduced principal, and Month 1 + Month 2 interest and GST total ${fmtInr(month2Illus.twoMonthInterestAndGst)}.`,
+      raw: {
+        outstandingPrincipal: month2Illus.outstandingPrincipal,
+        month1Interest: month2Illus.month1Interest,
+        month1Gst: month2Illus.month1Gst,
+        principalPct: month2Illus.principalPct,
+        principalPaid: month2Illus.principalPaid,
+        minimumDue: month2Illus.minimumDue,
+        principalSharePct: month2Illus.principalSharePct,
+        remainingPrincipal: month2Illus.remainingPrincipal,
+        cycleDays: month2Illus.cycleDays,
+        dailyRatePct: month2Illus.dailyRatePct,
+        month2Interest: month2Illus.month2Interest,
+        gstPct: month2Illus.gstPct,
+        month2Gst: month2Illus.month2Gst,
+        month2TotalWithGst: month2Illus.month2TotalWithGst,
+        twoMonthInterestAndGst: month2Illus.twoMonthInterestAndGst,
       },
     },
     'gst-on-credit-card-interest-and-fees-india': {

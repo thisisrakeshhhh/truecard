@@ -2,16 +2,20 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { LearnIndexClient } from '@/components/learn/LearnIndexClient';
-import { getAllArticles } from '@/lib/learn/content';
+import { getAllArticles, getPublishedArticles } from '@/lib/learn/content';
 import { SITE_URL } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Learn Credit Card Math, Fees & Rules — TrueCard',
-  description:
-    'Plain-language educational guides on credit card interest, minimum payments, GST/VAT on fees, forex markups, and debt payoff math.',
-  alternates: { canonical: `${SITE_URL}/learn` },
-  openGraph: { url: `${SITE_URL}/learn` },
-};
+export function generateMetadata(): Metadata {
+  const hasPublished = getPublishedArticles().length > 0;
+  return {
+    title: 'Learn Credit Card Math, Fees & Rules — TrueCard',
+    description:
+      'Plain-language educational guides on credit card interest, minimum payments, GST/VAT on fees, forex markups, and debt payoff math.',
+    alternates: { canonical: `${SITE_URL}/learn` },
+    openGraph: { url: `${SITE_URL}/learn` },
+    ...(hasPublished ? {} : { robots: { index: false, follow: false } }),
+  };
+}
 
 export default function LearnIndexPage() {
   const articles = getAllArticles();

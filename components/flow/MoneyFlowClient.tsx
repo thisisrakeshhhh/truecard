@@ -428,7 +428,7 @@ export function MoneyFlowClient() {
               }
               className="h-4 w-4 accent-[#B03A20] cursor-pointer"
             />
-            <span>I pay only the minimum (estimate)</span>
+            <span>I pay only the minimum (rough yearly estimate)</span>
           </label>
 
           <label className="flex cursor-pointer items-center gap-2">

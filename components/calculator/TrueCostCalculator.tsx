@@ -306,7 +306,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
               />
               <div>
                 <span className="block text-sm font-semibold text-[#16130F] dark:text-white">
-                  I pay only the minimum (estimate)
+                  I pay only the minimum (rough yearly estimate)
                 </span>
                 <span className="block text-xs text-[#6B635A] dark:text-white/60">
                   Paying only the minimum forfeits your interest-free grace

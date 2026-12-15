@@ -1,38 +1,111 @@
 {
   "minimum-amount-due-interest-india": {
     "id": "minimum-amount-due-interest-india",
-    "title": "Carrying ₹15,000 + ₹35,000 Monthly Spend at 42% APR (18% GST)",
-    "scenario": "Compares paying an average carried balance of ₹15,000 with grace period intact versus losing the grace period on new purchases when paying only the minimum.",
+    "title": "30-Day Daily Interest Illustration (₹15,000 Carried + ₹10,000 on Day 5)",
+    "scenario": "Assumes a ₹15,000 carried balance across a 30-day billing cycle, one ₹10,000 purchase on day 5 (26 days in cycle), a 3.5% monthly rate, daily rate = (3.5% × 12) / 365, and 18% GST on interest.",
     "lines": [
       {
-        "label": "Revolving Interest (₹15,000 × 42%)",
-        "value": "₹6,300"
+        "label": "Step 1: Daily Rate ((3.5% × 12) / 365)",
+        "value": "0.1151% / day"
       },
       {
-        "label": "New Purchase Interest Estimate (Minimum Due ON)",
-        "value": "₹7,350"
+        "label": "Step 2: Interest on ₹15,000 Carried Balance (30 days)",
+        "value": "₹517.81"
       },
       {
-        "label": "Total Yearly Interest (Minimum Due ON)",
-        "value": "₹13,650"
+        "label": "Step 3: Interest on ₹10,000 Day-5 Purchase (26 days)",
+        "value": "₹299.18"
       },
       {
-        "label": "18% GST on Interest",
-        "value": "₹2,457"
+        "label": "Step 4: Total Interest for 30-Day Cycle",
+        "value": "₹816.99"
       },
       {
-        "label": "Gross Yearly Cost (Minimum Due ON)",
-        "value": "₹16,107"
+        "label": "Step 5: 18% GST on Interest",
+        "value": "₹147.06"
+      },
+      {
+        "label": "Total Interest + 18% GST",
+        "value": "₹964.05"
       }
     ],
-    "takeaway": "With minimum-due interest active, annual interest and GST total ₹16,107 compared to ₹7,434 without new-purchase interest.",
+    "takeaway": "Total interest for the 30-day cycle is ₹816.99 before GST, or ₹964.05 after adding 18% GST.",
     "raw": {
-      "revolvingInterest": 6300,
-      "newPurchaseInterest": 7350,
-      "yearlyInterestOn": 13650,
-      "taxOn": 2457,
-      "totalYearlyCostOn": 16107,
-      "totalYearlyCostOff": 7434
+      "carriedBalance": 15000,
+      "purchaseAmount": 10000,
+      "purchaseDay": 5,
+      "cycleDays": 30,
+      "purchaseDays": 26,
+      "monthlyRatePct": 3.5,
+      "simpleAnnualRatePct": 42,
+      "dailyRatePct": 0.1151,
+      "carriedInterest": 517.81,
+      "purchaseInterest": 299.18,
+      "totalInterest": 816.99,
+      "gstPct": 18,
+      "gstAmount": 147.06,
+      "totalWithGst": 964.05
+    }
+  },
+  "minimum-amount-due-month-2-india": {
+    "id": "minimum-amount-due-month-2-india",
+    "title": "Month 2 After Paying Only the Minimum (100% Interest & GST + 2% Principal)",
+    "scenario": "Illustration based on one issuer's published method; other issuers use different percentages and inclusions. Starts with ₹25,000 outstanding principal (₹15,000 carried + ₹10,000 purchase), plus Month 1 interest (₹816.99) and GST (₹147.06). Minimum due = 100% of interest + 100% of GST + 2% of outstanding principal, then Month 2 interest is computed on the remaining principal over 30 days at the same daily rate ((3.5% × 12) / 365).",
+    "lines": [
+      {
+        "label": "Outstanding Principal Entering Statement",
+        "value": "₹25,000"
+      },
+      {
+        "label": "Minimum Due: 100% Interest + 100% GST + 2% Principal",
+        "value": "₹1,464.05"
+      },
+      {
+        "label": "Principal Reduction (only ~2% of ₹25,000)",
+        "value": "-₹500"
+      },
+      {
+        "label": "Share of Minimum Payment Reducing Principal",
+        "value": "34.15%"
+      },
+      {
+        "label": "Remaining Principal Entering Month 2",
+        "value": "₹24,500"
+      },
+      {
+        "label": "Month 2 Interest on Remaining Principal (30 days at 0.1151% / day)",
+        "value": "₹845.75"
+      },
+      {
+        "label": "Month 2 18% GST on Interest",
+        "value": "₹152.24"
+      },
+      {
+        "label": "Month 2 Total Interest + 18% GST",
+        "value": "₹997.99"
+      },
+      {
+        "label": "Total Interest + GST (Month 1 + Month 2)",
+        "value": "₹1,962.04"
+      }
+    ],
+    "takeaway": "Of the ₹1,464.05 minimum due paid, 34.15% reduced principal, and Month 1 + Month 2 interest and GST total ₹1,962.04.",
+    "raw": {
+      "outstandingPrincipal": 25000,
+      "month1Interest": 816.99,
+      "month1Gst": 147.06,
+      "principalPct": 2,
+      "principalPaid": 500,
+      "minimumDue": 1464.05,
+      "principalSharePct": 34.15,
+      "remainingPrincipal": 24500,
+      "cycleDays": 30,
+      "dailyRatePct": 0.1151,
+      "month2Interest": 845.75,
+      "gstPct": 18,
+      "month2Gst": 152.24,
+      "month2TotalWithGst": 997.99,
+      "twoMonthInterestAndGst": 1962.04
     }
   },
   "gst-on-credit-card-interest-and-fees-india": {

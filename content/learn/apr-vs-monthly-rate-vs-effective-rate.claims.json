@@ -5,5 +5,26 @@
     "sourceSection": "Comparing Credit Cards and APR",
     "verified": false,
     "checkedOn": null
+  },
+  {
+    "claim": "Simple annual APR is calculated as monthly rate × 12, whereas monthly compounding follows (1 + m)^12 - 1.",
+    "sourceUrl": "",
+    "sourceSection": "",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "Many issuers calculate interest daily using APR / 365 and bill it monthly.",
+    "sourceUrl": "",
+    "sourceSection": "",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "In India, Goods and Services Tax (GST) applies to credit card finance charges and fees.",
+    "sourceUrl": "https://www.cbic.gov.in/",
+    "sourceSection": "GST Banking and Financial Services Notifications",
+    "verified": false,
+    "checkedOn": null
   }
 ]

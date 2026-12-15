@@ -110,4 +110,26 @@ TBD placeholder text with no links.
     expect(res.checkedCount).toBe(1);
     expect(res.errors.length).toBeGreaterThanOrEqual(6);
   });
+
+  it('fails a published article whose claim has an empty sourceUrl', () => {
+    const dir = makeTempLearnDir();
+    fs.writeFileSync(path.join(dir, 'valid-guide.mdx'), VALID_MDX);
+    fs.writeFileSync(
+      path.join(dir, 'valid-guide.claims.json'),
+      JSON.stringify([
+        {
+          claim: 'Verified flag set but missing sourceUrl',
+          sourceUrl: '',
+          sourceSection: '',
+          verified: true,
+          checkedOn: '2026-12-13',
+        },
+      ]),
+    );
+    const res = validateLearnDirectory(dir);
+    expect(res.checkedCount).toBe(1);
+    expect(res.errors).toEqual([
+      'valid-guide.mdx: 1 claim(s) have an empty sourceUrl',
+    ]);
+  });
 });

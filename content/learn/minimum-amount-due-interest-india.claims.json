@@ -1,13 +1,62 @@
 [
   {
-    "claim": "Indian credit card minimum due rules, grace period terms, and finance charge methods are disclosed in each issuer's Most Important Terms and Conditions (MITC) / Key Fact Statement.",
+    "claim": "Paying only the minimum amount due on an Indian credit card typically avoids a late payment fee, while finance charges continue to accrue on the remaining unpaid balance.",
     "sourceUrl": "https://www.rbi.org.in/",
     "sourceSection": "Master Direction – Credit Card and Debit Card – Issuance and Conduct",
     "verified": false,
     "checkedOn": null
   },
   {
-    "claim": "Goods and Services Tax (GST) in India applies to credit card finance charges and service fees.",
+    "claim": "One issuer's published MITC defines the minimum amount due as 100% of EMI, GST, fees and finance charges plus 2% of the outstanding balance, or another amount at the bank's discretion",
+    "sourceUrl": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+    "sourceSection": "Billing & Statement",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "In the issuer's published MITC, interest is calculated on a daily basis on the current outstanding balance using days/365.",
+    "sourceUrl": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+    "sourceSection": "Billing & Statement",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "In the issuer's published MITC, paying only the minimum amount due removes the interest-free period on purchases until the full balance is paid.",
+    "sourceUrl": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+    "sourceSection": "Billing & Statement",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "The issuer's published MITC illustrations apply 18% GST on credit card interest charges.",
+    "sourceUrl": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+    "sourceSection": "Billing & Statement",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "Late payment charges apply only if payment remains past due for more than 3 days after the payment due date.",
+    "sourceUrl": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+    "sourceSection": "Billing & Statement",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "Paying the entire statement balance in full for one or two consecutive billing cycles typically restores the interest-free grace period on future purchases under many issuers' terms.",
+    "sourceUrl": "https://www.rbi.org.in/",
+    "sourceSection": "Master Direction – Credit Card and Debit Card – Issuance and Conduct",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "Many Indian credit card issuers quote finance charges as a monthly percentage rate (for example, 3.5% per month, which equals 42% simple annual or about 51.1% effective annual if compounded monthly) and convert it to a daily rate using (monthly rate × 12) / 365.",
+    "sourceUrl": "https://www.rbi.org.in/",
+    "sourceSection": "Master Direction – Credit Card and Debit Card – Issuance and Conduct",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "claim": "In India, Goods and Services Tax (GST) applies to credit card finance charges and service fees, increasing the total billed cost on the monthly statement.",
     "sourceUrl": "https://www.cbic.gov.in/",
     "sourceSection": "GST Banking and Financial Services Notifications",
     "verified": false,

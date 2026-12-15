@@ -62,21 +62,21 @@ export const IN_CONFIG: CountryConfig = {
       lastUpdated: 'December 2026',
     },
     {
-      label: 'RBI 3-Day Grace Period & Late Fee Slabs',
-      value: '₹100 – ₹1,300+',
-      note: 'Under RBI rules, late fees only apply if payment is overdue by more than 3 days, based on the unpaid balance slab.',
-      sourceName: 'RBI Credit Card Master Direction',
+      label: 'Late Fee Slabs (after RBI 3-day grace window)',
+      value: '₹100 – ₹1,300+ (issuer-set)',
+      note: "Under RBI rules, late fees only apply if payment is overdue by more than 3 days. Slab amounts come from issuer-set fee tables, which vary and change; example: one issuer's table effective 15 June 2026.",
+      sourceName: "Issuer-set fee tables, which vary and change; example: one issuer's table effective 15 June 2026",
       lastUpdated: 'December 2026',
     },
   ],
   workedExample: {
     title: 'First-Year Indian Card With 18% GST on Fees & Interest',
     scenario:
-      'A cardholder in India spends ₹35,000/month (₹4,20,000/year) on a card with a ₹1,000 joining fee and ₹1,000 annual fee, carries ₹15,000 at 42% APR (3.5%/month, simple annual), pays one ₹750 late fee, spends ₹25,000 abroad at 3.5% markup, and earns 1.5% points valued at 75%.',
+      'A cardholder in India spends ₹35,000/month (₹4,20,000/year) on a card with a ₹1,000 joining fee and ₹1,000 annual fee, carries ₹15,000 at 42% APR (3.5%/month, simple annual), pays one ₹750 late fee (example amount), spends ₹25,000 abroad at 3.5% markup, and earns 1.5% points valued at 75%.',
     lines: [
       { label: 'Yearly Interest (₹15,000 × 42%)', value: '₹6,300.00' },
       { label: 'Joining + Annual Fee', value: '₹2,000.00' },
-      { label: 'Late Fee (1 × ₹750)', value: '₹750.00' },
+      { label: 'Late Fee (1 × ₹750 example amount)', value: '₹750.00' },
       { label: 'Forex Markup (₹25,000 × 3.5%)', value: '₹875.00' },
       { label: '18% GST (on ₹9,925 fees + interest)', value: '₹1,786.50' },
       { label: 'Gross Yearly Cost', value: '₹11,711.50' },
