@@ -11,13 +11,17 @@ import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],
+  weight: '400',
   display: 'swap',
+  preload: true,
   variable: '--font-sans',
 });
 
 const archivo = Archivo({
   subsets: ['latin'],
+  weight: ['600', '700'],
   display: 'swap',
+  preload: false,
   variable: '--font-display',
 });
 

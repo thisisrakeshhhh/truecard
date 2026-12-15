@@ -28,7 +28,7 @@ export function Navbar({ showLearn = false }: { showLearn?: boolean }) {
 
   return (
     <header className="sticky top-0 z-40 px-4 pt-3">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full bg-[#16130F]/95 py-2 pl-4 pr-2 text-white shadow-lg shadow-black/15 ring-1 ring-white/10 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full bg-[#16130F] py-2 pl-4 pr-2 text-white shadow-lg shadow-black/15 ring-1 ring-white/10 sm:bg-[#16130F]/95 sm:backdrop-blur">
         <Link href="/" className="flex items-center gap-2.5 group">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C2462A] text-white transition-transform group-hover:scale-105">
             <CreditCard className="h-4 w-4" />

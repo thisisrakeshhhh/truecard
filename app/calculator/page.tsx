@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Suspense } from 'react';
 import { PageReviewFooter } from '@/components/layout/PageReviewFooter';
 import { TrueCostCalculator } from '@/components/calculator/TrueCostCalculator';
 import { ToolGuideSection } from '@/components/content/ToolGuideSection';
@@ -74,15 +73,7 @@ export default function CalculatorPage() {
         </div>
       </div>
 
-      <Suspense
-        fallback={
-          <div className="h-96 rounded-2xl border border-slate-200/70 bg-white/50 p-8 text-sm text-slate-500 dark:border-slate-800 dark:bg-slate-900/50">
-            Loading calculator…
-          </div>
-        }
-      >
-        <TrueCostCalculator country={country} />
-      </Suspense>
+      <TrueCostCalculator country={country} />
 
       <ToolGuideSection
         howItWorks={[

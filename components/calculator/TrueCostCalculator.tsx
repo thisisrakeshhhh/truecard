@@ -10,8 +10,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -59,16 +58,18 @@ const NUMERIC_PARAM_KEYS: Record<NumericField, string> = {
 };
 
 export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
-  const searchParams = useSearchParams();
   const [inputs, setInputs] = useState<TrueCostInput>(country.defaults);
   const [aprScenarioDelta, setAprScenarioDelta] = useState<number>(0);
   const [copied, setCopied] = useState(false);
+  const [chartVisible, setChartVisible] = useState(false);
+  const chartHostRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
     const next = { ...country.defaults };
     let changed = false;
     (Object.keys(NUMERIC_PARAM_KEYS) as NumericField[]).forEach((field) => {
-      const raw = searchParams.get(NUMERIC_PARAM_KEYS[field]);
+      const raw = params.get(NUMERIC_PARAM_KEYS[field]);
       if (raw !== null) {
         const parsed = parseFloat(raw);
         if (Number.isFinite(parsed) && parsed >= 0) {
@@ -77,18 +78,38 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
         }
       }
     });
-    const pm = searchParams.get('pm');
+    const pm = params.get('pm');
     if (pm === '1' || pm === '0') {
       next.payOnlyMinimum = pm === '1';
       changed = true;
     }
-    const ti = searchParams.get('ti');
+    const ti = params.get('ti');
     if (ti === '1' || ti === '0') {
       next.taxAppliesToInterest = ti === '1';
       changed = true;
     }
     setInputs(changed ? next : country.defaults);
-  }, [country, searchParams]);
+  }, [country]);
+
+  useEffect(() => {
+    const el = chartHostRef.current;
+    if (!el || chartVisible) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setChartVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setChartVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '120px' },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [chartVisible]);
 
   const result = useMemo(() => calculateTrueCost(inputs), [inputs]);
   const aprScenario = useMemo(
@@ -560,11 +581,19 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
                   {result.costAsPctOfSpend}% of spend
                 </span>
               </div>
-              <CostBreakdownChart
-                slices={slices}
-                locale={country.currency.locale}
-                currencyCode={country.currency.code}
-              />
+              <div ref={chartHostRef} className="h-56">
+                {chartVisible ? (
+                  <CostBreakdownChart
+                    slices={slices}
+                    locale={country.currency.locale}
+                    currencyCode={country.currency.code}
+                  />
+                ) : (
+                  <div className="flex h-56 items-center justify-center rounded-2xl bg-[#FBF9F6] text-xs text-[#857B70] dark:bg-white/[0.04]">
+                    Loading chart…
+                  </div>
+                )}
+              </div>
               <div className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
                 {slices
                   .filter((s) => s.value > 0)
