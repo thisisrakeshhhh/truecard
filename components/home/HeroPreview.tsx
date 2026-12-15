@@ -40,12 +40,12 @@ export function HeroPreview() {
 
   return (
     <div className="rounded-[28px] bg-white/[0.06] p-2 ring-1 ring-white/15">
-      <div className="rounded-[22px] bg-[#FBF9F6] p-5 text-[#16130F] shadow-2xl shadow-black/40 sm:p-6">
-        <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#ECE5DC] pb-3">
+      <div className="rounded-[22px] bg-[#FBF9F6] p-5 text-[#16130F] shadow-2xl shadow-black/40 sm:p-6 dark:bg-[#1E1A16] dark:text-[#F4F1EC]">
+        <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#ECE5DC] pb-3 dark:border-white/10">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B03A20] px-2.5 py-0.5 text-[11px] font-semibold text-white">
             Live Preview
           </span>
-          <span className="text-xs font-medium text-[#5C544B] tabular-nums">
+          <span className="text-xs font-medium text-[#5C544B] tabular-nums dark:text-white/75">
             US Default • {US_CONFIG.defaults.apr}% APR
           </span>
         </div>
@@ -80,16 +80,16 @@ export function HeroPreview() {
           />
         </div>
 
-        <div className="mt-5 rounded-2xl border border-[#ECE5DC] bg-white p-4">
+        <div className="mt-5 rounded-2xl border border-[#ECE5DC] bg-white p-4 dark:border-white/10 dark:bg-white/[0.04]">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="text-xs font-medium text-[#524B43]">
+            <span className="text-xs font-medium text-[#524B43] dark:text-white/75">
               Estimated Net Yearly Outcome
             </span>
             <span
               className={`font-display text-xl font-semibold tabular-nums ${
                 result.netCostAfterRewards <= 0
-                  ? 'text-[#16130F]'
-                  : 'text-[#B03A20]'
+                  ? 'text-[#16130F] dark:text-white'
+                  : 'text-[#B03A20] dark:text-[#E9876C]'
               }`}
             >
               <AnimatedNumber
@@ -104,7 +104,7 @@ export function HeroPreview() {
               />
             </span>
           </div>
-          <div className="mt-2 flex justify-between text-xs text-[#5C544B] tabular-nums">
+          <div className="mt-2 flex justify-between text-xs text-[#5C544B] tabular-nums dark:text-white/75">
             <span>Gross fees &amp; interest: {fmt(result.totalYearlyCost)}</span>
             <span>Rewards: {fmt(result.rewardsValue)}</span>
           </div>

@@ -246,7 +246,7 @@ async function main() {
     results.part4.externalLinks.push(...extLinks);
 
     if (r === '/in') {
-      // R1..R5 checks
+      // R1..R5 checks using dash-agnostic regexes
       const minDueFaq =
         /What happens if I pay only the Minimum Amount Due[^<]*<\/summary>[\s\S]*?<\/details>/i.exec(
           text,
@@ -255,12 +255,12 @@ async function main() {
           plain,
         )?.[0] ||
         '';
-      results.part4.r1_minDueHas5Pct = /5%/.test(minDueFaq);
+      results.part4.r1_minDueHas5Pct = /\(5%\)|5% of/i.test(minDueFaq);
       results.part4.r2_aprCitesRbi =
         /Typical Indian Card APR[\s\S]{0,400}RBI Master Direction/i.test(plain);
-      results.part4.r3_dccHas3to5Pct = /3%–5%|3%-5%|3%\s*to\s*5%/i.test(plain);
-      results.part4.r4_has45to50Days = /45–50|45-50/i.test(plain);
-      results.part4.r5_has020to050 = /0\.20–0\.50|0\.20-0\.50/i.test(plain);
+      results.part4.r3_dccHas3to5Pct = /3.{1,3}5%\s*DCC/i.test(plain);
+      results.part4.r4_has45to50Days = /45.{1,3}50\s*day/i.test(plain);
+      results.part4.r5_has020to050 = /0\.20.{1,3}0\.50/i.test(plain);
     }
   }
 

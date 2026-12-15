@@ -10,6 +10,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { useTheme } from '@/components/layout/ThemeProvider';
 import type { PayoffMonth } from '@/lib/calc';
 import { formatCurrency } from '@/lib/format';
 
@@ -26,6 +27,12 @@ export default function PayoffChart({
   locale,
   currencyCode,
 }: PayoffChartProps) {
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
+  const tickFill = isDark ? '#C8C0B6' : '#5C544B';
+  const baselineStroke = isDark ? '#E9876C' : '#C2462A';
+  const boostedStroke = isDark ? '#F4F1EC' : '#16130F';
+
   const maxLen = Math.max(
     schedule.length,
     scheduleWithExtra ? scheduleWithExtra.length : 0,
@@ -58,11 +65,11 @@ export default function PayoffChart({
           <CartesianGrid strokeDasharray="3 3" stroke="rgba(107,99,90,0.2)" />
           <XAxis
             dataKey="month"
-            tick={{ fontSize: 11, fill: '#857B70' }}
+            tick={{ fontSize: 11, fill: tickFill }}
             tickFormatter={(m) => `M${m}`}
           />
           <YAxis
-            tick={{ fontSize: 11, fill: '#857B70' }}
+            tick={{ fontSize: 11, fill: tickFill }}
             width={65}
             tickFormatter={(v) =>
               formatCurrency(Number(v), locale, currencyCode, 0)
@@ -81,12 +88,12 @@ export default function PayoffChart({
               fontSize: '12px',
             }}
           />
-          <Legend wrapperStyle={{ fontSize: '12px' }} />
+          <Legend wrapperStyle={{ fontSize: '12px', color: tickFill }} />
           <Line
             type="monotone"
             dataKey="baseline"
             name="Current Payment"
-            stroke="#C2462A"
+            stroke={baselineStroke}
             strokeWidth={2.5}
             dot={false}
           />
@@ -95,7 +102,7 @@ export default function PayoffChart({
               type="monotone"
               dataKey="boosted"
               name="With Extra Payment"
-              stroke="#16130F"
+              stroke={boostedStroke}
               strokeWidth={2.5}
               dot={false}
             />

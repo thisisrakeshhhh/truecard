@@ -20,7 +20,7 @@ import { formatCurrency } from '@/lib/format';
 const PayoffChart = dynamic(() => import('./PayoffChart'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-64 items-center justify-center rounded-2xl bg-[#FBF9F6] text-xs text-[#857B70] dark:bg-white/[0.04]">
+    <div className="flex h-64 items-center justify-center rounded-2xl bg-[#FBF9F6] text-xs text-[#5C544B] dark:bg-white/[0.04] dark:text-white/75">
       Loading payoff chart…
     </div>
   ),

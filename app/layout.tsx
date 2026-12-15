@@ -19,9 +19,10 @@ const inter = Inter({
 
 const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['600', '700'],
+  weight: '600',
   display: 'swap',
-  preload: false,
+  adjustFontFallback: true,
+  preload: true,
   variable: '--font-display',
 });
 
