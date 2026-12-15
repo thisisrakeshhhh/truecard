@@ -19,9 +19,6 @@ export function Footer({ showLearn = false }: { showLearn?: boolean }) {
             <p className="text-xs leading-relaxed text-white/75">
               Independent credit card cost &amp; payoff calculators. Your calculator inputs never leave your browser.
             </p>
-            <p className="text-xs text-white/70">
-              Last updated: December 9, 2026
-            </p>
           </div>
 
           <div>

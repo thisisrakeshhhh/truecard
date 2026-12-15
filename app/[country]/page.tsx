@@ -13,9 +13,7 @@ import { Accordion } from '@/components/ui/Accordion';
 import { AdSlot } from '@/components/ui/AdSlot';
 import { Card } from '@/components/ui/Card';
 import { COUNTRY_LIST, getCountryConfig } from '@/data/countries';
-import { RATES } from '@/data/rates';
 import { PAGE_REVIEW_DATES, type ReviewedRoute } from '@/data/reviewDates';
-import { isValidIsoDate } from '@/lib/rates/rateContext';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -60,11 +58,6 @@ export default async function CountryPage({
     notFound();
   }
 
-  const rateEntry = RATES[country.code];
-  const lastUpdatedText = isValidIsoDate(rateEntry.checkedOn)
-    ? `${country.lastUpdated} (rate checked ${rateEntry.checkedOn})`
-    : country.lastUpdated;
-
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
       <JsonLd
@@ -90,8 +83,7 @@ export default async function CountryPage({
           <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#E3DACF] bg-white px-3 py-1 text-xs font-semibold text-[#6B635A] dark:border-white/15 dark:bg-white/10 dark:text-white/80">
             <ShieldCheck className="h-3.5 w-3.5 text-[#C2462A]" />
             <span>
-              {country.name} Edition • {country.currency.code} • Last updated{' '}
-              {lastUpdatedText}
+              {country.name} Edition • {country.currency.code}
             </span>
           </div>
           <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] sm:text-4xl dark:text-white">
@@ -172,7 +164,6 @@ export default async function CountryPage({
                     {b.sourceName}
                   </span>
                 )}
-                <p className="mt-1">Last updated: {b.lastUpdated}</p>
               </div>
             </Card>
           ))}
@@ -238,8 +229,7 @@ export default async function CountryPage({
         <strong className="font-semibold text-[#16130F] dark:text-white">
           Disclaimer:
         </strong>{' '}
-        Figures shown for {country.name} reflect typical market ranges as of{' '}
-        {country.lastUpdated}. Always check your issuer’s{' '}
+        Figures shown for {country.name} reflect typical market ranges. Always check your issuer’s{' '}
         {country.disclosureDocument} for exact terms.
       </div>
 

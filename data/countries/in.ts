@@ -50,8 +50,8 @@ export const IN_CONFIG: CountryConfig = {
     {
       label: 'Typical Indian Card APR',
       value: '36%–45% APR (3.0%–3.75%/mo, simple annual)',
-      note: 'At 3.5%/month, the simple annual rate is 42% APR; if compounded monthly via (1 + m)^12 − 1, the effective annual rate is 51.1%.',
-      sourceName: 'RBI Master Direction on Credit Cards',
+      note: 'At 3.5%/month, the simple annual rate is 42% APR; if compounded monthly via (1 + m)^12 − 1, the effective annual rate is 51.1%. One issuer publishes 21.48%–47.40% depending on the card.',
+      sourceName: 'Issuer MITC examples',
       lastUpdated: 'December 2026',
     },
     {
@@ -95,7 +95,7 @@ export const IN_CONFIG: CountryConfig = {
     {
       title: 'Loss of Interest-Free Period from Transaction Date',
       summary:
-        'If you pay only the Minimum Amount Due in India, you immediately lose the 45–50 day interest-free period—both your carried balance AND every new swipe accrue ~3.5%/month interest from day one.',
+        'If you pay only the Minimum Amount Due in India, you typically lose the interest-free grace period on new purchases—both your carried balance and new swipes accrue finance charges from the transaction date.',
     },
     {
       title: 'RBI Mandatory 3-Day Grace Window',
@@ -115,9 +115,9 @@ export const IN_CONFIG: CountryConfig = {
         'Unsecured revolving credit in India is typically priced at 3.0%–3.75% per month (36%–45% APR, simple annual). At 3.5%/month, the effective annual rate if compounded monthly is (1 + 0.035)^12 − 1 = 51.1%.',
     },
     {
-      question: 'What happens if I pay only the Minimum Amount Due (5%)?',
+      question: 'What happens if I pay only the Minimum Amount Due?',
       answer:
-        'You avoid a late fee, but you lose the interest-free grace period on all new purchases and pay 3.5%/month + 18% GST on the remaining balance.',
+        'The minimum is typically a percentage of the outstanding balance plus 100% of interest, GST and fees, and the percentage varies by issuer; see your MITC. Paying only the minimum avoids a late fee, but you lose the interest-free grace period on new purchases and pay finance charges plus 18% GST on the remaining balance.',
     },
     {
       question: 'How does the RBI 3-day grace period work?',
@@ -127,12 +127,12 @@ export const IN_CONFIG: CountryConfig = {
     {
       question: 'What is Dynamic Currency Conversion (DCC) markup?',
       answer:
-        'If you choose to pay in INR at an overseas terminal or international site, you often pay an extra 3%–5% DCC fee plus issuer cross-currency fees. Always pay in local currency.',
+        "If you choose to pay in INR at an overseas terminal or international site, a DCC markup may apply. Fees vary by issuer and card (for example, one issuer's MITC lists 1%–2% plus GST); check your MITC.",
     },
     {
       question: 'Why should I adjust the Rewards Value Factor in India?',
       answer:
-        'Many Indian reward points are worth ₹0.20–₹0.50 on statement credit vs ₹1.00 on airmiles or hotel transfers. Adjusting the factor shows your true net benefit.',
+        'Reward point redemption values vary depending on whether you redeem for statement credit, vouchers, or travel transfers. Adjusting the factor reflects your actual redemption value.',
     },
   ],
   seo: {

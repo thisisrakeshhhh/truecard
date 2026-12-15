@@ -13,7 +13,10 @@ export function RateContext({ country }: RateContextProps) {
   const entry = RATES[country];
   const displayable = isRateDisplayable(entry);
   const hasSourceUrl =
-    entry.sourceUrl && entry.sourceUrl.trim().toUpperCase() !== 'TODO';
+    Boolean(entry.sourceUrl) && entry.sourceUrl.trim().toUpperCase() !== 'TODO';
+  const isBareHomepage =
+    hasSourceUrl && /^https?:\/\/[^/]+\/?$/i.test(entry.sourceUrl.trim());
+  const hasSpecificSourceUrl = hasSourceUrl && !isBareHomepage;
   const hasNextMeeting =
     entry.nextMeeting && entry.nextMeeting.trim().toUpperCase() !== 'TODO';
 
@@ -43,7 +46,7 @@ export function RateContext({ country }: RateContextProps) {
           </div>
         </div>
 
-        {hasSourceUrl && (
+        {hasSpecificSourceUrl ? (
           <a
             href={entry.sourceUrl}
             target="_blank"
@@ -53,7 +56,11 @@ export function RateContext({ country }: RateContextProps) {
             Central bank source
             <ExternalLink className="h-3 w-3" />
           </a>
-        )}
+        ) : hasSourceUrl ? (
+          <span className="inline-flex items-center rounded-full border border-[#E3DACF] bg-white px-3 py-1 text-xs font-semibold text-[#5C544B] dark:border-white/15 dark:bg-white/5 dark:text-white/75">
+            {entry.rateName}
+          </span>
+        ) : null}
       </div>
 
       {displayable ? (
@@ -88,7 +95,7 @@ export function RateContext({ country }: RateContextProps) {
           <p className="font-semibold text-[#16130F] dark:text-white">
             Check the central bank source for the current rate
           </p>
-          {hasSourceUrl ? (
+          {hasSpecificSourceUrl ? (
             <a
               href={entry.sourceUrl}
               target="_blank"
