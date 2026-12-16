@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { memo, useEffect, useId, useMemo, useState } from 'react';
 
 interface SliderProps {
   label: string;
@@ -10,10 +10,16 @@ interface SliderProps {
   step?: number;
   displayValue?: string;
   hint?: string;
-  onChange: (value: number) => void;
+  onChange?: (value: number) => void;
+  fieldKey?: string;
+  onFieldChange?: (fieldKey: string, value: number) => void;
 }
 
-export function Slider({
+const sliderCommaFormatter = new Intl.NumberFormat('en-US', {
+  maximumFractionDigits: 4,
+});
+
+export const Slider = memo(function Slider({
   label,
   value,
   min,
@@ -22,31 +28,45 @@ export function Slider({
   displayValue,
   hint,
   onChange,
+  fieldKey,
+  onFieldChange,
 }: SliderProps) {
   const id = useId();
   const numberId = `${id}-num`;
   const clamped = Math.min(max, Math.max(min, value));
   const pct = max > min ? ((clamped - min) / (max - min)) * 100 : 0;
+  const formattedClamped = useMemo(
+    () => sliderCommaFormatter.format(clamped),
+    [clamped],
+  );
 
   const [focused, setFocused] = useState(false);
-  const [draft, setDraft] = useState(String(clamped));
+  const [draft, setDraft] = useState(formattedClamped);
 
   useEffect(() => {
     if (!focused) {
-      setDraft(clamped.toLocaleString('en-US', { maximumFractionDigits: 4 }));
+      setDraft(formattedClamped);
     }
-  }, [clamped, focused]);
+  }, [formattedClamped, focused]);
+
+  const emit = (nextVal: number) => {
+    if (fieldKey && onFieldChange) {
+      onFieldChange(fieldKey, nextVal);
+    } else {
+      onChange?.(nextVal);
+    }
+  };
 
   const handleExactChange = (raw: string) => {
     setDraft(raw);
     const cleaned = raw.replace(/,/g, '').trim();
     if (cleaned === '') {
-      onChange(min);
+      emit(min);
       return;
     }
     const parsed = parseFloat(cleaned);
     if (Number.isFinite(parsed)) {
-      onChange(Math.min(max, Math.max(min, parsed)));
+      emit(Math.min(max, Math.max(min, parsed)));
     }
   };
 
@@ -68,11 +88,12 @@ export function Slider({
           <input
             id={id}
             type="range"
+            suppressHydrationWarning
             min={min}
             max={max}
             step={step}
             value={clamped}
-            onChange={(e) => onChange(Number(e.target.value))}
+            onChange={(e) => emit(Number(e.target.value))}
             className="truecard-slider w-full touch-pan-y"
             style={{
               background: `linear-gradient(to right, #C2462A 0%, #C2462A ${pct}%, #E3DACF ${pct}%)`,
@@ -82,23 +103,18 @@ export function Slider({
         <input
           id={numberId}
           type="text"
+          suppressHydrationWarning
           inputMode="decimal"
           autoComplete="off"
           aria-label={`${label} exact value`}
-          value={
-            focused
-              ? draft
-              : clamped.toLocaleString('en-US', { maximumFractionDigits: 4 })
-          }
+          value={focused ? draft : formattedClamped}
           onFocus={() => {
             setFocused(true);
             setDraft(String(clamped));
           }}
           onBlur={() => {
             setFocused(false);
-            setDraft(
-              clamped.toLocaleString('en-US', { maximumFractionDigits: 4 }),
-            );
+            setDraft(formattedClamped);
           }}
           onChange={(e) => handleExactChange(e.target.value)}
           className="min-h-[44px] w-24 shrink-0 rounded-xl border border-[#E3DACF] bg-[#FBF9F6] px-2.5 py-2 text-right text-base font-medium tabular-nums text-[#16130F] focus:border-[#C2462A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#C2462A]/20 dark:border-white/15 dark:bg-white/[0.06] dark:text-white dark:focus:border-[#E9876C]"
@@ -109,4 +125,4 @@ export function Slider({
       )}
     </div>
   );
-}
+});

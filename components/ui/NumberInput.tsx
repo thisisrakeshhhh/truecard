@@ -1,11 +1,13 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
+import { memo, useCallback, useEffect, useId, useMemo, useState } from 'react';
 
 interface NumberInputProps {
   label: string;
   value: number;
-  onChange: (value: number) => void;
+  onChange?: (value: number) => void;
+  fieldKey?: string;
+  onFieldChange?: (fieldKey: string, value: number) => void;
   prefix?: string;
   suffix?: string;
   min?: number;
@@ -14,15 +16,19 @@ interface NumberInputProps {
   hint?: string;
 }
 
+const commaFormatter = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
+
 function formatWithCommas(n: number): string {
   if (!Number.isFinite(n)) return '0';
-  return n.toLocaleString('en-US', { maximumFractionDigits: 4 });
+  return commaFormatter.format(n);
 }
 
-export function NumberInput({
+export const NumberInput = memo(function NumberInput({
   label,
   value,
   onChange,
+  fieldKey,
+  onFieldChange,
   prefix,
   suffix,
   min = 0,
@@ -32,21 +38,33 @@ export function NumberInput({
   const id = useId();
   const errorId = `${id}-error`;
   const [focused, setFocused] = useState(false);
-  const [draft, setDraft] = useState(() => formatWithCommas(value));
+  const formattedValue = useMemo(() => formatWithCommas(value), [value]);
+  const [draft, setDraft] = useState(() => formattedValue);
   const [error, setError] = useState<string | null>(null);
+
+  const emitChange = useCallback(
+    (next: number) => {
+      if (fieldKey !== undefined && onFieldChange) {
+        onFieldChange(fieldKey, next);
+      } else if (onChange) {
+        onChange(next);
+      }
+    },
+    [fieldKey, onFieldChange, onChange],
+  );
 
   useEffect(() => {
     if (!focused) {
-      setDraft(formatWithCommas(value));
+      setDraft(formattedValue);
     }
-  }, [value, focused]);
+  }, [formattedValue, focused]);
 
   const handleChange = (raw: string) => {
     setDraft(raw);
     const cleaned = raw.replace(/,/g, '').trim();
     if (cleaned === '') {
       setError(null);
-      onChange(min);
+      emitChange(min);
       return;
     }
     if (!/^-?\d*(\.\d*)?$/.test(cleaned)) {
@@ -60,16 +78,16 @@ export function NumberInput({
     }
     if (parsed < min) {
       setError(`Minimum allowed is ${formatWithCommas(min)}.`);
-      onChange(min);
+      emitChange(min);
       return;
     }
     if (max !== undefined && parsed > max) {
       setError(`Maximum allowed is ${formatWithCommas(max)}.`);
-      onChange(max);
+      emitChange(max);
       return;
     }
     setError(null);
-    onChange(parsed);
+    emitChange(parsed);
   };
 
   return (
@@ -89,11 +107,12 @@ export function NumberInput({
         <input
           id={id}
           type="text"
+          suppressHydrationWarning
           inputMode="decimal"
           autoComplete="off"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? errorId : undefined}
-          value={focused ? draft : formatWithCommas(value)}
+          value={focused ? draft : formattedValue}
           onFocus={() => {
             setFocused(true);
             setDraft(Number.isFinite(value) ? String(value) : '0');
@@ -101,7 +120,7 @@ export function NumberInput({
           onBlur={() => {
             setFocused(false);
             setError(null);
-            setDraft(formatWithCommas(value));
+            setDraft(formattedValue);
           }}
           onChange={(e) => handleChange(e.target.value)}
           className={`min-h-[44px] w-full rounded-xl border bg-[#FBF9F6] py-2.5 text-base font-medium tabular-nums text-[#16130F] transition-colors focus:bg-white focus:outline-none focus:ring-2 dark:bg-white/[0.06] dark:text-white ${
@@ -130,4 +149,4 @@ export function NumberInput({
       )}
     </div>
   );
-}
+});
