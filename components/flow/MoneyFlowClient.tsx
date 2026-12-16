@@ -1,9 +1,8 @@
 'use client';
 
-import { Check, Copy, RotateCcw } from 'lucide-react';
+import { Check, RotateCcw, Share2 } from 'lucide-react';
 import dynamic from 'next/dynamic';
-import { useSearchParams } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatedNumber } from '@/components/ui/AnimatedNumber';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -12,6 +11,7 @@ import { COUNTRY_LIST, US_CONFIG, type CountryConfig } from '@/data/countries';
 import type { TrueCostInput } from '@/lib/calc';
 import { buildMoneyFlowData } from '@/lib/flow/buildFlowData';
 import { formatCurrency } from '@/lib/format';
+import { MoneyFlowMobileBars } from './MoneyFlowMobileBars';
 
 const MoneyFlowChart = dynamic(() => import('./MoneyFlowChart'), {
   ssr: false,
@@ -76,13 +76,46 @@ function getCurrencySymbol(code: string): string {
 }
 
 export function MoneyFlowClient() {
-  const searchParams = useSearchParams();
   const [currencyCode, setCurrencyCode] = useState(US_CONFIG.currency.code);
   const [locale, setLocale] = useState(US_CONFIG.currency.locale);
   const [inputs, setInputs] = useState<TrueCostInput>(US_CONFIG.defaults);
   const [copied, setCopied] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
+  const [chartVisible, setChartVisible] = useState(false);
+  const chartHostRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const updateMedia = () => setIsDesktop(mq.matches);
+    updateMedia();
+    mq.addEventListener('change', updateMedia);
+    return () => mq.removeEventListener('change', updateMedia);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktop || chartVisible) return;
+    const el = chartHostRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setChartVisible(true);
+      return;
+    }
+    const obs = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setChartVisible(true);
+          obs.disconnect();
+        }
+      },
+      { rootMargin: '120px' },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [isDesktop, chartVisible]);
+
+  useEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search);
     const cur = searchParams.get('cur');
     if (cur && /^[A-Z]{3}$/i.test(cur)) {
       setCurrencyCode(cur.toUpperCase());
@@ -112,7 +145,7 @@ export function MoneyFlowClient() {
     if (changed) {
       setInputs(next);
     }
-  }, [searchParams]);
+  }, []);
 
   const symbol = useMemo(() => getCurrencySymbol(currencyCode), [currencyCode]);
   const model = useMemo(() => buildMoneyFlowData(inputs), [inputs]);
@@ -139,10 +172,28 @@ export function MoneyFlowClient() {
     url.searchParams.set('pm', inputs.payOnlyMinimum ? '1' : '0');
     url.searchParams.set('ti', inputs.taxAppliesToInterest ? '1' : '0');
     window.history.replaceState({}, '', url.toString());
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: 'TrueCard Money Flow Map',
+          text: `Leak %: ${model.leakPct.toFixed(1)}%`,
+          url: url.toString(),
+        });
+        setToastMessage('Share link sent');
+        setTimeout(() => setToastMessage(null), 2000);
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === 'AbortError') return;
+      }
+    }
     try {
       await navigator.clipboard.writeText(url.toString());
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setToastMessage('Share link copied to clipboard');
+      setTimeout(() => {
+        setCopied(false);
+        setToastMessage(null);
+      }, 2000);
     } catch {
       setCopied(false);
     }
@@ -188,12 +239,12 @@ export function MoneyFlowClient() {
               }
             }}
             placeholder="ISO"
-            className="w-16 rounded-xl border border-[#E3DACF] bg-[#FBF9F6] px-2.5 py-1.5 text-center text-xs font-semibold uppercase text-[#16130F] focus:border-[#B03A20] focus:outline-none dark:border-white/15 dark:bg-white/[0.06] dark:text-white"
+            className="min-h-[44px] w-20 rounded-xl border border-[#E3DACF] bg-[#FBF9F6] px-2.5 py-2 text-center text-base font-semibold uppercase text-[#16130F] focus:border-[#B03A20] focus:outline-none dark:border-white/15 dark:bg-white/[0.06] dark:text-white"
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-xs font-medium text-[#5C544B] dark:text-white/70">
+        <div className="flex snap-x snap-mandatory items-center gap-2 overflow-x-auto pb-1">
+          <span className="mr-1 shrink-0 text-xs font-medium text-[#5C544B] dark:text-white/70">
             Presets:
           </span>
           {COUNTRY_LIST.map((c) => (
@@ -201,7 +252,7 @@ export function MoneyFlowClient() {
               key={c.code}
               type="button"
               onClick={() => applyPreset(c)}
-              className="rounded-full border border-[#E3DACF] bg-white px-3 py-1 text-xs font-semibold text-[#16130F] transition-colors hover:border-[#B03A20] dark:border-white/15 dark:bg-white/5 dark:text-white cursor-pointer"
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 snap-start items-center justify-center rounded-full border border-[#E3DACF] bg-white px-3.5 py-2 text-xs font-semibold text-[#16130F] transition-colors hover:border-[#B03A20] dark:border-white/15 dark:bg-white/5 dark:text-white cursor-pointer"
             >
               {c.badge}
             </button>
@@ -210,7 +261,7 @@ export function MoneyFlowClient() {
       </Card>
 
       {/* Main Sankey Flow Map */}
-      <div className="rounded-[28px] bg-[#16130F] p-2 shadow-xl shadow-black/10">
+      <div className="rounded-[28px] bg-[#16130F] p-2 sm:shadow-xl sm:shadow-black/10">
         <div className="space-y-6 rounded-[22px] bg-[#FBF9F6] p-5 text-[#16130F] sm:p-7 dark:bg-[#1E1A15] dark:text-[#F4F1EC]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ECE5DC] pb-4 dark:border-white/10">
             <div>
@@ -224,23 +275,43 @@ export function MoneyFlowClient() {
             <Button variant="outline" size="sm" onClick={handleCopyLink}>
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#B03A20]" />
+                  <Check className="h-4 w-4 text-[#B03A20]" />
                   Link Copied
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" />
+                  <Share2 className="h-4 w-4" />
                   Copy Share Link
                 </>
               )}
             </Button>
           </div>
 
-          <MoneyFlowChart
-            model={model}
-            locale={locale}
-            currencyCode={currencyCode}
-          />
+          {toastMessage && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="rounded-xl border border-[#C2462A]/30 bg-[#C2462A]/10 px-3 py-2 text-xs font-semibold text-[#B03A20] dark:text-[#E9876C]"
+            >
+              {toastMessage}
+            </div>
+          )}
+
+          <div ref={chartHostRef}>
+            {isDesktop && chartVisible ? (
+              <MoneyFlowChart
+                model={model}
+                locale={locale}
+                currencyCode={currencyCode}
+              />
+            ) : (
+              <MoneyFlowMobileBars
+                model={model}
+                locale={locale}
+                currencyCode={currencyCode}
+              />
+            )}
+          </div>
 
           {/* Below-chart Summary: Leak %, Gross Cost, Rewards, Net Cost */}
           <div className="grid gap-3 border-t border-[#ECE5DC] pt-5 sm:grid-cols-4 dark:border-white/10">
@@ -315,7 +386,7 @@ export function MoneyFlowClient() {
           <button
             type="button"
             onClick={() => applyPreset(US_CONFIG)}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#E3DACF] bg-[#FBF9F6] px-3 py-1 text-xs font-semibold text-[#524B43] hover:border-[#B03A20] dark:border-white/15 dark:bg-white/5 dark:text-white/75 cursor-pointer"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-full border border-[#E3DACF] bg-[#FBF9F6] px-3.5 py-2 text-xs font-semibold text-[#524B43] hover:border-[#B03A20] dark:border-white/15 dark:bg-white/5 dark:text-white/75 cursor-pointer"
           >
             <RotateCcw className="h-3 w-3" />
             Reset

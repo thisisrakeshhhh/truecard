@@ -95,12 +95,12 @@ export default async function CountryPage({
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex snap-x snap-mandatory gap-2 overflow-x-auto pb-1">
           {COUNTRY_LIST.map((c) => (
             <Link
               key={c.code}
               href={`/${c.slug}`}
-              className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 snap-start items-center justify-center rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${
                 c.code === country.code
                   ? 'bg-[#C2462A] text-white'
                   : 'border border-[#E3DACF] bg-white text-[#16130F] hover:border-[#C2462A] dark:border-white/15 dark:bg-white/5 dark:text-white'

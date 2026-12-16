@@ -4,9 +4,9 @@ interface AdSlotProps {
 }
 
 const sizeMap = {
-  leaderboard: 'min-h-[90px] sm:min-h-[100px]',
-  rectangle: 'min-h-[250px]',
-  infeed: 'min-h-[120px]',
+  leaderboard: 'h-[90px] sm:h-[100px] overflow-hidden',
+  rectangle: 'h-[250px] overflow-hidden',
+  infeed: 'h-[120px] overflow-hidden',
 };
 
 const ADS_ENABLED = process.env.NEXT_PUBLIC_ADS_ENABLED === 'true';

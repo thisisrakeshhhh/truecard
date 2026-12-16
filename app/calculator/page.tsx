@@ -57,15 +57,15 @@ export default function CalculatorPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="mr-1 text-xs font-medium text-[#5C544B] dark:text-white/70">
+        <div className="flex snap-x snap-mandatory items-center gap-2 overflow-x-auto pb-1">
+          <span className="mr-1 shrink-0 text-xs font-medium text-[#5C544B] dark:text-white/70">
             Country preset:
           </span>
           {COUNTRY_LIST.map((c) => (
             <Link
               key={c.code}
               href={`/${c.slug}`}
-              className="rounded-full border border-[#E3DACF] bg-white px-3 py-1 text-xs font-semibold text-[#16130F] hover:border-[#C2462A] dark:border-white/15 dark:bg-white/5 dark:text-white"
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 snap-start items-center justify-center rounded-full border border-[#E3DACF] bg-white px-3.5 py-2 text-xs font-semibold text-[#16130F] hover:border-[#C2462A] dark:border-white/15 dark:bg-white/5 dark:text-white"
             >
               {c.badge}
             </Link>

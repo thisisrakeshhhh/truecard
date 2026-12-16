@@ -254,7 +254,7 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
           <button
             type="button"
             onClick={() => setShowTable((prev) => !prev)}
-            className="flex w-full items-center justify-between px-3 py-2 text-sm font-semibold text-[#16130F] dark:text-white cursor-pointer"
+            className="flex min-h-[44px] w-full items-center justify-between px-3 py-2 text-sm font-semibold text-[#16130F] dark:text-white cursor-pointer"
           >
             <span>
               Month-by-Month Amortization Schedule ({result.schedule.length}{' '}
@@ -268,7 +268,11 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
           </button>
 
           {showTable && (
-            <div className="mt-3 max-h-96 overflow-auto rounded-2xl border border-[#ECE5DC] dark:border-white/10">
+            <div className="mt-3 space-y-1.5">
+              <p className="px-1 text-xs text-[#5C544B] sm:hidden dark:text-white/65">
+                Swipe horizontally to view all columns →
+              </p>
+              <div className="max-h-96 overflow-x-auto overflow-y-auto rounded-2xl border border-[#ECE5DC] dark:border-white/10">
               <table className="w-full text-left text-xs tabular-nums">
                 <thead className="sticky top-0 bg-[#F4F1EC] text-[#6B635A] dark:bg-[#16130F] dark:text-white/70">
                   <tr>
@@ -302,6 +306,7 @@ export function PayoffCalculator({ country }: { country: CountryConfig }) {
                   ))}
                 </tbody>
               </table>
+              </div>
             </div>
           )}
         </Card>

@@ -40,7 +40,7 @@ export function HeroPreview() {
 
   return (
     <div className="rounded-[28px] bg-white/[0.06] p-2 ring-1 ring-white/15">
-      <div className="rounded-[22px] bg-[#FBF9F6] p-5 text-[#16130F] shadow-2xl shadow-black/40 sm:p-6 dark:bg-[#1E1A16] dark:text-[#F4F1EC]">
+      <div className="rounded-[22px] bg-[#FBF9F6] p-5 text-[#16130F] sm:p-6 sm:shadow-2xl sm:shadow-black/40 dark:bg-[#1E1A16] dark:text-[#F4F1EC]">
         <div className="mb-4 flex items-center justify-between gap-2 border-b border-[#ECE5DC] pb-3 dark:border-white/10">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B03A20] px-2.5 py-0.5 text-[11px] font-semibold text-white">
             Live Preview

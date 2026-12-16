@@ -4,10 +4,13 @@ import {
   Check,
   Copy,
   Download,
+  FileText,
   RotateCcw,
+  Share2,
   Sparkles,
   TrendingDown,
   TrendingUp,
+  X,
 } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -61,6 +64,10 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
   const [inputs, setInputs] = useState<TrueCostInput>(country.defaults);
   const [aprScenarioDelta, setAprScenarioDelta] = useState<number>(0);
   const [copied, setCopied] = useState(false);
+  const [summaryCopied, setSummaryCopied] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
   const [chartVisible, setChartVisible] = useState(false);
   const chartHostRef = useRef<HTMLDivElement | null>(null);
 
@@ -110,6 +117,57 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
     observer.observe(el);
     return () => observer.disconnect();
   }, [chartVisible]);
+
+  useEffect(() => {
+    const onFocusIn = (e: FocusEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+        setKeyboardOpen(true);
+      }
+    };
+    const onFocusOut = () => {
+      setTimeout(() => {
+        const tag = document.activeElement?.tagName;
+        const vv = window.visualViewport;
+        const vvKeyboard = vv ? vv.height < window.innerHeight * 0.78 : false;
+        setKeyboardOpen(
+          vvKeyboard || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT',
+        );
+      }, 60);
+    };
+    const onViewportResize = () => {
+      const vv = window.visualViewport;
+      if (!vv) return;
+      const tag = document.activeElement?.tagName;
+      setKeyboardOpen(
+        vv.height < window.innerHeight * 0.78 ||
+          tag === 'INPUT' ||
+          tag === 'TEXTAREA',
+      );
+    };
+    document.addEventListener('focusin', onFocusIn);
+    document.addEventListener('focusout', onFocusOut);
+    window.visualViewport?.addEventListener('resize', onViewportResize);
+    return () => {
+      document.removeEventListener('focusin', onFocusIn);
+      document.removeEventListener('focusout', onFocusOut);
+      window.visualViewport?.removeEventListener('resize', onViewportResize);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setSheetOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [sheetOpen]);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage((cur) => (cur === msg ? null : cur)), 2400);
+  };
 
   const result = useMemo(() => calculateTrueCost(inputs), [inputs]);
   const aprScenario = useMemo(
@@ -163,12 +221,50 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
     url.searchParams.set('pm', inputs.payOnlyMinimum ? '1' : '0');
     url.searchParams.set('ti', inputs.taxAppliesToInterest ? '1' : '0');
     window.history.replaceState({}, '', url.toString());
+
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: `TrueCard (${country.name})`,
+          text: verdictHeadline,
+          url: url.toString(),
+        });
+        showToast('Share link sent');
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === 'AbortError') return;
+      }
+    }
+
     try {
       await navigator.clipboard.writeText(url.toString());
       setCopied(true);
+      showToast('Share link copied to clipboard');
       setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
+    }
+  };
+
+  const handleCopySummary = async () => {
+    const lines = [
+      `TrueCard (${country.name} — ${country.currency.code})`,
+      verdictHeadline,
+      `Gross Cost (Interest + Fees): ${fmt(result.totalYearlyCost)}`,
+      `Rewards Value: ${fmt(result.rewardsValue)}`,
+      `Interest: ${fmt(result.yearlyInterest)}`,
+      `Annual & Joining Fees: ${fmt(result.yearlyFees.annualFee + result.yearlyFees.joiningFee)}`,
+      `Late Fees: ${fmt(result.yearlyFees.lateFees)}`,
+      `Forex Markup: ${fmt(result.yearlyFees.forexMarkup)}`,
+      `${taxLabel}: ${fmt(result.tax)}`,
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setSummaryCopied(true);
+      showToast('Summary copied to clipboard');
+      setTimeout(() => setSummaryCopied(false), 2000);
+    } catch {
+      setSummaryCopied(false);
     }
   };
 
@@ -211,7 +307,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
       : `You lose ${fmt(result.netCostAfterRewards)} a year`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+    <div className="grid gap-6 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-0 lg:grid-cols-12 lg:items-start">
       {/* Left column: grouped cards */}
       <div className="space-y-6 lg:col-span-7">
         <Card>
@@ -227,7 +323,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
             <button
               type="button"
               onClick={() => setInputs(country.defaults)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E3DACF] bg-[#FBF9F6] px-3 py-1 text-xs font-semibold text-[#6B635A] hover:border-[#C2462A] hover:text-[#16130F] dark:border-white/15 dark:bg-white/5 dark:text-white/70 dark:hover:text-white cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#E3DACF] bg-[#FBF9F6] px-3.5 py-2 text-xs font-semibold text-[#6B635A] hover:border-[#C2462A] hover:text-[#16130F] dark:border-white/15 dark:bg-white/5 dark:text-white/70 dark:hover:text-white cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" />
               Reset {country.shortName}
@@ -507,13 +603,13 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
                   scenario, not a forecast
                 </span>
               </div>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 {[0, 0.25, 0.5, 1, 2].map((delta) => (
                   <button
                     key={delta}
                     type="button"
                     onClick={() => setAprScenarioDelta(delta)}
-                    className={`rounded-full px-2.5 py-1 text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+                    className={`min-h-[44px] min-w-[44px] rounded-full px-3.5 py-2 text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
                       aprScenarioDelta === delta
                         ? 'bg-[#16130F] text-white dark:bg-[#B03A20]'
                         : 'border border-[#E3DACF] bg-[#FBF9F6] text-[#16130F] hover:border-[#B03A20] dark:border-white/15 dark:bg-white/5 dark:text-white'
@@ -622,31 +718,59 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
               <Button
                 variant="outline"
                 size="sm"
-                className="flex-1"
+                className="min-h-[44px] flex-1"
                 onClick={handleCopyLink}
               >
                 {copied ? (
                   <>
-                    <Check className="h-3.5 w-3.5 text-[#C2462A]" />
+                    <Check className="h-4 w-4 text-[#C2462A]" />
                     Link Copied
                   </>
                 ) : (
                   <>
-                    <Copy className="h-3.5 w-3.5" />
+                    <Share2 className="h-4 w-4" />
                     Copy Share Link
+                  </>
+                )}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="min-h-[44px] flex-1"
+                onClick={handleCopySummary}
+              >
+                {summaryCopied ? (
+                  <>
+                    <Check className="h-4 w-4 text-[#C2462A]" />
+                    Summary Copied
+                  </>
+                ) : (
+                  <>
+                    <FileText className="h-4 w-4" />
+                    Copy Summary
                   </>
                 )}
               </Button>
               <Button
                 variant="secondary"
                 size="sm"
-                className="flex-1"
+                className="min-h-[44px] w-full sm:w-auto sm:flex-1"
                 onClick={handleDownloadCsv}
               >
-                <Download className="h-3.5 w-3.5" />
+                <Download className="h-4 w-4" />
                 Export CSV
               </Button>
             </div>
+
+            {toastMessage && (
+              <div
+                role="status"
+                aria-live="polite"
+                className="rounded-xl border border-[#C2462A]/30 bg-[#C2462A]/10 px-3 py-2 text-xs font-semibold text-[#B03A20] dark:text-[#E9876C]"
+              >
+                {toastMessage}
+              </div>
+            )}
 
             <p className="flex items-center gap-1.5 text-[11px] text-[#5C544B] dark:text-white/70">
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#B03A20]" />
@@ -655,6 +779,118 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
           </div>
         </div>
       </div>
+
+      {/* Mobile Compact Sticky Bottom Bar (<640px, hidden while keyboard is open) */}
+      {!keyboardOpen && (
+        <div
+          data-testid="mobile-results-bar"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-[#E3DACF] bg-[#FBF9F6] px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(22,19,15,0.08)] sm:hidden dark:border-white/15 dark:bg-[#16130F]"
+        >
+          <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5C544B] dark:text-white/65">
+                {result.verdict.label}
+              </p>
+              <p className="truncate font-display text-base font-semibold text-[#16130F] dark:text-white">
+                {verdictHeadline}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSheetOpen(true)}
+              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full bg-[#B03A20] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#96301A] cursor-pointer"
+            >
+              Details
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Mobile Bottom Sheet Breakdown (<640px) */}
+      {sheetOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Full cost breakdown"
+          className="fixed inset-0 z-50 flex items-end bg-black/50 sm:hidden"
+          onClick={() => setSheetOpen(false)}
+        >
+          <div
+            className="max-h-[85vh] w-full overflow-y-auto rounded-t-3xl bg-[#FBF9F6] p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] text-[#16130F] dark:bg-[#1E1A15] dark:text-[#F4F1EC]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-4 flex items-center justify-between gap-3 border-b border-[#ECE5DC] pb-3 dark:border-white/10">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#B03A20] dark:text-[#E9876C]">
+                  {result.verdict.label}
+                </p>
+                <p className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
+                  {verdictHeadline}
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close breakdown"
+                onClick={() => setSheetOpen(false)}
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[#E3DACF] bg-white text-[#16130F] dark:border-white/15 dark:bg-white/10 dark:text-white cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <dl className="divide-y divide-[#ECE5DC] text-sm dark:divide-white/10">
+              <div className="flex justify-between py-2.5">
+                <dt className="text-[#5C544B] dark:text-white/70">Gross Yearly Cost</dt>
+                <dd className="font-semibold tabular-nums">{fmt(result.totalYearlyCost)}</dd>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <dt className="text-[#5C544B] dark:text-white/70">Estimated Rewards</dt>
+                <dd className="font-semibold tabular-nums text-[#7A4F0E] dark:text-[#F3E2BF]">
+                  {fmt(result.rewardsValue)}
+                </dd>
+              </div>
+              {slices
+                .filter((s) => s.value > 0)
+                .map((s) => (
+                  <div key={s.name} className="flex justify-between py-2.5">
+                    <dt className="text-[#5C544B] dark:text-white/70">{s.name}</dt>
+                    <dd className="font-semibold tabular-nums">{fmt(s.value)}</dd>
+                  </div>
+                ))}
+            </dl>
+
+            <div className="mt-4 flex flex-col gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                className="min-h-[44px] w-full"
+                onClick={handleCopyLink}
+              >
+                <Share2 className="h-4 w-4" />
+                {copied ? 'Link Copied' : 'Copy Share Link'}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="min-h-[44px] w-full"
+                onClick={handleCopySummary}
+              >
+                <FileText className="h-4 w-4" />
+                {summaryCopied ? 'Summary Copied' : 'Copy Summary'}
+              </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                className="min-h-[44px] w-full"
+                onClick={handleDownloadCsv}
+              >
+                <Download className="h-4 w-4" />
+                Export CSV
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
