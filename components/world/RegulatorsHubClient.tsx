@@ -156,7 +156,7 @@ export function RegulatorsHubClient({
                 onClick={() => setSelectedRegion(region)}
                 className={`min-h-[44px] shrink-0 snap-start rounded-full px-4 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#16130F] text-white dark:bg-[#0D9488] dark:text-white'
+                    ? 'bg-[#16130F] text-white dark:bg-[#0F766E] dark:text-white'
                     : 'border border-[#E3DACF] bg-[#FBF9F6] text-[#3E3730] hover:border-[#0D9488] dark:border-white/15 dark:bg-white/[0.05] dark:text-white/80 dark:hover:border-[#2DD4BF]'
                 }`}
               >
@@ -196,7 +196,7 @@ export function RegulatorsHubClient({
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex min-h-[28px] items-center rounded-lg border border-[#0D9488]/30 bg-[#0D9488]/10 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-[#0F766E] dark:border-[#2DD4BF]/30 dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]">
+                    <span className="inline-flex min-h-[28px] items-center rounded-lg border border-[#0D9488]/30 bg-[#0D9488]/10 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-[#115E59] dark:border-[#2DD4BF]/30 dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]">
                       {country.code}
                     </span>
                     <span className="inline-flex items-center rounded-full border border-[#7C3AED]/25 bg-[#7C3AED]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#6D28D9] dark:border-[#A78BFA]/30 dark:bg-[#A78BFA]/15 dark:text-[#C4B5FD]">
@@ -304,7 +304,7 @@ export function RegulatorsHubClient({
                       href={`/regulators/${c.code.toLowerCase()}`}
                       className="inline-flex min-h-[44px] items-center gap-2 hover:text-[#0F766E] dark:hover:text-[#2DD4BF]"
                     >
-                      <span className="rounded bg-[#0D9488]/10 px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#0F766E] dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]">
+                      <span className="rounded bg-[#0D9488]/10 px-1.5 py-0.5 font-mono text-[11px] font-bold text-[#115E59] dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]">
                         {c.code}
                       </span>
                       {c.name}

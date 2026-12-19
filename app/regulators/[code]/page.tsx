@@ -154,7 +154,7 @@ export default async function RegulatorCountryPage({
       {/* Header */}
       <header className="mb-8 space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex min-h-[28px] items-center rounded-lg border border-[#0D9488]/30 bg-[#0D9488]/10 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-[#0F766E] dark:border-[#2DD4BF]/30 dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]">
+          <span className="inline-flex min-h-[28px] items-center rounded-lg border border-[#0D9488]/30 bg-[#0D9488]/10 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-[#115E59] dark:border-[#2DD4BF]/30 dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]">
             {data.code}
           </span>
           <span className="rounded-full border border-[#E3DACF] bg-white px-3 py-0.5 text-xs font-medium text-[#524B43] dark:border-white/15 dark:bg-white/5 dark:text-white/75">
@@ -202,7 +202,7 @@ export default async function RegulatorCountryPage({
                   href={data.centralBank.policyRatePageUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0F766E] underline dark:text-[#2DD4BF]"
+                  className="text-[#115E59] underline dark:text-[#2DD4BF]"
                 >
                   {data.centralBank.policyRateName}
                 </a>
@@ -245,7 +245,7 @@ export default async function RegulatorCountryPage({
 
           <div className="mt-4 grid gap-4 md:grid-cols-3">
             <div className="rounded-2xl border border-[#ECE5DC] bg-[#FBF9F6] p-4 dark:border-white/10 dark:bg-white/[0.03]">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#0F766E] dark:text-[#2DD4BF]">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[#115E59] dark:text-[#2DD4BF]">
                 1. Sets the Policy Rate
               </h3>
               <p className="mt-2 font-semibold text-[#16130F] dark:text-white">
@@ -347,7 +347,7 @@ export default async function RegulatorCountryPage({
                       href={claim.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-3 inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-[#0F766E] hover:underline dark:text-[#2DD4BF]"
+                      className="mt-3 inline-flex min-h-[44px] items-center gap-1 text-xs font-semibold text-[#115E59] hover:underline dark:text-[#2DD4BF]"
                     >
                       Source: {claim.sourceSection || 'Official document'}{' '}
                       <ExternalLink className="h-3 w-3 shrink-0" />
@@ -371,7 +371,7 @@ export default async function RegulatorCountryPage({
                   href={claimsMap.get(data.pricingNote.claimId)!.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-[#0F766E] hover:underline dark:text-[#2DD4BF]"
+                  className="ml-2 inline-flex items-center gap-1 text-xs font-semibold text-[#115E59] hover:underline dark:text-[#2DD4BF]"
                 >
                   Source <ExternalLink className="h-3 w-3" />
                 </a>
@@ -467,7 +467,7 @@ export default async function RegulatorCountryPage({
                     href={lnk.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1.5 font-medium text-[#0F766E] hover:underline dark:text-[#2DD4BF]"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 font-medium text-[#115E59] hover:underline dark:text-[#2DD4BF]"
                   >
                     {lnk.label} <ExternalLink className="h-3 w-3 shrink-0" />
                   </a>
@@ -576,7 +576,7 @@ export default async function RegulatorCountryPage({
                       href={c.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="break-all font-semibold text-[#0F766E] underline dark:text-[#2DD4BF]"
+                      className="break-all font-semibold text-[#115E59] underline dark:text-[#2DD4BF]"
                     >
                       {c.sourceUrl}
                     </a>

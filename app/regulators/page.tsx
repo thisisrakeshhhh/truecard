@@ -56,7 +56,7 @@ export default function RegulatorsHubPage() {
 
       <div className="mb-8 grid items-center gap-6 rounded-3xl border border-[#E3DACF] bg-white/85 p-6 backdrop-blur-sm sm:p-8 lg:grid-cols-12 dark:border-white/12 dark:bg-white/[0.04]">
         <div className="space-y-3 lg:col-span-8">
-          <span className="inline-flex items-center rounded-full border border-[#0D9488]/30 bg-[#0D9488]/10 px-3 py-1 text-xs font-semibold text-[#0F766E] dark:border-[#2DD4BF]/30 dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]">
+          <span className="inline-flex items-center rounded-full border border-[#0D9488]/30 bg-[#0D9488]/10 px-3 py-1 text-xs font-semibold text-[#115E59] dark:border-[#2DD4BF]/30 dark:bg-[#2DD4BF]/15 dark:text-[#2DD4BF]">
             Educational Institutional Directory
           </span>
           <h1 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] sm:text-4xl dark:text-white">

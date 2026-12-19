@@ -1,7 +1,9 @@
 import { ExternalLink } from 'lucide-react';
+import Link from 'next/link';
 import { Card } from '@/components/ui/Card';
 import type { CountryCode } from '@/data/countries';
 import { REGULATORS, type RegulatorRef } from '@/data/regulators';
+import { getWorldCountryByCode } from '@/lib/world/regulators';
 
 function RegulatorName({ item }: { item: RegulatorRef }) {
   const hasUrl =
@@ -34,12 +36,23 @@ export function WhoSetsTheRules({
   embedded?: boolean;
 }) {
   const info = REGULATORS[country];
+  const publishedWorldProfile = getWorldCountryByCode(info.worldHubCode, false);
 
   const content = (
     <div className="space-y-3">
-      <h3 className="font-display text-base font-semibold text-[#16130F] dark:text-white">
-        Who sets the rules
-      </h3>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-display text-base font-semibold text-[#16130F] dark:text-white">
+          Who sets the rules
+        </h3>
+        {publishedWorldProfile && (
+          <Link
+            href={`/regulators/${info.worldHubCode}`}
+            className="text-xs font-semibold text-[#B03A20] hover:underline dark:text-[#E9876C]"
+          >
+            Full regulatory guide →
+          </Link>
+        )}
+      </div>
       <p className="text-xs leading-relaxed text-[#524B43] dark:text-white/75">
         The central bank sets the policy rate. Banks set their own card and loan
         rates, which may or may not follow it.
