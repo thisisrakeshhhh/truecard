@@ -8,6 +8,7 @@ export interface RegulatorRef {
 
 export interface CountryRegulators {
   country: CountryCode;
+  worldHubCode: string;
   policyRateSetter: RegulatorRef;
   policyRateName: string;
   consumerCreditRegulator: RegulatorRef;
@@ -17,6 +18,7 @@ export interface CountryRegulators {
 export const REGULATORS: Record<CountryCode, CountryRegulators> = {
   us: {
     country: 'us',
+    worldHubCode: 'us',
     policyRateSetter: {
       name: 'Federal Reserve (FOMC)',
       officialUrl: 'TODO',
@@ -33,6 +35,7 @@ export const REGULATORS: Record<CountryCode, CountryRegulators> = {
   },
   uk: {
     country: 'uk',
+    worldHubCode: 'gb',
     policyRateSetter: {
       name: 'Bank of England',
       officialUrl: 'https://www.bankofengland.co.uk/statistics/effective-interest-rates',
@@ -49,6 +52,7 @@ export const REGULATORS: Record<CountryCode, CountryRegulators> = {
   },
   ca: {
     country: 'ca',
+    worldHubCode: 'ca',
     policyRateSetter: {
       name: 'Bank of Canada',
       officialUrl: 'TODO',
@@ -66,6 +70,7 @@ export const REGULATORS: Record<CountryCode, CountryRegulators> = {
   },
   au: {
     country: 'au',
+    worldHubCode: 'au',
     policyRateSetter: {
       name: 'Reserve Bank of Australia (RBA)',
       officialUrl: 'https://www.rba.gov.au/statistics/tables/',
@@ -82,6 +87,7 @@ export const REGULATORS: Record<CountryCode, CountryRegulators> = {
   },
   in: {
     country: 'in',
+    worldHubCode: 'in',
     policyRateSetter: {
       name: 'Reserve Bank of India (RBI)',
       officialUrl: 'TODO',
@@ -98,6 +104,7 @@ export const REGULATORS: Record<CountryCode, CountryRegulators> = {
   },
   ae: {
     country: 'ae',
+    worldHubCode: 'ae',
     policyRateSetter: {
       name: 'Central Bank of the UAE (CBUAE)',
       officialUrl: 'TODO',

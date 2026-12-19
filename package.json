@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/check-no-todo.mjs && node scripts/check-content.mjs",
+    "build": "next build && node scripts/check-no-todo.mjs && node scripts/check-content.mjs && node scripts/check-world.mjs",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
