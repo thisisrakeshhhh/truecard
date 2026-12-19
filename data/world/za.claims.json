@@ -1,0 +1,38 @@
+[
+  {
+    "id": "za-1",
+    "claim": "The South African Reserve Bank (SARB) conducts monetary policy and oversees financial stability in South Africa.",
+    "sourceUrl": "https://www.resbank.co.za/en/home/what-we-do/monetary-policy",
+    "sourceSection": "Monetary Policy",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "za-2",
+    "claim": "The National Credit Regulator (NCR) regulates credit providers, credit bureaus, and debt counselors under the National Credit Act.",
+    "sourceUrl": "https://www.ncr.org.za/consumer-education",
+    "sourceSection": "Consumer Education",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "za-3",
+    "claim": "The National Financial Ombud Scheme (NFO) provides free, independent dispute resolution for banking and credit card complaints.",
+    "sourceUrl": "https://nfosa.co.za/submit-a-complaint/",
+    "sourceSection": "Submit a Complaint",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "za-4",
+    "claim": "The NCR publishes official consumer education resources explaining borrower rights under the National Credit Act.",
+    "sourceUrl": "https://www.ncr.org.za/consumer-education",
+    "sourceSection": "Consumer Education Guides",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

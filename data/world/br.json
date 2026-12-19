@@ -1,0 +1,96 @@
+{
+  "code": "BR",
+  "name": "Brazil",
+  "region": "Americas",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "Brazil Credit Card Regulators, BCB & Selic Guide",
+  "description": "Official guide to Banco Central do Brasil (BCB), the Selic rate, credit card revolving interest rules, and official complaint registration.",
+  "overview": "In Brazil, Banco Central do Brasil (BCB) sets the Selic benchmark interest rate through its Monetary Policy Committee (Copom) and supervises banks and payment institutions. Consumer credit and credit card conduct rules are set under National Monetary Council (CMN) and BCB regulations, including statutory limits on total revolving credit card interest charges. Consumers can register complaints against banks via the BCB citizen complaint system, which routes grievances to the bank's ombudsman for conduct monitoring while civil disputes are handled by consumer-defense agencies.",
+  "currency": {
+    "code": "BRL",
+    "name": "Brazilian Real",
+    "symbol": "R$"
+  },
+  "centralBank": {
+    "name": "Banco Central do Brasil",
+    "abbreviation": "BCB",
+    "officialUrl": "https://www.bcb.gov.br/en/monetarypolicy/selicrate",
+    "policyRateName": "Selic Rate",
+    "policyRatePageUrl": "https://www.bcb.gov.br/en/monetarypolicy/selicrate"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Banco Central do Brasil (BCB)",
+      "role": "Supervises financial institutions, payment institutions, and regulatory compliance for credit cards and consumer credit.",
+      "url": "https://www.bcb.gov.br/en/financialstability/consumerprotection"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "BCB Citizen Complaint System (Meu BC)",
+      "url": "https://www.bcb.gov.br/meubc/registrar_reclamacao",
+      "note": "Routes complaints to the institution's ombudsman for supervisory tracking; requires a Gov.br login."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "Law 14.690/2023 & CMN Revolving Credit Rules",
+      "url": "https://www.bcb.gov.br/en/financialstability/consumerprotection",
+      "summary": "Establishes consumer protection rules and caps total interest and financial charges on revolving credit card balances at 100% of original principal."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Revolving credit card interest cap",
+      "summary": "Under Law 14.690/2023 and CMN rules, total interest and charges on revolving credit card balances cannot exceed 100% of the original principal debt.",
+      "claimId": "br-3"
+    },
+    {
+      "topic": "BCB complaint routing & oversight",
+      "summary": "The BCB routes citizen complaints to the institution's ombudsman and uses complaint data to supervise market conduct.",
+      "claimId": "br-4"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Brazilian card issuers set credit card interest rates subject to the statutory revolving-debt total-interest cap.",
+    "claimId": "br-3"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "BCB Financial Consumer Protection Portal",
+      "publisher": "Banco Central do Brasil",
+      "url": "https://www.bcb.gov.br/en/financialstability/consumerprotection",
+      "claimId": "br-2"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does Banco Central do Brasil set credit card interest rates?",
+      "answer": "No. Copom sets the Selic benchmark rate, while commercial issuers set card rates within statutory rules such as the revolving-debt total-interest cap.",
+      "claimId": "br-1"
+    },
+    {
+      "question": "Who supervises credit card issuers in Brazil?",
+      "answer": "Banco Central do Brasil (BCB) supervises banks and payment institutions and monitors compliance with consumer protection rules.",
+      "claimId": "br-2"
+    },
+    {
+      "question": "Is there a statutory cap on revolving credit card interest in Brazil?",
+      "answer": "Yes. Under Law 14.690/2023 and CMN regulations, total interest and charges on revolving credit card debt cannot exceed 100% of the original principal.",
+      "claimId": "br-3"
+    },
+    {
+      "question": "How do I file a complaint against a Brazilian bank with the BCB?",
+      "answer": "You can register a complaint online through the BCB Meu BC portal using a Gov.br account.",
+      "claimId": "br-4"
+    },
+    {
+      "question": "Does the BCB act as a civil arbitration court for individual contracts?",
+      "answer": "No. The BCB forwards complaints to the bank's ombudsman and monitors conduct, rather than adjudicating individual civil claims.",
+      "claimId": "br-4"
+    }
+  ]
+}

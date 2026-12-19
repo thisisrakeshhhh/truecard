@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ae-1",
+    "claim": "The Central Bank of the UAE (CBUAE) sets the Base Rate applicable to its Overnight Deposit Facility as part of its monetary policy framework.",
+    "sourceUrl": "https://www.centralbank.ae/en/our-operations/monetary-policy/monetary-policy-framework/",
+    "sourceSection": "Monetary Policy Framework",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ae-2",
+    "claim": "The CBUAE enforces its Consumer Protection Regulation and Consumer Protection Standards across all licensed financial institutions in the UAE.",
+    "sourceUrl": "https://www.centralbank.ae/en/consumer/consumer-protection/",
+    "sourceSection": "Consumer Protection Regulation",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ae-3",
+    "claim": "Licensed financial institutions must provide clear upfront fee and finance-charge disclosures in both Arabic and English.",
+    "sourceUrl": "https://www.centralbank.ae/en/rulebook/",
+    "sourceSection": "CBUAE Rulebook — Consumer Protection Standards",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ae-4",
+    "claim": "CBUAE rules require banks to follow responsible lending and debt-burden criteria when issuing credit cards.",
+    "sourceUrl": "https://www.centralbank.ae/en/rulebook/",
+    "sourceSection": "CBUAE Rulebook — Responsible Lending",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ae-5",
+    "claim": "Banks in the UAE must provide a free-of-charge, accessible internal complaint-handling process before escalation.",
+    "sourceUrl": "https://www.centralbank.ae/en/rulebook/",
+    "sourceSection": "Consumer Protection Standards — Complaint Management",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ae-6",
+    "claim": "Sanadak is the independent financial and insurance Ombudsman Unit established by the CBUAE to resolve consumer banking and credit card disputes.",
+    "sourceUrl": "https://www.sanadak.gov.ae/en/",
+    "sourceSection": "Sanadak Financial Ombudsman",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ae-7",
+    "claim": "Licensed banks set their own credit card interest/profit rates and fees subject to CBUAE transparency and conduct standards.",
+    "sourceUrl": "https://www.centralbank.ae/en/consumer/consumer-protection/",
+    "sourceSection": "Disclosure and Transparency",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ae-8",
+    "claim": "The Federal Tax Authority (FTA) administers Value Added Tax (VAT) in the UAE, including VAT rules for explicit banking fees.",
+    "sourceUrl": "https://tax.gov.ae/en/taxes/Vat.aspx",
+    "sourceSection": "Value Added Tax (VAT)",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ae-9",
+    "claim": "The CBUAE publishes consumer-protection information and educational guidance on banking rights and complaint procedures.",
+    "sourceUrl": "https://www.centralbank.ae/en/consumer/consumer-protection/",
+    "sourceSection": "Consumer Protection Hub",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ae-10",
+    "claim": "Sanadak provides an online portal for consumers to submit unresolved complaints against licensed UAE financial institutions.",
+    "sourceUrl": "https://www.sanadak.gov.ae/en/",
+    "sourceSection": "Submit a Complaint",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

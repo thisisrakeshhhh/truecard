@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cn-1",
+    "claim": "The People's Bank of China (PBOC) is China's central bank and publishes monetary policy reports and benchmark rate frameworks.",
+    "sourceUrl": "http://www.pbc.gov.cn/english/130733/index.html",
+    "sourceSection": "Monetary Policy English Portal",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "cn-2",
+    "claim": "The National Financial Regulatory Administration (NFRA) supervises banking institutions and oversees financial consumer protection.",
+    "sourceUrl": "https://www.nfra.gov.cn/en/view/pages/index/index.html",
+    "sourceSection": "NFRA English Portal",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "cn-3",
+    "claim": "The PBOC Credit Reference Center operates China's national personal credit reporting system.",
+    "sourceUrl": "https://www.pbccrc.org.cn/zxzx/index.shtml",
+    "sourceSection": "PBOC Credit Reference Center",
+    "language": "zh",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "cn-4",
+    "claim": "NFRA maintains consumer protection notices and complaint-escalation channels for banking and financial products.",
+    "sourceUrl": "https://www.nfra.gov.cn/cn/view/pages/ConsumerProtection.html",
+    "sourceSection": "Consumer Protection",
+    "language": "zh",
+    "verified": false,
+    "checkedOn": null
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "br-1",
+    "claim": "Banco Central do Brasil's Monetary Policy Committee (Copom) sets the Selic benchmark interest rate.",
+    "sourceUrl": "https://www.bcb.gov.br/en/monetarypolicy/selicrate",
+    "sourceSection": "Selic Interest Rate",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "br-2",
+    "claim": "Banco Central do Brasil oversees financial institutions' conduct and publishes consumer protection guidance.",
+    "sourceUrl": "https://www.bcb.gov.br/en/financialstability/consumerprotection",
+    "sourceSection": "Consumer Protection",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "br-3",
+    "claim": "Under Law 14.690/2023 and CMN rules, total interest and financial charges on revolving credit card debt cannot exceed 100% of the original principal.",
+    "sourceUrl": "https://www.bcb.gov.br/en/financialstability/consumerprotection",
+    "sourceSection": "Credit Card Revolving Debt Rules",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "br-4",
+    "claim": "Consumers can register complaints against banks through the BCB Meu BC portal, which forwards them to the institution's ombudsman for supervisory tracking.",
+    "sourceUrl": "https://www.bcb.gov.br/meubc/registrar_reclamacao",
+    "sourceSection": "Registrar Reclamação",
+    "language": "pt",
+    "verified": false,
+    "checkedOn": null
+  }
+]

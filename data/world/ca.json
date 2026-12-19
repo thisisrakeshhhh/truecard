@@ -1,0 +1,117 @@
+{
+  "code": "CA",
+  "name": "Canada",
+  "region": "Americas",
+  "tier": 1,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "Canada Credit Card Regulators, FCAC Rules & OBSI",
+  "description": "Official guide to the Bank of Canada overnight rate, FCAC credit card rules under the Bank Act, OSFI supervision, and OBSI complaint escalation.",
+  "overview": "In Canada, the Bank of Canada sets the target for the overnight rate to steer monetary policy, while prudential oversight of federally regulated banks is carried out by the Office of the Superintendent of Financial Institutions (OSFI). Market conduct and consumer credit card protections—such as standardized information boxes, express consent for card issuance, and mandatory complaint-handling timelines—are supervised by the Financial Consumer Agency of Canada (FCAC) under the Bank Act. Consumers must first complain to their bank; if unresolved after 56 days or after a final response, they can escalate to an external complaints body such as OBSI.",
+  "currency": {
+    "code": "CAD",
+    "name": "Canadian Dollar",
+    "symbol": "$"
+  },
+  "centralBank": {
+    "name": "Bank of Canada",
+    "abbreviation": "BoC",
+    "officialUrl": "https://www.bankofcanada.ca/core-functions/monetary-policy/",
+    "policyRateName": "Target for the Overnight Rate",
+    "policyRatePageUrl": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Financial Consumer Agency of Canada (FCAC)",
+      "role": "Supervises federally regulated financial institutions for compliance with Bank Act consumer protection rules and credit card disclosures.",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/credit-cards.html"
+    },
+    {
+      "name": "Office of the Superintendent of Financial Institutions (OSFI)",
+      "role": "Supervises the financial soundness and prudential risk management of federally regulated banks and financial institutions.",
+      "url": "https://www.osfi-bsif.gc.ca/en/about-osfi"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "Ombudsman for Banking Services and Investments (OBSI)",
+      "url": "https://www.obsi.ca/en/how-our-process-works",
+      "note": "Escalate after complaining to your bank in writing if 56 days pass without resolution or you are dissatisfied with its final response."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "Bank Act & Financial Consumer Protection Framework",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/credit-cards.html",
+      "summary": "Governs standardized information boxes, express consent before card issuance, grace periods, interest-rate change notices, and 56-day bank complaint handling."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Standardized Information Box",
+      "summary": "Federally regulated issuers must display key credit card features—including interest rates, grace periods, and fees—in an information box on applications and agreements.",
+      "claimId": "ca-3"
+    },
+    {
+      "topic": "Express consent for new cards & limit increases",
+      "summary": "Banks must obtain express consent before issuing a credit card or increasing a credit limit and confirm verbal consent in writing.",
+      "claimId": "ca-4"
+    },
+    {
+      "topic": "56-day bank complaint timeline",
+      "summary": "Federally regulated banks must deal with consumer complaints within 56 calendar days and provide information on escalating to an external complaints body.",
+      "claimId": "ca-5"
+    },
+    {
+      "topic": "FCAC supervisory vs. individual dispute role",
+      "summary": "FCAC monitors institutional compliance and enforces rules but does not resolve individual consumer disputes or award compensation.",
+      "claimId": "ca-6"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Canadian banks and card issuers set their own credit card interest rates and fees, subject to federal disclosure and consent requirements under the Bank Act.",
+    "claimId": "ca-7"
+  },
+  "relatedCalculatorPath": "/ca",
+  "consumerGuides": [
+    {
+      "title": "FCAC Credit Cards Consumer Guide",
+      "publisher": "Financial Consumer Agency of Canada",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/credit-cards.html",
+      "claimId": "ca-9"
+    },
+    {
+      "title": "FCAC Guide: How to File a Complaint with Your Financial Institution",
+      "publisher": "Financial Consumer Agency of Canada",
+      "url": "https://www.canada.ca/en/financial-consumer-agency/services/complaints/file-complaint-financial-institution.html",
+      "claimId": "ca-10"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the Bank of Canada set credit card interest rates?",
+      "answer": "No. The Bank of Canada sets the target for the overnight rate, while card issuers set their own retail credit card interest rates.",
+      "claimId": "ca-1"
+    },
+    {
+      "question": "What is the credit card information box required in Canada?",
+      "answer": "Under federal rules, federally regulated issuers must present annual interest rates, grace periods, and core fees in a standardized summary box at the start of applications and agreements.",
+      "claimId": "ca-3"
+    },
+    {
+      "question": "Can a bank increase my credit limit without my permission?",
+      "answer": "No. Federally regulated banks must obtain your express consent before increasing your credit card limit.",
+      "claimId": "ca-4"
+    },
+    {
+      "question": "Does FCAC resolve individual credit card complaints?",
+      "answer": "No. FCAC supervises compliance with federal rules, while individual unresolved complaints are escalated to your bank's external complaints body such as OBSI.",
+      "claimId": "ca-6"
+    },
+    {
+      "question": "How long does a Canadian bank have to handle a complaint?",
+      "answer": "Under federal complaint-handling rules, banks have up to 56 calendar days to address a complaint before you can escalate it to OBSI.",
+      "claimId": "ca-5"
+    }
+  ]
+}

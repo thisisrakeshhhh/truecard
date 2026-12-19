@@ -1,0 +1,132 @@
+{
+  "code": "IN",
+  "name": "India",
+  "region": "Asia",
+  "tier": 1,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "India Credit Card Regulators, RBI Rules & Complaints",
+  "description": "Official guide to the Reserve Bank of India (RBI), CBIC GST rules on card fees, credit card conduct directions, and the RBI Integrated Ombudsman.",
+  "overview": "In India, the Reserve Bank of India (RBI) serves as both the central bank setting the monetary policy repo rate and the primary regulator for credit card issuance and conduct by scheduled banks and non-banking financial companies. Indirect taxes such as Goods and Services Tax (GST) on credit card fees and interest are administered separately by the Central Board of Indirect Taxes and Customs (CBIC). Cardholders with unresolved billing, fee, or unsolicited-card disputes must first complain to their card issuer and can escalate unresolved cases after 30 days through the RBI Complaint Management System under the Integrated Ombudsman Scheme.",
+  "currency": {
+    "code": "INR",
+    "name": "Indian Rupee",
+    "symbol": "₹"
+  },
+  "centralBank": {
+    "name": "Reserve Bank of India",
+    "abbreviation": "RBI",
+    "officialUrl": "https://www.rbi.org.in/commonperson/English/Scripts/Home.aspx",
+    "policyRateName": "Policy Repo Rate",
+    "policyRatePageUrl": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Reserve Bank of India (Department of Regulation)",
+      "role": "Issues binding Master Directions governing credit card issuance, billing, disclosure, and recovery conduct for banks and NBFCs.",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300"
+    },
+    {
+      "name": "Central Board of Indirect Taxes and Customs (CBIC)",
+      "role": "Administers Goods and Services Tax (GST) notifications covering financial services and credit card interest/fee taxability.",
+      "url": "https://taxinformation.cbic.gov.in/content-page/explore-notification"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "RBI Integrated Ombudsman Scheme (CMS Portal)",
+      "url": "https://cms.rbi.org.in/cms/indexpage.html",
+      "note": "File online if your card issuer rejects your complaint or does not resolve it within 30 days."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "RBI Master Direction – Credit Card and Debit Card – Issuance and Conduct Directions, 2022",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300",
+      "summary": "Sets rules on explicit customer consent, 30-day card activation OTP confirmation, upfront APR and fee disclosure, prohibition on capitalizing unpaid charges, account closure timelines, and recovery conduct."
+    },
+    {
+      "name": "CGST Rate Notification No. 12/2017 (Credit Card Interest Exclusion)",
+      "url": "https://taxinformation.cbic.gov.in/content-page/explore-notification",
+      "summary": "While standard loan interest is generally exempt from GST, interest involved in credit card services is explicitly excluded from that exemption."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "No unsolicited credit cards",
+      "summary": "Issuers may not send unsolicited credit cards; if issued without consent and unactivated, they must close the account at zero cost within 7 working days of confirmation.",
+      "claimId": "in-3"
+    },
+    {
+      "topic": "30-day OTP activation rule",
+      "summary": "If a card remains unactivated for more than 30 days from issuance, the issuer must seek OTP-based explicit consent before activating or else close the card within 7 working days.",
+      "claimId": "in-4"
+    },
+    {
+      "topic": "No compounding of unpaid charges",
+      "summary": "RBI directions prohibit capitalizing unpaid charges, levies, or taxes for the purpose of charging or compounding interest.",
+      "claimId": "in-5"
+    },
+    {
+      "topic": "Account closure & zero post-surrender liability",
+      "summary": "Cardholders may close a credit card via multiple channels, and issuers cannot bill new usage after a closure request is processed.",
+      "claimId": "in-6"
+    },
+    {
+      "topic": "Recovery conduct & privacy",
+      "summary": "Third-party recovery agents must follow strict conduct rules prohibiting harassment, odd-hour calls, or unauthorized disclosure of customer data.",
+      "claimId": "in-7"
+    },
+    {
+      "topic": "GST on credit card interest and fees",
+      "summary": "Unlike standard loans, credit card interest charges and banking service fees are subject to GST under CBIC rate notifications.",
+      "claimId": "in-9"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Commercial banks and NBFC card issuers set their own credit card interest rates and fee schedules, subject to RBI transparency and upfront APR disclosure rules.",
+    "claimId": "in-8"
+  },
+  "relatedCalculatorPath": "/in",
+  "consumerGuides": [
+    {
+      "title": "RBI Frequently Asked Questions on Credit Card Master Directions",
+      "publisher": "Reserve Bank of India",
+      "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=157",
+      "claimId": "in-10"
+    },
+    {
+      "title": "RBI Common Person Financial Education Portal",
+      "publisher": "Reserve Bank of India",
+      "url": "https://www.rbi.org.in/commonperson/English/Scripts/Home.aspx",
+      "claimId": "in-11"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the Reserve Bank of India set my credit card interest rate?",
+      "answer": "No. The RBI sets the monetary policy repo rate, while individual banks and NBFC card issuers set their own credit card APRs and fees under RBI disclosure rules.",
+      "claimId": "in-8"
+    },
+    {
+      "question": "Can a bank charge GST on credit card interest in India?",
+      "answer": "Yes. Under CBIC GST notifications, the general GST exemption for loan interest explicitly excludes interest involved in credit card services.",
+      "claimId": "in-9"
+    },
+    {
+      "question": "What happens if I never activate a new credit card?",
+      "answer": "Under RBI rules, if a card is not activated for more than 30 days after issuance, the issuer must obtain OTP-based explicit consent or close the card within 7 working days.",
+      "claimId": "in-4"
+    },
+    {
+      "question": "Can unpaid fees or taxes be added to principal to charge compound interest?",
+      "answer": "RBI Credit Card Directions prohibit capitalizing unpaid charges, levies, or taxes for the purpose of charging or compounding interest.",
+      "claimId": "in-5"
+    },
+    {
+      "question": "Where do I escalate an unresolved credit card complaint in India?",
+      "answer": "First complain to your card issuer. If your grievance is rejected or unresolved after 30 days, you can file a complaint on the RBI Complaint Management System (CMS).",
+      "claimId": "in-2"
+    }
+  ]
+}

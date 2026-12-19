@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ch-1",
+    "claim": "The Swiss National Bank (SNB) conducts monetary policy to ensure price stability in Switzerland.",
+    "sourceUrl": "https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy",
+    "sourceSection": "Monetary Policy",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ch-2",
+    "claim": "FINMA supervises Swiss banks prudentially and receives public reports of systemic issues, while private client disputes are handled by an ombudsman.",
+    "sourceUrl": "https://www.finma.ch/en/enforcement/supervisory-and-enforcement-tools/reports-from-the-public/",
+    "sourceSection": "Reports from the Public",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ch-3",
+    "claim": "The Federal Act on Consumer Credit (KKG) requires credit capacity checks, a right of revocation, and maximum interest-rate limits set by the Federal Council.",
+    "sourceUrl": "https://www.fedlex.admin.ch/eli/cc/2002/593/en",
+    "sourceSection": "Federal Act on Consumer Credit (KKG)",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ch-4",
+    "claim": "The Swiss Banking Ombudsman provides neutral, free mediation for unresolved client complaints after a written complaint to the bank.",
+    "sourceUrl": "https://bankingombudsman.ch/en/complaints/",
+    "sourceSection": "Complaints Procedure",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

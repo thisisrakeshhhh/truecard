@@ -1,0 +1,101 @@
+{
+  "code": "KR",
+  "name": "South Korea",
+  "region": "Asia",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "South Korea Credit Card Regulators, BOK, FSC & FSS",
+  "description": "Official guide to the Bank of Korea (BOK), Financial Services Commission (FSC), Financial Supervisory Service (FSS), and consumer dispute mediation.",
+  "overview": "In South Korea, the Bank of Korea (BOK) sets the Base Rate through its Monetary Policy Board to maintain price and financial stability. Financial policy formulation, licensing, and regulatory rulemaking are led by the Financial Services Commission (FSC), while day-to-day inspections, market supervision, and consumer complaint mediation are carried out by the Financial Supervisory Service (FSS). Credit card issuers are governed under the Specialized Credit Finance Business Act alongside the Financial Consumer Protection Act, and consumers can file complaints through the FSS.",
+  "currency": {
+    "code": "KRW",
+    "name": "South Korean Won",
+    "symbol": "₩"
+  },
+  "centralBank": {
+    "name": "Bank of Korea",
+    "abbreviation": "BOK",
+    "officialUrl": "https://www.bok.or.kr/eng/pgm/main/contents.do?menuNo=400043",
+    "policyRateName": "Bank of Korea Base Rate",
+    "policyRatePageUrl": "https://www.bok.or.kr/eng/pgm/main/contents.do?menuNo=400043"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Financial Services Commission (FSC)",
+      "role": "Central government body responsible for financial policy, licensing, and consumer-protection rulemaking.",
+      "url": "https://www.fsc.go.kr/eng/po020101"
+    },
+    {
+      "name": "Financial Supervisory Service (FSS)",
+      "role": "Conducts examinations of banks and credit card companies and administers financial consumer complaint mediation.",
+      "url": "https://www.fss.or.kr/eng/main/contents.do?menuNo=400047"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "FSS Financial Consumer Protection & Dispute Mediation",
+      "url": "https://www.fss.or.kr/eng/main/contents.do?menuNo=400047",
+      "note": "Receives consumer complaints and conducts out-of-court dispute mediation for banks and credit card companies."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "Financial Consumer Protection Act",
+      "url": "https://www.fsc.go.kr/eng/po020101",
+      "summary": "Establishes cross-sector sales-conduct rules, product disclosures, and consumer dispute remedies."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Sales conduct & disclosure rules",
+      "summary": "The Financial Consumer Protection Act requires clear explanation of product terms and prohibits unfair sales practices.",
+      "claimId": "kr-2"
+    },
+    {
+      "topic": "FSS dispute mediation",
+      "summary": "The Financial Supervisory Service handles consumer grievances and facilitates mediation through its dispute-mediation framework.",
+      "claimId": "kr-3"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Card issuers set retail credit card fees and rates within statutory ceilings and FSC/FSS supervisory standards.",
+    "claimId": "kr-2"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "FSS Consumer Protection Information",
+      "publisher": "Financial Supervisory Service (Korea)",
+      "url": "https://www.fss.or.kr/eng/main/contents.do?menuNo=400047",
+      "claimId": "kr-3"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the Bank of Korea set credit card interest rates?",
+      "answer": "No. The Bank of Korea's Monetary Policy Board sets the Base Rate, while credit card companies set card rates under Korean law and FSC/FSS oversight.",
+      "claimId": "kr-1"
+    },
+    {
+      "question": "What is the difference between the FSC and FSS in South Korea?",
+      "answer": "The FSC sets financial policy, rules, and licensing, while the FSS executes inspections, supervision, and consumer complaint mediation.",
+      "claimId": "kr-2"
+    },
+    {
+      "question": "Where can consumers file a credit card complaint in South Korea?",
+      "answer": "Consumers can file complaints and request dispute mediation through the Financial Supervisory Service (FSS).",
+      "claimId": "kr-3"
+    },
+    {
+      "question": "Which law protects financial consumers across South Korean banks and card issuers?",
+      "answer": "The Financial Consumer Protection Act sets uniform conduct, disclosure, and consumer-redress rules across financial sectors.",
+      "claimId": "kr-2"
+    },
+    {
+      "question": "Where does the Bank of Korea publish monetary policy details?",
+      "answer": "Monetary policy framework and Base Rate explanations are published on the Bank of Korea's English website.",
+      "claimId": "kr-1"
+    }
+  ]
+}

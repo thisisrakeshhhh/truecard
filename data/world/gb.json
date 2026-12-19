@@ -1,0 +1,111 @@
+{
+  "code": "GB",
+  "name": "United Kingdom",
+  "region": "Europe",
+  "tier": 1,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "UK Credit Card Regulators, FCA CONC & FOS Complaints",
+  "description": "Official guide to the Bank of England Bank Rate, FCA Consumer Credit Sourcebook (CONC), Consumer Credit Act Section 75, and the Financial Ombudsman Service.",
+  "overview": "In the United Kingdom, the Bank of England sets the official Bank Rate through its Monetary Policy Committee to maintain price and financial stability. Credit card issuers and consumer lenders are regulated by the Financial Conduct Authority (FCA) under the Consumer Credit Sourcebook (CONC) and the Consumer Credit Act 1974. Key statutory protections include joint-and-several cardholder liability under Section 75 and mandatory interventions for persistent credit card debt. Unresolved complaints can be escalated free of charge to the Financial Ombudsman Service after 8 weeks or a final response.",
+  "currency": {
+    "code": "GBP",
+    "name": "British Pound",
+    "symbol": "£"
+  },
+  "centralBank": {
+    "name": "Bank of England",
+    "abbreviation": "BoE",
+    "officialUrl": "https://www.bankofengland.co.uk/about",
+    "policyRateName": "Bank Rate",
+    "policyRatePageUrl": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Financial Conduct Authority (FCA)",
+      "role": "Regulates consumer credit firms and credit card issuers under the Consumer Credit Sourcebook (CONC).",
+      "url": "https://www.handbook.fca.org.uk/handbook/CONC/"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "Financial Ombudsman Service (FOS)",
+      "url": "https://www.financial-ombudsman.org.uk/consumers/how-to-complain",
+      "note": "Free, independent dispute resolution if your card provider does not resolve your complaint within 8 weeks or you disagree with its final response."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "Consumer Credit Act 1974 (including Section 75)",
+      "url": "https://www.legislation.gov.uk/ukpga/1974/39/contents",
+      "summary": "Foundational UK consumer credit legislation establishing statutory notices, default procedures, and Section 75 joint liability for credit card purchases."
+    },
+    {
+      "name": "FCA Consumer Credit Sourcebook (CONC)",
+      "url": "https://www.handbook.fca.org.uk/handbook/CONC/",
+      "summary": "Sets binding FCA rules on creditworthiness checks, persistent debt interventions at 18/27/36 months, and forbearance for customers in financial difficulty."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Persistent debt interventions (18, 27, 36 months)",
+      "summary": "Under FCA rules, if a cardholder pays more in interest and charges than principal over 18 months, issuers must alert them and offer structured repayment options by 36 months.",
+      "claimId": "gb-4"
+    },
+    {
+      "topic": "Forbearance for financial difficulty",
+      "summary": "CONC requires firms to treat customers in arrears or financial distress with forbearance, which can include reducing or waiving interest and fees.",
+      "claimId": "gb-5"
+    },
+    {
+      "topic": "Section 75 purchase protection",
+      "summary": "For eligible credit card purchases, Section 75 of the Consumer Credit Act makes the card issuer jointly liable with the supplier for breach of contract or misrepresentation.",
+      "claimId": "gb-6"
+    },
+    {
+      "topic": "Creditworthiness & affordability checks",
+      "summary": "Lenders must assess a borrower's ability to repay before issuing a credit card or increasing a credit limit.",
+      "claimId": "gb-7"
+    }
+  ],
+  "pricingNote": {
+    "summary": "UK credit card issuers set their own representative APRs and fees, subject to FCA fair-value, persistent-debt, and disclosure rules.",
+    "claimId": "gb-8"
+  },
+  "relatedCalculatorPath": "/uk",
+  "consumerGuides": [
+    {
+      "title": "MoneyHelper Guide: Credit Cards Explained",
+      "publisher": "MoneyHelper (UK Money and Pensions Service)",
+      "url": "https://www.moneyhelper.org.uk/en/everyday-money/credit/credit-cards-explained",
+      "claimId": "gb-10"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the Bank of England set UK credit card interest rates?",
+      "answer": "No. The Bank of England Monetary Policy Committee sets Bank Rate, while commercial card issuers set their own credit card APRs.",
+      "claimId": "gb-1"
+    },
+    {
+      "question": "Who regulates credit card lenders in the UK?",
+      "answer": "The Financial Conduct Authority (FCA) regulates consumer credit firms and enforces the Consumer Credit Sourcebook (CONC).",
+      "claimId": "gb-3"
+    },
+    {
+      "question": "What are the FCA persistent debt rules?",
+      "answer": "When a customer pays more in interest, fees, and charges than principal over 18 months, issuers must notify them at 18 and 27 months and propose repayment options at 36 months.",
+      "claimId": "gb-4"
+    },
+    {
+      "question": "What is Section 75 protection on a UK credit card?",
+      "answer": "Section 75 of the Consumer Credit Act 1974 makes the credit card provider jointly liable with the supplier for eligible purchases if goods or services are faulty or not delivered.",
+      "claimId": "gb-6"
+    },
+    {
+      "question": "How long must I wait before taking a complaint to the Financial Ombudsman Service?",
+      "answer": "You must complain to your card provider first; you can escalate to the Financial Ombudsman Service if they do not resolve it within 8 weeks or after receiving their final response.",
+      "claimId": "gb-9"
+    }
+  ]
+}

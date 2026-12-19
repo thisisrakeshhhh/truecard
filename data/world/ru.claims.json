@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ru-1",
+    "claim": "The Bank of Russia sets the key rate as the primary instrument of its monetary policy.",
+    "sourceUrl": "https://www.cbr.ru/eng/dkp/",
+    "sourceSection": "Monetary Policy",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ru-2",
+    "claim": "The Bank of Russia supervises credit organizations and oversees consumer rights protection in financial services.",
+    "sourceUrl": "https://www.cbr.ru/eng/protection_rights/",
+    "sourceSection": "Protection of Financial Consumers' Rights",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ru-3",
+    "claim": "The Financial Ombudsman Service settles eligible out-of-court disputes between consumers and financial institutions after a written claim to the lender.",
+    "sourceUrl": "https://finombudsman.ru/en/",
+    "sourceSection": "About the Financial Ombudsman",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ru-4",
+    "claim": "The Bank of Russia publishes English-language consumer rights and complaint-handling information on its portal.",
+    "sourceUrl": "https://www.cbr.ru/eng/protection_rights/",
+    "sourceSection": "Consumer Rights Portal",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

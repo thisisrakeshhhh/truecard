@@ -1,0 +1,96 @@
+{
+  "code": "CH",
+  "name": "Switzerland",
+  "region": "Europe",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "Switzerland Credit Card Regulators, SNB, FINMA & KKG",
+  "description": "Official guide to the Swiss National Bank (SNB), FINMA, the Federal Act on Consumer Credit (KKG), and the Swiss Banking Ombudsman.",
+  "overview": "In Switzerland, the Swiss National Bank (SNB) conducts independent monetary policy to ensure price stability, while the Swiss Financial Market Supervisory Authority (FINMA) supervises banks and financial markets prudentially. Consumer credit agreements and credit cards with credit options are governed by the Federal Act on Consumer Credit (KKG/LCC), which requires credit capacity checks and grants a statutory right of withdrawal. FINMA does not resolve individual monetary claims; consumers first complain in writing to their bank and can escalate unresolved disputes to the Swiss Banking Ombudsman.",
+  "currency": {
+    "code": "CHF",
+    "name": "Swiss Franc",
+    "symbol": "CHF"
+  },
+  "centralBank": {
+    "name": "Swiss National Bank",
+    "abbreviation": "SNB",
+    "officialUrl": "https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy",
+    "policyRateName": "SNB Policy Rate",
+    "policyRatePageUrl": "https://www.snb.ch/en/the-snb/mandates-goals/monetary-policy"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Swiss Financial Market Supervisory Authority (FINMA)",
+      "role": "Prudential supervisor of Swiss banks, insurance companies, and financial markets; does not adjudicate private client claims.",
+      "url": "https://www.finma.ch/en/enforcement/supervisory-and-enforcement-tools/reports-from-the-public/"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "Swiss Banking Ombudsman",
+      "url": "https://bankingombudsman.ch/en/complaints/",
+      "note": "Neutral, free mediation for banking and card disputes after you have first complained in writing to your bank."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "Federal Act on Consumer Credit (KKG / LCC)",
+      "url": "https://www.fedlex.admin.ch/eli/cc/2002/593/en",
+      "summary": "Governs consumer credit agreements and credit cards with credit options, including creditworthiness checks, right of revocation, and Federal Council maximum interest-rate rules."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Credit capacity & withdrawal right (KKG)",
+      "summary": "Under the Federal Act on Consumer Credit, lenders must assess credit capacity and provide a statutory right of revocation.",
+      "claimId": "ch-3"
+    },
+    {
+      "topic": "Ombudsman mediation",
+      "summary": "Financial service providers must affiliate with an ombudsman; the Swiss Banking Ombudsman mediates client complaints free of charge.",
+      "claimId": "ch-4"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Swiss card issuers set card rates within maximum interest limits set by the Federal Council under the Consumer Credit Act (KKG).",
+    "claimId": "ch-3"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "FINMA Information for Consumers & Public Reports",
+      "publisher": "FINMA",
+      "url": "https://www.finma.ch/en/enforcement/supervisory-and-enforcement-tools/reports-from-the-public/",
+      "claimId": "ch-2"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the Swiss National Bank set credit card interest rates?",
+      "answer": "No. The SNB sets the SNB policy rate for price stability, while card issuers set product rates subject to Federal Council caps under the Consumer Credit Act (KKG).",
+      "claimId": "ch-1"
+    },
+    {
+      "question": "Does FINMA resolve individual credit card disputes?",
+      "answer": "No. FINMA supervises banks and welcomes reports of systemic misconduct, but private monetary disputes go to the Swiss Banking Ombudsman.",
+      "claimId": "ch-2"
+    },
+    {
+      "question": "What law governs consumer credit and credit cards in Switzerland?",
+      "answer": "The Federal Act on Consumer Credit (KKG) governs consumer loans and credit cards with credit options.",
+      "claimId": "ch-3"
+    },
+    {
+      "question": "How do I escalate a bank complaint in Switzerland?",
+      "answer": "Write to your bank's complaints management department first; if unresolved, submit your file to the Swiss Banking Ombudsman.",
+      "claimId": "ch-4"
+    },
+    {
+      "question": "Does the Swiss Banking Ombudsman charge consumers?",
+      "answer": "No. Mediation by the Swiss Banking Ombudsman is neutral and free of charge for clients.",
+      "claimId": "ch-4"
+    }
+  ]
+}

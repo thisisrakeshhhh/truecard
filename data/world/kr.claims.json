@@ -1,0 +1,38 @@
+[
+  {
+    "id": "kr-1",
+    "claim": "The Bank of Korea's Monetary Policy Board sets the Base Rate as its benchmark policy rate.",
+    "sourceUrl": "https://www.bok.or.kr/eng/pgm/main/contents.do?menuNo=400043",
+    "sourceSection": "Monetary Policy Framework",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "kr-2",
+    "claim": "The Financial Services Commission (FSC) formulates financial policy and enforces the Financial Consumer Protection Act.",
+    "sourceUrl": "https://www.fsc.go.kr/eng/po020101",
+    "sourceSection": "FSC Mandate & Financial Policy",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "kr-3",
+    "claim": "The Financial Supervisory Service (FSS) supervises institutions and handles consumer complaints and dispute mediation.",
+    "sourceUrl": "https://www.fss.or.kr/eng/main/contents.do?menuNo=400047",
+    "sourceSection": "Consumer Protection & Dispute Mediation",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "kr-4",
+    "claim": "The FSC oversees registration and regulatory standards for specialized credit finance businesses including credit card issuers.",
+    "sourceUrl": "https://www.fsc.go.kr/eng/po020101",
+    "sourceSection": "Financial Supervision Policy",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

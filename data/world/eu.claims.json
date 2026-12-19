@@ -1,0 +1,47 @@
+[
+  {
+    "id": "eu-1",
+    "claim": "The European Central Bank (ECB) sets key ECB interest rates to conduct monetary policy in the euro area.",
+    "sourceUrl": "https://www.ecb.europa.eu/mopo/decisions/html/index.en.html",
+    "sourceSection": "Monetary Policy Decisions",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "eu-2",
+    "claim": "The European Banking Authority (EBA) promotes consumer protection and supervisory convergence across EU retail banking products.",
+    "sourceUrl": "https://www.eba.europa.eu/activities/consumer-protection-and-financial-innovation",
+    "sourceSection": "Consumer Protection and Financial Innovation",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "eu-3",
+    "claim": "Directive (EU) 2023/2225 sets EU rules on standardized pre-contractual credit disclosures, APR calculation, and creditworthiness assessments.",
+    "sourceUrl": "https://eur-lex.europa.eu/eli/dir/2023/2225/oj",
+    "sourceSection": "Directive (EU) 2023/2225 on Credit Agreements for Consumers",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "eu-4",
+    "claim": "The EBA directs consumers with unresolved complaints to contact their bank first and then escalate to their EU Member State national authority or ombudsman.",
+    "sourceUrl": "https://www.eba.europa.eu/consumers/how-complain",
+    "sourceSection": "How to Complain",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "eu-5",
+    "claim": "The European Commission publishes official consumer credit policy overviews explaining borrower protections across the EU.",
+    "sourceUrl": "https://finance.ec.europa.eu/consumer-finance-and-payments/retail-financial-services/credit/consumer-credit_en",
+    "sourceSection": "Consumer Credit",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

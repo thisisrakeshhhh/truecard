@@ -1,0 +1,92 @@
+[
+  {
+    "id": "au-1",
+    "claim": "The Reserve Bank of Australia (RBA) is Australia's central bank and sets the cash rate target.",
+    "sourceUrl": "https://www.rba.gov.au/statistics/cash-rate/",
+    "sourceSection": "Cash Rate Target",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "au-2",
+    "claim": "ASIC regulates consumer credit providers and credit card conduct in Australia under the National Consumer Credit Protection framework.",
+    "sourceUrl": "https://asic.gov.au/regulatory-resources/credit/",
+    "sourceSection": "Credit Regulatory Resources",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "au-3",
+    "claim": "APRA is Australia's prudential regulator overseeing authorized deposit-taking institutions including banks.",
+    "sourceUrl": "https://www.apra.gov.au/about-apra",
+    "sourceSection": "About APRA",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "au-4",
+    "claim": "The National Consumer Credit Protection Act 2009 requires standardized disclosures including a Key Facts Sheet for credit cards.",
+    "sourceUrl": "https://www.legislation.gov.au/Series/C2009A00134",
+    "sourceSection": "National Consumer Credit Protection Act 2009",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "au-5",
+    "claim": "Australian credit card suitability rules require lenders to assess whether a limit can be repaid without substantial hardship.",
+    "sourceUrl": "https://asic.gov.au/regulatory-resources/credit/responsible-lending/",
+    "sourceSection": "Responsible Lending",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "au-6",
+    "claim": "Consumers facing financial hardship can request repayment variations from their lender and escalate disputes to AFCA.",
+    "sourceUrl": "https://moneysmart.gov.au/managing-debt/financial-hardship",
+    "sourceSection": "Financial Hardship",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "au-7",
+    "claim": "AFCA is Australia's free, independent external dispute resolution scheme for unresolved bank and credit card complaints.",
+    "sourceUrl": "https://www.afca.org.au/make-a-complaint",
+    "sourceSection": "Make a Complaint",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "au-8",
+    "claim": "Card issuers set their own credit card interest rates and fees subject to National Credit Act disclosure and responsible-lending rules.",
+    "sourceUrl": "https://moneysmart.gov.au/credit-cards",
+    "sourceSection": "How Credit Cards Work",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "au-9",
+    "claim": "ASIC's MoneySmart portal provides official consumer guides and tools for understanding credit card interest, fees, and repayments.",
+    "sourceUrl": "https://moneysmart.gov.au/credit-cards",
+    "sourceSection": "Credit Cards",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "au-10",
+    "claim": "Consumers must generally raise a complaint through a lender's internal dispute resolution process before escalating to AFCA.",
+    "sourceUrl": "https://www.afca.org.au/make-a-complaint",
+    "sourceSection": "Before You Complain to AFCA",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

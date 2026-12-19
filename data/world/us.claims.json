@@ -1,0 +1,92 @@
+[
+  {
+    "id": "us-1",
+    "claim": "The Federal Open Market Committee (FOMC) of the Federal Reserve sets the target range for the federal funds rate.",
+    "sourceUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "sourceSection": "FOMC Calendars and Statements",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "us-2",
+    "claim": "The CFPB administers Regulation Z (12 CFR Part 1026), which implements the Truth in Lending Act (TILA) for credit cards and consumer loans.",
+    "sourceUrl": "https://www.consumerfinance.gov/rules-policy/regulations/1026/",
+    "sourceSection": "12 CFR Part 1026 (Regulation Z)",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "us-3",
+    "claim": "Regulation Z requires clear upfront disclosures of APRs, fees, and account terms for open-end credit cards.",
+    "sourceUrl": "https://www.consumerfinance.gov/rules-policy/regulations/1026/",
+    "sourceSection": "Subpart B — Open-End Credit",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "us-4",
+    "claim": "Under Regulation Z, card issuers must evaluate a consumer's ability to make required minimum payments before opening a card or raising a credit limit.",
+    "sourceUrl": "https://www.consumerfinance.gov/rules-policy/regulations/1026/",
+    "sourceSection": "§ 1026.51 Ability to Pay",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "us-5",
+    "claim": "Regulation Z establishes formal billing-error resolution procedures for disputed credit card charges.",
+    "sourceUrl": "https://www.consumerfinance.gov/rules-policy/regulations/1026/",
+    "sourceSection": "§ 1026.13 Billing Error Resolution",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "us-6",
+    "claim": "Regulation Z limits retroactive rate increases on existing credit card balances and requires advance notice of significant term changes.",
+    "sourceUrl": "https://www.consumerfinance.gov/rules-policy/regulations/1026/",
+    "sourceSection": "§ 1026.9 & § 1026.55 Limitations on Increasing APRs",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "us-7",
+    "claim": "Credit card issuers set their own variable or fixed APRs and fees subject to Regulation Z disclosure and fee-limit rules.",
+    "sourceUrl": "https://www.consumerfinance.gov/rules-policy/regulations/1026/",
+    "sourceSection": "Subpart G — Special Rules Applicable to Credit Card Accounts",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "us-8",
+    "claim": "The OCC supervises national banks and federal savings associations for consumer protection compliance, while the FDIC supervises state non-member banks.",
+    "sourceUrl": "https://www.occ.gov/topics/consumers-and-communities/consumer-protection/index-consumer-protection.html",
+    "sourceSection": "OCC Consumer Protection",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "us-9",
+    "claim": "Consumers can submit credit card and lending complaints online through the CFPB Complaint Portal.",
+    "sourceUrl": "https://www.consumerfinance.gov/complaint/",
+    "sourceSection": "Submit a Complaint",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "us-10",
+    "claim": "The CFPB publishes consumer-facing guides and tools covering credit card terms, payments, and disputes.",
+    "sourceUrl": "https://www.consumerfinance.gov/consumer-tools/credit-cards/",
+    "sourceSection": "Consumer Credit Card Tools",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

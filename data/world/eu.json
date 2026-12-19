@@ -1,0 +1,96 @@
+{
+  "code": "EU",
+  "name": "Eurozone (EU)",
+  "region": "Europe",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "Eurozone Credit Card Regulators, ECB, EBA & CCD2",
+  "description": "Official guide to the European Central Bank (ECB), European Banking Authority (EBA), EU Consumer Credit Directive, and national complaint routes.",
+  "overview": "Across the Eurozone, the European Central Bank (ECB) conducts monetary policy and sets the key ECB interest rates to maintain price stability. Consumer protection rules for credit cards and personal credit are harmonized at the EU level through the Consumer Credit Directive (Directive (EU) 2023/2225) and supervised by national competent authorities alongside the European Banking Authority (EBA). Because enforcement and dispute resolution operate nationally, cardholders first complain to their issuer and then escalate to the relevant national competent authority or financial ombudsman in their EU Member State.",
+  "currency": {
+    "code": "EUR",
+    "name": "Euro",
+    "symbol": "€"
+  },
+  "centralBank": {
+    "name": "European Central Bank",
+    "abbreviation": "ECB",
+    "officialUrl": "https://www.ecb.europa.eu/mopo/decisions/html/index.en.html",
+    "policyRateName": "Key ECB Interest Rates",
+    "policyRatePageUrl": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "European Banking Authority (EBA) & National Competent Authorities",
+      "role": "EBA promotes consumer protection and supervisory convergence across EU retail banking; national authorities enforce local rules.",
+      "url": "https://www.eba.europa.eu/activities/consumer-protection-and-financial-innovation"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "National Competent Authorities & EU Member-State Ombudsmen (via EBA)",
+      "url": "https://www.eba.europa.eu/consumers/how-complain",
+      "note": "EBA does not resolve individual disputes; consumers complain to their bank first and escalate to their national authority or out-of-court ombudsman."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "EU Consumer Credit Directive (Directive (EU) 2023/2225)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2023/2225/oj",
+      "summary": "Establishes EU-wide pre-contractual information, APR calculation, creditworthiness assessment, and consumer-credit rules."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Standardized pre-contractual information",
+      "summary": "EU consumer credit rules require lenders to provide standardized pre-contractual disclosures and APRC figures before a borrower commits.",
+      "claimId": "eu-3"
+    },
+    {
+      "topic": "Mandatory creditworthiness assessment",
+      "summary": "Lenders across the EU must assess a consumer's ability to repay before granting credit or significantly increasing a credit limit.",
+      "claimId": "eu-3"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Commercial banks and card issuers set credit card rates within national transposition of EU consumer credit laws.",
+    "claimId": "eu-3"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "European Commission Consumer Credit Overview",
+      "publisher": "European Commission",
+      "url": "https://finance.ec.europa.eu/consumer-finance-and-payments/retail-financial-services/credit/consumer-credit_en",
+      "claimId": "eu-5"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the European Central Bank set retail credit card interest rates?",
+      "answer": "No. The ECB Governing Council sets key policy rates for the euro area, while commercial card issuers set retail card rates.",
+      "claimId": "eu-1"
+    },
+    {
+      "question": "What does the European Banking Authority (EBA) do for consumers?",
+      "answer": "The EBA monitors retail banking trends, issues guidelines for creditworthiness and product oversight, and maintains directories of national complaint bodies.",
+      "claimId": "eu-2"
+    },
+    {
+      "question": "What is the EU Consumer Credit Directive?",
+      "answer": "Directive (EU) 2023/2225 sets harmonized EU standards for pre-contractual disclosures, APR transparency, and creditworthiness checks.",
+      "claimId": "eu-3"
+    },
+    {
+      "question": "Can I file an individual credit card complaint directly with the EBA?",
+      "answer": "No. The EBA guides consumers to complain to their financial institution first and then to the relevant national authority or ombudsman.",
+      "claimId": "eu-4"
+    },
+    {
+      "question": "Where can I read official EU guidance on consumer credit?",
+      "answer": "The European Commission publishes official consumer credit policy explanations and directive links on its retail financial services portal.",
+      "claimId": "eu-5"
+    }
+  ]
+}

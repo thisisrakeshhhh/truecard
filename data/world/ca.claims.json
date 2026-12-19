@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ca-1",
+    "claim": "The Bank of Canada sets the target for the overnight rate as its key monetary policy instrument.",
+    "sourceUrl": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+    "sourceSection": "Key Interest Rate",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ca-2",
+    "claim": "OSFI supervises federally regulated banks and financial institutions for prudential soundness and risk management.",
+    "sourceUrl": "https://www.osfi-bsif.gc.ca/en/about-osfi",
+    "sourceSection": "About OSFI",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ca-3",
+    "claim": "Federally regulated institutions must display key credit card rates, fees, and grace periods in a standardized information box.",
+    "sourceUrl": "https://www.canada.ca/en/financial-consumer-agency/services/credit-cards.html",
+    "sourceSection": "Credit Cards — Consumer Rights & Disclosures",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ca-4",
+    "claim": "Federally regulated banks must obtain express consent before issuing a credit card or raising a credit limit.",
+    "sourceUrl": "https://www.canada.ca/en/financial-consumer-agency/services/credit-cards.html",
+    "sourceSection": "Express Consent",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ca-5",
+    "claim": "Banks must handle consumer complaints within 56 calendar days before consumers may escalate to an external complaints body.",
+    "sourceUrl": "https://www.canada.ca/en/financial-consumer-agency/services/complaints/file-complaint-financial-institution.html",
+    "sourceSection": "Complaint Handling Timelines",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ca-6",
+    "claim": "FCAC supervises compliance with federal consumer protection rules but does not resolve individual consumer disputes or award compensation.",
+    "sourceUrl": "https://www.canada.ca/en/financial-consumer-agency/services/complaints/file-complaint-financial-institution.html",
+    "sourceSection": "Role of FCAC in Complaints",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ca-7",
+    "claim": "Card issuers set their own credit card interest rates and fee schedules subject to federal Bank Act disclosure rules.",
+    "sourceUrl": "https://www.canada.ca/en/financial-consumer-agency/services/credit-cards.html",
+    "sourceSection": "Interest Rates and Fees",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ca-8",
+    "claim": "OBSI provides free, independent external dispute resolution for unresolved complaints against participating Canadian banks within 180 days of a final response.",
+    "sourceUrl": "https://www.obsi.ca/en/how-our-process-works",
+    "sourceSection": "How Our Process Works",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ca-9",
+    "claim": "FCAC publishes consumer guides explaining credit card billing, minimum payments, and cardholder rights.",
+    "sourceUrl": "https://www.canada.ca/en/financial-consumer-agency/services/credit-cards.html",
+    "sourceSection": "Credit Cards Hub",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "ca-10",
+    "claim": "FCAC provides a step-by-step guide on how consumers can file and escalate complaints against federally regulated banks.",
+    "sourceUrl": "https://www.canada.ca/en/financial-consumer-agency/services/complaints/file-complaint-financial-institution.html",
+    "sourceSection": "File a Complaint",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

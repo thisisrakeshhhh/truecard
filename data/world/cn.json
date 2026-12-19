@@ -1,0 +1,96 @@
+{
+  "code": "CN",
+  "name": "China",
+  "region": "Asia",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "China Credit Card Regulators, PBOC & NFRA Guide",
+  "description": "Official institutional guide to the People's Bank of China (PBOC), National Financial Regulatory Administration (NFRA), and credit reporting.",
+  "overview": "In mainland China, the People's Bank of China (PBOC) serves as the central bank responsible for monetary policy, payment systems, and the national credit reporting system via its Credit Reference Center. Prudential supervision, banking licensing, market conduct, and financial consumer protection for banks and credit card issuers are overseen by the National Financial Regulatory Administration (NFRA). Consumers typically raise card and loan disputes with their issuing bank first, and can escalate unresolved financial consumer protection issues through NFRA consumer complaint channels.",
+  "currency": {
+    "code": "CNY",
+    "name": "Chinese Yuan Renminbi",
+    "symbol": "¥"
+  },
+  "centralBank": {
+    "name": "People's Bank of China",
+    "abbreviation": "PBOC",
+    "officialUrl": "http://www.pbc.gov.cn/english/130733/index.html",
+    "policyRateName": "Monetary Policy & LPR Framework",
+    "policyRatePageUrl": "http://www.pbc.gov.cn/english/130733/index.html"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "National Financial Regulatory Administration (NFRA)",
+      "role": "Supervises banking and financial institutions, market conduct, and financial consumer protection.",
+      "url": "https://www.nfra.gov.cn/en/view/pages/index/index.html"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "NFRA Consumer Protection & Complaints Channels",
+      "url": "https://www.nfra.gov.cn/cn/view/pages/ConsumerProtection.html",
+      "note": "Contact your card-issuing bank first; unresolved banking and card conduct complaints may be submitted to NFRA consumer protection channels."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "PBOC & NFRA Financial Consumer Protection Frameworks",
+      "url": "https://www.nfra.gov.cn/cn/view/pages/ConsumerProtection.html",
+      "summary": "Governs banking conduct, transparent financing-cost disclosure, and consumer dispute handling."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Banking conduct & consumer rights supervision",
+      "summary": "NFRA oversees financial consumer protection, marketing standards, and complaint handling across licensed banks.",
+      "claimId": "cn-2"
+    },
+    {
+      "topic": "National credit reporting access",
+      "summary": "The PBOC Credit Reference Center compiles credit card and loan repayment records and provides official personal credit report inquiries.",
+      "claimId": "cn-3"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Commercial banks set retail credit card pricing and fee terms under PBOC and NFRA regulatory frameworks.",
+    "claimId": "cn-1"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "PBOC Credit Reference Center Consumer Portal",
+      "publisher": "PBOC Credit Reference Center",
+      "url": "https://www.pbccrc.org.cn/zxzx/index.shtml",
+      "claimId": "cn-3"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the People's Bank of China set my credit card interest rate?",
+      "answer": "The PBOC conducts monetary policy and oversees benchmark rate mechanisms, while commercial banks set their own card terms under regulatory rules.",
+      "claimId": "cn-1"
+    },
+    {
+      "question": "Which agency supervises bank conduct and consumer protection in China?",
+      "answer": "The National Financial Regulatory Administration (NFRA) supervises banking institutions and financial consumer protection.",
+      "claimId": "cn-2"
+    },
+    {
+      "question": "Where is credit card repayment history recorded in China?",
+      "answer": "Credit card and loan repayment records are maintained nationally by the PBOC Credit Reference Center.",
+      "claimId": "cn-3"
+    },
+    {
+      "question": "Where can consumers escalate unresolved banking complaints?",
+      "answer": "Consumers contact their bank first and can escalate unresolved issues through NFRA consumer protection channels.",
+      "claimId": "cn-4"
+    },
+    {
+      "question": "Where can I find official PBOC monetary policy updates in English?",
+      "answer": "The PBOC publishes monetary policy reports and framework overviews on its official English portal.",
+      "claimId": "cn-1"
+    }
+  ]
+}

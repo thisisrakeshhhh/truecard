@@ -1,0 +1,96 @@
+{
+  "code": "ZA",
+  "name": "South Africa",
+  "region": "Africa",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "South Africa Credit Card Regulators, SARB, NCR & NFO",
+  "description": "Official guide to the South African Reserve Bank (SARB), National Credit Regulator (NCR), and the National Financial Ombud Scheme (NFO).",
+  "overview": "In South Africa, the South African Reserve Bank (SARB) conducts monetary policy to protect currency value and financial stability, while credit providers, credit bureaus, and debt counselors are regulated by the National Credit Regulator (NCR) under the National Credit Act. For individual banking and credit card disputes—such as disputed transactions, fees, or service issues—consumers first lodge a complaint with their bank and can escalate unresolved disputes free of charge to the National Financial Ombud Scheme (NFO).",
+  "currency": {
+    "code": "ZAR",
+    "name": "South African Rand",
+    "symbol": "R"
+  },
+  "centralBank": {
+    "name": "South African Reserve Bank",
+    "abbreviation": "SARB",
+    "officialUrl": "https://www.resbank.co.za/en/home/what-we-do/monetary-policy",
+    "policyRateName": "Repo Rate",
+    "policyRatePageUrl": "https://www.resbank.co.za/en/home/what-we-do/monetary-policy"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "National Credit Regulator (NCR)",
+      "role": "Regulates credit providers, credit bureaus, and debt counselors under the National Credit Act.",
+      "url": "https://www.ncr.org.za/consumer-education"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "National Financial Ombud Scheme (NFO)",
+      "url": "https://nfosa.co.za/submit-a-complaint/",
+      "note": "Free, independent dispute resolution for banking and credit card disputes after first complaining to your bank."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "National Credit Act (NCA)",
+      "url": "https://www.ncr.org.za/consumer-education",
+      "summary": "Regulates consumer credit agreements, reckless-lending prohibitions, fee/interest limits, and credit bureau reporting."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "National Credit Act supervision",
+      "summary": "The NCR enforces National Credit Act protections against reckless lending and unlawful credit fees.",
+      "claimId": "za-2"
+    },
+    {
+      "topic": "Free banking ombudsman escalation",
+      "summary": "The National Financial Ombud Scheme handles free, independent resolution of unresolved bank and credit card complaints.",
+      "claimId": "za-3"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Banks and credit providers set card interest rates and fees within statutory limits set under the National Credit Act.",
+    "claimId": "za-2"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "NCR Consumer Education Portal",
+      "publisher": "National Credit Regulator",
+      "url": "https://www.ncr.org.za/consumer-education",
+      "claimId": "za-4"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the South African Reserve Bank handle individual credit card complaints?",
+      "answer": "No. The SARB conducts monetary policy and oversees financial stability; individual banking complaints go to your bank first and then the National Financial Ombud Scheme (NFO).",
+      "claimId": "za-1"
+    },
+    {
+      "question": "What does the National Credit Regulator (NCR) regulate?",
+      "answer": "The NCR regulates credit providers, credit bureaus, and debt counselors under the National Credit Act.",
+      "claimId": "za-2"
+    },
+    {
+      "question": "Where do I escalate a credit card dispute in South Africa?",
+      "answer": "After logging a complaint with your bank and obtaining a reference number, you can escalate unresolved disputes to the National Financial Ombud Scheme (NFO).",
+      "claimId": "za-3"
+    },
+    {
+      "question": "Is the National Financial Ombud Scheme free for consumers?",
+      "answer": "Yes. The NFO provides free, independent dispute resolution for eligible consumer banking and credit card complaints.",
+      "claimId": "za-3"
+    },
+    {
+      "question": "Where can South African consumers read official credit education guides?",
+      "answer": "The National Credit Regulator publishes consumer education resources on its official portal.",
+      "claimId": "za-4"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "gb-1",
+    "claim": "The Bank of England's Monetary Policy Committee (MPC) sets Bank Rate to keep inflation sustainably at the 2% target.",
+    "sourceUrl": "https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate",
+    "sourceSection": "Interest Rates and Bank Rate",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "gb-2",
+    "claim": "The Bank of England oversees monetary and financial stability in the United Kingdom.",
+    "sourceUrl": "https://www.bankofengland.co.uk/about",
+    "sourceSection": "About the Bank of England",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "gb-3",
+    "claim": "The Financial Conduct Authority (FCA) regulates consumer credit firms in the UK under the Consumer Credit Sourcebook (CONC).",
+    "sourceUrl": "https://www.handbook.fca.org.uk/handbook/CONC/",
+    "sourceSection": "Consumer Credit Sourcebook (CONC)",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "gb-4",
+    "claim": "Under FCA persistent debt rules, issuers must contact cardholders at 18 and 27 months and offer repayment options at 36 months when interest and fees exceed principal repaid.",
+    "sourceUrl": "https://www.handbook.fca.org.uk/handbook/CONC/6/7.html",
+    "sourceSection": "CONC 6.7.27–6.7.36 Persistent Debt",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "gb-5",
+    "claim": "CONC rules require credit card firms to treat customers in arrears or financial difficulty with forbearance, including considering interest or fee reductions.",
+    "sourceUrl": "https://www.handbook.fca.org.uk/handbook/CONC/7/3.html",
+    "sourceSection": "CONC 7.3 Treatment of Customers in Default or Arrears",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "gb-6",
+    "claim": "Section 75 of the Consumer Credit Act 1974 makes credit card providers jointly and severally liable with suppliers for eligible breaches of contract or misrepresentations.",
+    "sourceUrl": "https://www.legislation.gov.uk/ukpga/1974/39/section/75",
+    "sourceSection": "Section 75 Liability of Creditor for Breaches by Supplier",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "gb-7",
+    "claim": "FCA CONC rules require lenders to assess creditworthiness and affordability before issuing a credit card or increasing a credit limit.",
+    "sourceUrl": "https://www.handbook.fca.org.uk/handbook/CONC/5/2A.html",
+    "sourceSection": "CONC 5.2A Creditworthiness Assessment",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "gb-8",
+    "claim": "Credit card issuers set their own APRs and charges subject to FCA disclosure, affordability, and persistent debt rules.",
+    "sourceUrl": "https://www.handbook.fca.org.uk/handbook/CONC/",
+    "sourceSection": "CONC Consumer Credit Rules",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "gb-9",
+    "claim": "Consumers can escalate unresolved credit card complaints to the free Financial Ombudsman Service after receiving a final response or waiting 8 weeks.",
+    "sourceUrl": "https://www.financial-ombudsman.org.uk/consumers/how-to-complain",
+    "sourceSection": "How to Complain",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "gb-10",
+    "claim": "MoneyHelper provides official UK consumer guidance explaining how credit card interest, fees, and protections work.",
+    "sourceUrl": "https://www.moneyhelper.org.uk/en/everyday-money/credit/credit-cards-explained",
+    "sourceSection": "Credit Cards Explained",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

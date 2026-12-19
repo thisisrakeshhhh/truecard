@@ -1,0 +1,96 @@
+{
+  "code": "NP",
+  "name": "Nepal",
+  "region": "Asia",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "Nepal Credit Card Regulators, NRB & Gunaso Guide",
+  "description": "Official guide to Nepal Rastra Bank (NRB), monetary policy, Financial Consumer Protection Unit, and the Gunaso grievance portal.",
+  "overview": "In Nepal, Nepal Rastra Bank (NRB) serves as the central bank responsible for formulating annual monetary policy under the Nepal Rastra Bank Act, 2002 and supervising licensed banks, financial institutions, and payment service providers. Financial consumer protection and grievance handling are overseen by NRB's Financial Inclusion and Consumer Protection Division. Cardholders and bank customers must first register a complaint with their issuing bank or financial institution and can escalate unresolved grievances through NRB's Gunaso grievance system.",
+  "currency": {
+    "code": "NPR",
+    "name": "Nepalese Rupee",
+    "symbol": "रू"
+  },
+  "centralBank": {
+    "name": "Nepal Rastra Bank",
+    "abbreviation": "NRB",
+    "officialUrl": "https://www.nrb.org.np/category/monetary-policy/",
+    "policyRateName": "Policy Rate (Interest Rate Corridor)",
+    "policyRatePageUrl": "https://www.nrb.org.np/category/monetary-policy/"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Nepal Rastra Bank (Financial Inclusion & Consumer Protection Division)",
+      "role": "Supervises licensed banks and financial institutions and oversees financial consumer protection.",
+      "url": "https://www.nrb.org.np/departments/ficpd/"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "NRB Financial Consumer Protection Unit (Gunaso)",
+      "url": "https://www.nrb.org.np/departments/ficpd/",
+      "note": "Register your grievance with your bank first; unresolved disputes can be escalated to NRB's Financial Consumer Protection Unit."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "Nepal Rastra Bank Act, 2002 & NRB Directives",
+      "url": "https://www.nrb.org.np/category/monetary-policy/",
+      "summary": "Empowers NRB to conduct monetary policy, supervise banks and payment providers, and enforce consumer protection."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "NRB grievance escalation",
+      "summary": "NRB's Financial Consumer Protection Unit handles unresolved banking and card grievances after customers first complain to their institution.",
+      "claimId": "np-2"
+    },
+    {
+      "topic": "Financial inclusion & awareness",
+      "summary": "NRB publishes directives and consumer-awareness information through its Financial Inclusion and Consumer Protection Division.",
+      "claimId": "np-3"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Licensed banks and financial institutions set card and loan charges subject to NRB directives and interest-rate corridor policy.",
+    "claimId": "np-1"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "NRB Financial Inclusion & Consumer Protection Division",
+      "publisher": "Nepal Rastra Bank",
+      "url": "https://www.nrb.org.np/departments/ficpd/",
+      "claimId": "np-3"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Who regulates banks and credit card issuers in Nepal?",
+      "answer": "Nepal Rastra Bank (NRB) is the central bank and regulator supervising licensed banks, financial institutions, and payment providers.",
+      "claimId": "np-1"
+    },
+    {
+      "question": "Where does NRB publish its monetary policy?",
+      "answer": "NRB publishes annual monetary policy documents and periodic reviews on its official Monetary Policy section.",
+      "claimId": "np-1"
+    },
+    {
+      "question": "Which NRB unit handles financial consumer complaints?",
+      "answer": "The Financial Consumer Protection Unit under NRB's Financial Inclusion and Consumer Protection Division handles unresolved consumer grievances.",
+      "claimId": "np-2"
+    },
+    {
+      "question": "Do I need to complain to my bank before escalating to NRB?",
+      "answer": "Yes. NRB guidelines require customers to register their complaint with the concerned bank or financial institution first.",
+      "claimId": "np-2"
+    },
+    {
+      "question": "Where can consumers find NRB consumer-protection information?",
+      "answer": "Consumer protection resources and contact details are published on the NRB Financial Inclusion and Consumer Protection Division page.",
+      "claimId": "np-3"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "np-1",
+    "claim": "Nepal Rastra Bank (NRB) formulates annual monetary policy under the Nepal Rastra Bank Act, 2002 for price and balance-of-payments stability.",
+    "sourceUrl": "https://www.nrb.org.np/category/monetary-policy/",
+    "sourceSection": "Monetary Policy Archives",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "np-2",
+    "claim": "NRB's Financial Consumer Protection Unit reviews unresolved consumer grievances against licensed banks after the customer first complains to the bank.",
+    "sourceUrl": "https://www.nrb.org.np/departments/ficpd/",
+    "sourceSection": "Financial Inclusion and Consumer Protection Division",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "np-3",
+    "claim": "NRB's Financial Inclusion and Consumer Protection Division publishes consumer-protection guidance and grievance contact channels.",
+    "sourceUrl": "https://www.nrb.org.np/departments/ficpd/",
+    "sourceSection": "Consumer Protection Resources",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "np-4",
+    "claim": "NRB regulates licensed banks, financial institutions, and payment service providers operating in Nepal.",
+    "sourceUrl": "https://www.nrb.org.np/departments/ficpd/",
+    "sourceSection": "Regulatory Mandate",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

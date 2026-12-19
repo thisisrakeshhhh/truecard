@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sa-1",
+    "claim": "The Saudi Central Bank (SAMA) formulates and conducts monetary policy in Saudi Arabia.",
+    "sourceUrl": "https://www.sama.gov.sa/en-US/MonetaryPolicy/Pages/default.aspx",
+    "sourceSection": "Monetary Policy",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "sa-2",
+    "claim": "SAMA enforces Financial Consumer Protection Principles and Rules requiring transparent fee disclosures and fair treatment by banks.",
+    "sourceUrl": "https://www.sama.gov.sa/en-US/ConsumerProtection/Pages/default.aspx",
+    "sourceSection": "Financial Consumer Protection",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "sa-3",
+    "claim": "Consumers must complain to their bank first and can escalate unresolved complaints to SAMA with their bank reference number.",
+    "sourceUrl": "https://www.sama.gov.sa/en-US/ConsumerProtection/Pages/default.aspx",
+    "sourceSection": "Complaint Escalation",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "sa-4",
+    "claim": "SAMA's Consumer Protection portal provides official guidance on cardholder rights and dispute channels.",
+    "sourceUrl": "https://www.sama.gov.sa/en-US/ConsumerProtection/Pages/default.aspx",
+    "sourceSection": "Consumer Protection Portal",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "jp-1",
+    "claim": "The Bank of Japan conducts monetary policy to achieve price stability and publishes decisions from its Monetary Policy Meetings.",
+    "sourceUrl": "https://www.boj.or.jp/en/monetary/policy/index.html",
+    "sourceSection": "Outline of Monetary Policy",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "jp-2",
+    "claim": "Japan's Financial Services Agency (FSA) supervises banks and financial institutions for stability and user protection.",
+    "sourceUrl": "https://www.fsa.go.jp/en/about/index.html",
+    "sourceSection": "About the FSA",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "jp-3",
+    "claim": "METI administers Japan's Installment Sales Act governing credit cards, revolving credit, and card-data security.",
+    "sourceUrl": "https://www.meti.go.jp/english/policy/economy/consumer/credit/index.html",
+    "sourceSection": "Consumer Credit Policy",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "jp-4",
+    "claim": "The FSA operates a Counseling Office for Financial Services Users to provide guidance on financial inquiries and complaints.",
+    "sourceUrl": "https://www.fsa.go.jp/en/refer/counsel/index.html",
+    "sourceSection": "Counseling Office for Financial Services Users",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

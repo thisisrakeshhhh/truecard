@@ -1,0 +1,38 @@
+[
+  {
+    "id": "sg-1",
+    "claim": "The Monetary Authority of Singapore (MAS) conducts monetary policy centered on managing the Singapore dollar nominal effective exchange rate (S$NEER) policy band.",
+    "sourceUrl": "https://www.mas.gov.sg/monetary-policy",
+    "sourceSection": "Monetary Policy",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "sg-2",
+    "claim": "MAS regulates banks and credit card issuers, enforcing eligibility rules and an industry-wide 12x monthly-income unsecured borrowing limit.",
+    "sourceUrl": "https://www.mas.gov.sg/regulation/banking",
+    "sourceSection": "Banking Regulation",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "sg-3",
+    "claim": "FIDReC provides independent mediation and adjudication for unresolved consumer disputes with financial institutions.",
+    "sourceUrl": "https://www.fidrec.com.sg/knowledgebase/article/KA-01001",
+    "sourceSection": "Filing a Dispute with FIDReC",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "sg-4",
+    "claim": "MoneySense publishes Singapore's official consumer financial education guides on credit reports, credit cards, and debt management.",
+    "sourceUrl": "https://www.moneysense.gov.sg/articles/2018/10/understanding-credit-reports",
+    "sourceSection": "Credit Management Guides",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

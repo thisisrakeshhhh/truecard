@@ -1,0 +1,121 @@
+{
+  "code": "US",
+  "name": "United States",
+  "region": "Americas",
+  "tier": 1,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "US Credit Card Regulators, CFPB Rules & Complaints",
+  "description": "Official guide to the Federal Reserve, CFPB Regulation Z (TILA), OCC/FDIC bank supervision, and the CFPB consumer complaint portal.",
+  "overview": "In the United States, monetary policy is conducted by the Federal Reserve System through the Federal Open Market Committee (FOMC), which sets the target range for the federal funds rate. Consumer credit card disclosure and conduct rules are primarily written and enforced by the Consumer Financial Protection Bureau (CFPB) under the Truth in Lending Act (Regulation Z), alongside federal banking supervision by the OCC and FDIC for chartered banks. Cardholders can submit billing, fee, or servicing complaints directly through the CFPB's online complaint portal.",
+  "currency": {
+    "code": "USD",
+    "name": "US Dollar",
+    "symbol": "$"
+  },
+  "centralBank": {
+    "name": "Board of Governors of the Federal Reserve System",
+    "abbreviation": "Federal Reserve",
+    "officialUrl": "https://www.federalreserve.gov/aboutthefed.htm",
+    "policyRateName": "Federal Funds Target Range",
+    "policyRatePageUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Consumer Financial Protection Bureau (CFPB)",
+      "role": "Administers and enforces federal consumer financial laws including the Truth in Lending Act (Regulation Z) for credit cards.",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/"
+    },
+    {
+      "name": "Office of the Comptroller of the Currency (OCC)",
+      "role": "Charters, regulates, and supervises national banks and federal savings associations, including consumer protection compliance.",
+      "url": "https://www.occ.gov/topics/consumers-and-communities/consumer-protection/index-consumer-protection.html"
+    },
+    {
+      "name": "Federal Deposit Insurance Corporation (FDIC)",
+      "role": "Supervises state-chartered banks that are not members of the Federal Reserve System for safety, soundness, and consumer compliance.",
+      "url": "https://www.fdic.gov/consumers/assistance/protection/index.html"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "CFPB Consumer Complaint Portal",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "note": "Submit complaints about credit cards, billing disputes, fees, or debt collection; companies typically respond via the portal."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "Truth in Lending Act (TILA) & Regulation Z (12 CFR Part 1026)",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/",
+      "summary": "Mandates standardized APR and fee disclosures (Schumer Box), periodic statement rules, billing-error dispute procedures, and ability-to-pay underwriting."
+    },
+    {
+      "name": "Credit Card Accountability Responsibility and Disclosure Act (CARD Act)",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/",
+      "summary": "Implemented through Regulation Z to restrict retroactive rate increases on existing balances, require advance notice of significant changes, and require payoff warnings on statements."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Standardized APR and fee disclosures",
+      "summary": "Regulation Z requires card issuers to present APRs, penalty fees, and grace periods in a clear tabular format before an account is opened.",
+      "claimId": "us-3"
+    },
+    {
+      "topic": "Ability-to-pay assessment",
+      "summary": "Issuers must consider a consumer's independent ability to make required minimum payments before opening a credit card account or increasing a credit limit.",
+      "claimId": "us-4"
+    },
+    {
+      "topic": "Billing error dispute rights",
+      "summary": "Regulation Z establishes formal procedures and timelines for cardholders to dispute unauthorized charges or billing errors in writing.",
+      "claimId": "us-5"
+    },
+    {
+      "topic": "Advance notice of term changes",
+      "summary": "Issuers generally must provide advance written notice before increasing interest rates or making significant changes to account terms.",
+      "claimId": "us-6"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Card issuers set their own APRs and fee structures—frequently indexed to the U.S. Prime Rate—subject to federal disclosure rules and Regulation Z fee restrictions.",
+    "claimId": "us-7"
+  },
+  "relatedCalculatorPath": "/us",
+  "consumerGuides": [
+    {
+      "title": "CFPB Credit Card Consumer Resources",
+      "publisher": "Consumer Financial Protection Bureau",
+      "url": "https://www.consumerfinance.gov/consumer-tools/credit-cards/",
+      "claimId": "us-10"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the Federal Reserve set credit card interest rates?",
+      "answer": "No. The FOMC sets the federal funds target range for monetary policy, while commercial card issuers set their own card APRs.",
+      "claimId": "us-1"
+    },
+    {
+      "question": "Which US agency writes credit card disclosure rules?",
+      "answer": "The Consumer Financial Protection Bureau (CFPB) administers Regulation Z (12 CFR Part 1026), which implements the Truth in Lending Act for credit cards.",
+      "claimId": "us-2"
+    },
+    {
+      "question": "What does Regulation Z require before I open a credit card?",
+      "answer": "It requires clear upfront disclosure of APRs, annual and penalty fees, and how grace periods and balance computation work.",
+      "claimId": "us-3"
+    },
+    {
+      "question": "Who supervises national and state-chartered card-issuing banks?",
+      "answer": "Depending on the bank's charter and size, supervision is shared among the CFPB, OCC, FDIC, and Federal Reserve.",
+      "claimId": "us-8"
+    },
+    {
+      "question": "Where can I file a complaint about a US credit card issuer?",
+      "answer": "You can submit a complaint online through the CFPB Consumer Complaint Portal or by phone at (855) 411-CFPB.",
+      "claimId": "us-9"
+    }
+  ]
+}

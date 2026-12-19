@@ -1,0 +1,96 @@
+{
+  "code": "SA",
+  "name": "Saudi Arabia",
+  "region": "Middle East",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "Saudi Arabia Credit Card Regulators, SAMA & SAMACares",
+  "description": "Official guide to the Saudi Central Bank (SAMA), Financial Consumer Protection Principles, and the SAMACares complaints escalation route.",
+  "overview": "In Saudi Arabia, the Saudi Central Bank (SAMA) conducts monetary policy and serves as the regulator supervising commercial banks and licensed finance companies. SAMA enforces Financial Consumer Protection Principles and Rules requiring upfront disclosure of fees, interest/profit rates, and fair treatment for credit cardholders. Consumers with a billing or service dispute must first complain to their bank and obtain a complaint reference number; if unresolved, they can escalate through SAMA's Consumer Protection portal and SAMACares.",
+  "currency": {
+    "code": "SAR",
+    "name": "Saudi Riyal",
+    "symbol": "SAR"
+  },
+  "centralBank": {
+    "name": "Saudi Central Bank",
+    "abbreviation": "SAMA",
+    "officialUrl": "https://www.sama.gov.sa/en-US/MonetaryPolicy/Pages/default.aspx",
+    "policyRateName": "Repo & Reverse Repo Rates",
+    "policyRatePageUrl": "https://www.sama.gov.sa/en-US/MonetaryPolicy/Pages/default.aspx"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Saudi Central Bank (SAMA — Consumer Protection)",
+      "role": "Enforces Financial Consumer Protection Principles and Rules for banks and finance companies.",
+      "url": "https://www.sama.gov.sa/en-US/ConsumerProtection/Pages/default.aspx"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "SAMA Consumer Protection & SAMACares",
+      "url": "https://www.sama.gov.sa/en-US/ConsumerProtection/Pages/default.aspx",
+      "note": "Escalate after first complaining to your bank and receiving a complaint reference number."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "SAMA Financial Consumer Protection Principles and Rules",
+      "url": "https://www.sama.gov.sa/en-US/ConsumerProtection/Pages/default.aspx",
+      "summary": "Mandates upfront pricing and fee transparency, fair treatment, responsible lending, and complaint handling."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Upfront fee & pricing disclosure",
+      "summary": "Banks must clearly disclose credit card fees, rates, and terms before contract execution.",
+      "claimId": "sa-2"
+    },
+    {
+      "topic": "Bank-first complaint escalation",
+      "summary": "Consumers submit a complaint to their bank first and escalate unresolved cases with their reference number via SAMA Consumer Protection / SAMACares.",
+      "claimId": "sa-3"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Licensed Saudi banks set credit card terms and fees subject to SAMA's consumer-protection disclosure rules.",
+    "claimId": "sa-2"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "SAMA Consumer Protection Portal",
+      "publisher": "Saudi Central Bank (SAMA)",
+      "url": "https://www.sama.gov.sa/en-US/ConsumerProtection/Pages/default.aspx",
+      "claimId": "sa-4"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does SAMA set commercial credit card rates in Saudi Arabia?",
+      "answer": "SAMA sets monetary policy rates and regulates bank conduct, while licensed banks set product terms under SAMA disclosure rules.",
+      "claimId": "sa-1"
+    },
+    {
+      "question": "Who regulates consumer credit and credit cards in Saudi Arabia?",
+      "answer": "The Saudi Central Bank (SAMA) supervises banks and enforces Financial Consumer Protection Principles and Rules.",
+      "claimId": "sa-2"
+    },
+    {
+      "question": "How do I escalate an unresolved bank complaint in Saudi Arabia?",
+      "answer": "Submit your complaint to your bank first, save the reference number, and escalate via SAMA Consumer Protection / SAMACares if unresolved.",
+      "claimId": "sa-3"
+    },
+    {
+      "question": "What protections cover unauthorized card transactions?",
+      "answer": "SAMA consumer protection rules require banks to protect customer security and establish liability rules for unauthorized electronic transactions.",
+      "claimId": "sa-2"
+    },
+    {
+      "question": "Where can consumers read SAMA's official consumer protection rules?",
+      "answer": "SAMA publishes its consumer protection principles and complaint guidance on its official Consumer Protection portal.",
+      "claimId": "sa-4"
+    }
+  ]
+}

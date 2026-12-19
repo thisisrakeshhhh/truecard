@@ -1,0 +1,96 @@
+{
+  "code": "RU",
+  "name": "Russia",
+  "region": "Europe",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "Russia Credit Card Regulators, Bank of Russia & Ombudsman",
+  "description": "Official institutional guide to the Bank of Russia key rate, consumer protection supervision, and the Financial Ombudsman Service.",
+  "overview": "In the Russian Federation, the Bank of Russia serves as the central bank setting the key rate and as the regulator overseeing banks, credit organizations, and financial consumer rights. Out-of-court property disputes between individual consumers and banks or credit organizations are handled by the Financial Ombudsman Service established under Federal Law No. 123-FZ. Before applying to the Financial Ombudsman, a consumer must first submit a formal written claim to the financial institution and await its response.",
+  "currency": {
+    "code": "RUB",
+    "name": "Russian Ruble",
+    "symbol": "₽"
+  },
+  "centralBank": {
+    "name": "Bank of Russia",
+    "abbreviation": "CBR",
+    "officialUrl": "https://www.cbr.ru/eng/dkp/",
+    "policyRateName": "Key Rate",
+    "policyRatePageUrl": "https://www.cbr.ru/eng/dkp/"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Bank of Russia (Consumer Protection Service)",
+      "role": "Supervises banks and non-bank lenders and enforces consumer rights rules in financial services.",
+      "url": "https://www.cbr.ru/eng/protection_rights/"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "Financial Ombudsman Service (finombudsman.ru)",
+      "url": "https://finombudsman.ru/en/",
+      "note": "Free out-of-court dispute resolution for eligible property disputes with banks after first filing a written claim with the lender."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "Federal Law No. 123-FZ (Financial Ombudsman)",
+      "url": "https://finombudsman.ru/en/",
+      "summary": "Establishes mandatory pre-trial out-of-court dispute resolution by the Financial Ombudsman for eligible consumer financial claims."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Bank of Russia consumer protection supervision",
+      "summary": "The Bank of Russia oversees financial institutions' compliance with consumer protection and disclosure obligations.",
+      "claimId": "ru-2"
+    },
+    {
+      "topic": "Pre-trial Financial Ombudsman procedure",
+      "summary": "Consumers submit a written claim to their bank first and may escalate unresolved property disputes free of charge to the Financial Ombudsman.",
+      "claimId": "ru-3"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Commercial banks set consumer credit and card terms within Bank of Russia regulatory limits and disclosure rules.",
+    "claimId": "ru-2"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "Bank of Russia Consumer Rights Protection Portal",
+      "publisher": "Bank of Russia",
+      "url": "https://www.cbr.ru/eng/protection_rights/",
+      "claimId": "ru-4"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Who sets the policy key rate in Russia?",
+      "answer": "The Bank of Russia sets the key rate as its primary monetary policy instrument.",
+      "claimId": "ru-1"
+    },
+    {
+      "question": "Which authority supervises banks and financial consumer rights in Russia?",
+      "answer": "The Bank of Russia regulates banks and supervises financial consumer rights protection.",
+      "claimId": "ru-2"
+    },
+    {
+      "question": "What is the Financial Ombudsman Service?",
+      "answer": "It is an independent out-of-court body created under Federal Law No. 123-FZ to settle eligible property disputes between consumers and financial institutions.",
+      "claimId": "ru-3"
+    },
+    {
+      "question": "Do I need to contact my bank before filing with the Financial Ombudsman?",
+      "answer": "Yes. A consumer must first submit a written claim directly to the bank and await its response.",
+      "claimId": "ru-3"
+    },
+    {
+      "question": "Does the Financial Ombudsman charge consumers a fee?",
+      "answer": "Reviewing consumer applications through the Financial Ombudsman Service is generally free of charge for consumers.",
+      "claimId": "ru-3"
+    }
+  ]
+}

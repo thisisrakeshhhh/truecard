@@ -1,0 +1,101 @@
+[
+  {
+    "id": "in-1",
+    "claim": "The Reserve Bank of India (RBI) regulates credit card issuance and conduct for scheduled banks (excluding payments, state co-operative, and district central co-operative banks) and NBFCs.",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300",
+    "sourceSection": "Master Direction – Credit Card and Debit Card – Issuance and Conduct Directions, 2022 (Applicability)",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "in-2",
+    "claim": "Consumers can lodge complaints against RBI-regulated banks and NBFCs via the RBI Complaint Management System (CMS) if a grievance is rejected or unresolved for over 30 days.",
+    "sourceUrl": "https://cms.rbi.org.in/cms/indexpage.html",
+    "sourceSection": "RBI Integrated Ombudsman Scheme / CMS Portal",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "in-3",
+    "claim": "Issuers are prohibited from issuing unsolicited credit cards and must close an unactivated unsolicited card within 7 working days at zero cost.",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300",
+    "sourceSection": "Issue of Credit Cards / Unsolicited Cards",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "in-4",
+    "claim": "If a credit card is not activated within 30 days of issuance, the issuer must seek OTP-based explicit consent or close the account within 7 working days.",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300",
+    "sourceSection": "Card Activation & Explicit Consent",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "in-5",
+    "claim": "Unpaid charges, levies, or taxes cannot be capitalized for the purpose of charging or compounding interest on credit cards.",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300",
+    "sourceSection": "Interest Rates and Other Charges",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "in-6",
+    "claim": "Cardholders must be given accessible channels to close their credit card, and issuers cannot bill new usage once a closure request is processed.",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300",
+    "sourceSection": "Closure of Credit Card",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "in-7",
+    "claim": "Recovery agents engaged by card issuers must follow conduct rules barring harassment, odd-hour calls, and unauthorized disclosure of customer data.",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300",
+    "sourceSection": "Telemarketing & Recovery Conduct",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "in-8",
+    "claim": "Card issuers set their own APRs and charges and must disclose them clearly upfront in the Most Important Terms and Conditions (MITC).",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12300",
+    "sourceSection": "Interest Rates, Charges & Billing Transparency",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "in-9",
+    "claim": "Under CBIC Notification No. 12/2017-Central Tax (Rate), the GST exemption for loan interest explicitly excludes interest involved in credit card services.",
+    "sourceUrl": "https://taxinformation.cbic.gov.in/content-page/explore-notification",
+    "sourceSection": "Notification No. 12/2017-Central Tax (Rate)",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "in-10",
+    "claim": "The RBI publishes official consumer-facing FAQs explaining its Credit Card and Debit Card Issuance and Conduct Master Directions.",
+    "sourceUrl": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=157",
+    "sourceSection": "FAQs on Master Direction – Credit Card and Debit Card",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  },
+  {
+    "id": "in-11",
+    "claim": "The RBI maintains a Common Person portal providing financial awareness guides for banking and card customers.",
+    "sourceUrl": "https://www.rbi.org.in/commonperson/English/Scripts/Home.aspx",
+    "sourceSection": "RBI Common Person Portal",
+    "language": "en",
+    "verified": false,
+    "checkedOn": null
+  }
+]

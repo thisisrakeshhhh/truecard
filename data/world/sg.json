@@ -1,0 +1,96 @@
+{
+  "code": "SG",
+  "name": "Singapore",
+  "region": "Asia",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "Singapore Credit Card Regulators, MAS & FIDReC Guide",
+  "description": "Official guide to the Monetary Authority of Singapore (MAS), credit card borrowing rules, MoneySense guides, and FIDReC dispute resolution.",
+  "overview": "In Singapore, the Monetary Authority of Singapore (MAS) acts as both the central bank conducting exchange-rate-centered monetary policy and the integrated financial regulator supervising credit card issuers. MAS sets strict eligibility and industry-wide unsecured borrowing-limit rules to curb excessive debt, while MoneySense publishes national financial education guides on credit card management. Consumers with unresolved banking or credit card disputes must first complain to their financial institution and can escalate to the Financial Industry Disputes Resolution Centre (FIDReC).",
+  "currency": {
+    "code": "SGD",
+    "name": "Singapore Dollar",
+    "symbol": "S$"
+  },
+  "centralBank": {
+    "name": "Monetary Authority of Singapore",
+    "abbreviation": "MAS",
+    "officialUrl": "https://www.mas.gov.sg/monetary-policy",
+    "policyRateName": "Exchange Rate Policy Band (S$NEER)",
+    "policyRatePageUrl": "https://www.mas.gov.sg/monetary-policy"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Monetary Authority of Singapore (MAS)",
+      "role": "Regulates banks and card issuers under the Banking (Credit Card and Charge Card) Regulations and unsecured credit rules.",
+      "url": "https://www.mas.gov.sg/regulation/banking"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "Financial Industry Disputes Resolution Centre (FIDReC)",
+      "url": "https://www.fidrec.com.sg/knowledgebase/article/KA-01001",
+      "note": "Independent mediation and adjudication body for unresolved disputes after contacting your financial institution first."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "Banking (Credit Card and Charge Card) Regulations",
+      "url": "https://www.mas.gov.sg/regulation/banking",
+      "summary": "Sets minimum income eligibility, industry-wide unsecured borrowing limits, and credit card billing rules."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Industry-wide borrowing limit",
+      "summary": "MAS restricts new unsecured credit if a borrower's total interest-bearing unsecured debt across all issuers exceeds 12 times monthly income for 3 consecutive months.",
+      "claimId": "sg-2"
+    },
+    {
+      "topic": "FIDReC mediation & adjudication",
+      "summary": "Consumers can escalate unresolved bank or credit card disputes to FIDReC after giving their financial institution an opportunity to respond.",
+      "claimId": "sg-3"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Commercial banks set credit card interest rates and annual fees, subject to MAS regulatory disclosures and unsecured credit rules.",
+    "claimId": "sg-2"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "MoneySense: Credit Card & Debt Guides",
+      "publisher": "MoneySense (Singapore)",
+      "url": "https://www.moneysense.gov.sg/articles/2018/10/understanding-credit-reports",
+      "claimId": "sg-4"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does MAS set Singapore credit card interest rates?",
+      "answer": "No. MAS conducts monetary policy via the S$NEER policy band and regulates card eligibility and borrowing limits, while banks set card rates.",
+      "claimId": "sg-1"
+    },
+    {
+      "question": "Who regulates credit card issuers in Singapore?",
+      "answer": "The Monetary Authority of Singapore (MAS) supervises banks and credit card issuers.",
+      "claimId": "sg-2"
+    },
+    {
+      "question": "What is the MAS industry-wide borrowing limit?",
+      "answer": "If total interest-bearing unsecured balances across all issuers exceed 12 times monthly income for 3 consecutive months, issuers cannot grant new credit or allow new card charges.",
+      "claimId": "sg-2"
+    },
+    {
+      "question": "Where can I escalate an unresolved credit card dispute in Singapore?",
+      "answer": "After contacting your bank first, you can file a dispute with the Financial Industry Disputes Resolution Centre (FIDReC).",
+      "claimId": "sg-3"
+    },
+    {
+      "question": "Where can consumers find official credit education in Singapore?",
+      "answer": "MoneySense publishes national financial education articles on credit cards, credit reports, and debt management.",
+      "claimId": "sg-4"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "code": "JP",
+  "name": "Japan",
+  "region": "Asia",
+  "tier": 2,
+  "status": "draft",
+  "updated": "2026-12-19",
+  "title": "Japan Credit Card Regulators, BOJ, FSA & METI",
+  "description": "Official guide to the Bank of Japan (BOJ), Financial Services Agency (FSA), METI Installment Sales Act, and consumer counseling.",
+  "overview": "In Japan, the Bank of Japan (BOJ) conducts monetary policy to achieve price stability and maintain settlement system stability. Supervision of banks and money lenders falls under the Financial Services Agency (FSA), while consumer credit cards, revolving credit, and installment sales rules are regulated under the Installment Sales Act administered by the Ministry of Economy, Trade and Industry (METI). Consumers seeking assistance or wishing to report issues with financial institutions can consult the FSA Counseling Office for Financial Services Users after contacting their card issuer.",
+  "currency": {
+    "code": "JPY",
+    "name": "Japanese Yen",
+    "symbol": "¥"
+  },
+  "centralBank": {
+    "name": "Bank of Japan",
+    "abbreviation": "BOJ",
+    "officialUrl": "https://www.boj.or.jp/en/monetary/policy/index.html",
+    "policyRateName": "Monetary Policy Guideline Rate",
+    "policyRatePageUrl": "https://www.boj.or.jp/en/monetary/mpm/index.html"
+  },
+  "consumerCreditRegulators": [
+    {
+      "name": "Financial Services Agency (FSA)",
+      "role": "Supervises banks, money lenders, and financial system stability under Japanese banking and money-lending statutes.",
+      "url": "https://www.fsa.go.jp/en/about/index.html"
+    },
+    {
+      "name": "Ministry of Economy, Trade and Industry (METI)",
+      "role": "Administers the Installment Sales Act governing credit cards, revolving credit, and merchant security obligations.",
+      "url": "https://www.meti.go.jp/english/policy/economy/consumer/credit/index.html"
+    }
+  ],
+  "complaintsBodies": [
+    {
+      "name": "FSA Counseling Office for Financial Services Users",
+      "url": "https://www.fsa.go.jp/en/refer/counsel/index.html",
+      "note": "Provides consumer consultation and guides users on financial disputes and designated dispute-resolution bodies."
+    }
+  ],
+  "keyLaws": [
+    {
+      "name": "Installment Sales Act (administered by METI)",
+      "url": "https://www.meti.go.jp/english/policy/economy/consumer/credit/index.html",
+      "summary": "Governs credit card revolving and installment transactions, card-data security, and acquirer registration."
+    }
+  ],
+  "consumerProtections": [
+    {
+      "topic": "Credit card security & fraud controls",
+      "summary": "The Installment Sales Act requires card issuers, acquirers, and merchants to maintain card-data protection and fraud-prevention controls.",
+      "claimId": "jp-3"
+    },
+    {
+      "topic": "Supervision of banks & money lenders",
+      "summary": "The FSA oversees banks and registered money lenders under the Banking Act and Money-Lending Business Act.",
+      "claimId": "jp-2"
+    }
+  ],
+  "pricingNote": {
+    "summary": "Card issuers set card fees and revolving rates within applicable Japanese statutory frameworks overseen by METI and the FSA.",
+    "claimId": "jp-3"
+  },
+  "relatedCalculatorPath": null,
+  "consumerGuides": [
+    {
+      "title": "FSA Financial Services Users Counseling Information",
+      "publisher": "Financial Services Agency (Japan)",
+      "url": "https://www.fsa.go.jp/en/refer/counsel/index.html",
+      "claimId": "jp-4"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Does the Bank of Japan set credit card interest rates?",
+      "answer": "No. The Bank of Japan conducts monetary policy for price stability, while card issuers set product rates within statutory limits.",
+      "claimId": "jp-1"
+    },
+    {
+      "question": "Which Japanese ministry regulates credit cards and revolving credit?",
+      "answer": "METI administers the Installment Sales Act for credit cards and installment sales, while the FSA supervises banks and money lenders.",
+      "claimId": "jp-3"
+    },
+    {
+      "question": "What does the FSA supervise in Japan?",
+      "answer": "The FSA supervises banks, insurance companies, securities firms, and money lenders to ensure financial stability and user protection.",
+      "claimId": "jp-2"
+    },
+    {
+      "question": "Where can financial users seek consultation in Japan?",
+      "answer": "Users can contact their issuer first and consult the FSA Counseling Office for Financial Services Users for guidance on dispute resolution.",
+      "claimId": "jp-4"
+    },
+    {
+      "question": "Where are Bank of Japan monetary policy decisions published?",
+      "answer": "Statements and schedules from Monetary Policy Meetings are published on the Bank of Japan's English monetary policy portal.",
+      "claimId": "jp-1"
+    }
+  ]
+}
