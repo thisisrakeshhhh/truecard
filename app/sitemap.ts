@@ -6,6 +6,7 @@ import {
   getPublishedArticles,
   LEARN_CATEGORIES,
 } from '@/lib/learn/content';
+import { getPublishedWorldCountries } from '@/lib/world/regulators';
 import { SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-static';
@@ -73,5 +74,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ]
       : [];
 
-  return [...staticEntries, ...countryEntries, ...learnEntries];
+  const publishedWorld = getPublishedWorldCountries();
+  const worldEntries: MetadataRoute.Sitemap =
+    publishedWorld.length > 0
+      ? [
+          {
+            url: `${SITE_URL}/regulators`,
+            lastModified: PAGE_REVIEW_DATES['/'].lastUpdated,
+            changeFrequency: 'monthly',
+            priority: 0.85,
+          },
+          {
+            url: `${SITE_URL}/regulators/glossary`,
+            lastModified: PAGE_REVIEW_DATES['/'].lastUpdated,
+            changeFrequency: 'monthly',
+            priority: 0.75,
+          },
+          ...publishedWorld.map((entry) => ({
+            url: `${SITE_URL}/regulators/${entry.data.code.toLowerCase()}`,
+            lastModified: entry.data.updated,
+            changeFrequency: 'monthly' as const,
+            priority: 0.8,
+          })),
+        ]
+      : [];
+
+  return [...staticEntries, ...countryEntries, ...learnEntries, ...worldEntries];
 }

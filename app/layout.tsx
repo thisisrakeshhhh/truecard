@@ -6,6 +6,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { getPublishedArticles } from '@/lib/learn/content';
+import { hasPublishedWorldCountries } from '@/lib/world/regulators';
 import { SITE_URL } from '@/lib/seo';
 import './globals.css';
 
@@ -51,6 +52,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   const hasPublishedLearn = getPublishedArticles().length > 0;
+  const hasPublishedRegulators = hasPublishedWorldCountries();
 
   return (
     <html
@@ -69,9 +71,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-screen bg-[#F4F1EC] font-sans text-[#16130F] antialiased dark:bg-[#16130F] dark:text-[#F4F1EC]">
         <ThemeProvider>
           <div className="flex min-h-screen flex-col">
-            <Navbar showLearn={hasPublishedLearn} />
+            <Navbar
+              showLearn={hasPublishedLearn}
+              showRegulators={hasPublishedRegulators}
+            />
             <main className="flex-1">{children}</main>
-            <Footer showLearn={hasPublishedLearn} />
+            <Footer
+              showLearn={hasPublishedLearn}
+              showRegulators={hasPublishedRegulators}
+            />
           </div>
           <ConsentBanner />
         </ThemeProvider>

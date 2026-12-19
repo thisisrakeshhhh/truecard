@@ -15,16 +15,21 @@ const baseNavLinks = [
   { href: '/contact', label: 'Contact' },
 ];
 
-export function Navbar({ showLearn = false }: { showLearn?: boolean }) {
+export function Navbar({
+  showLearn = false,
+  showRegulators = false,
+}: {
+  showLearn?: boolean;
+  showRegulators?: boolean;
+}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const navLinks = showLearn
-    ? [
-        ...baseNavLinks.slice(0, 3),
-        { href: '/learn', label: 'Learn' },
-        ...baseNavLinks.slice(3),
-      ]
-    : baseNavLinks;
+  const navLinks = [
+    ...baseNavLinks.slice(0, 3),
+    ...(showLearn ? [{ href: '/learn', label: 'Learn' }] : []),
+    ...(showRegulators ? [{ href: '/regulators', label: 'Regulators' }] : []),
+    ...baseNavLinks.slice(3),
+  ];
 
   return (
     <header className="sticky top-0 z-40 px-4 pt-3">
