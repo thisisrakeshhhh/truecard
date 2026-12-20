@@ -230,6 +230,7 @@ export function MoneyFlowClient() {
           <input
             aria-label="Custom 3-letter ISO currency code"
             type="text"
+            suppressHydrationWarning
             maxLength={3}
             value={currencyCode}
             onChange={(e) => {

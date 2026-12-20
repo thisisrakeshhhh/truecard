@@ -32,8 +32,8 @@ export function Navbar({
   ];
 
   return (
-    <header className="sticky top-0 z-40 px-4 pt-3">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full bg-[#16130F] py-2 pl-4 pr-2 text-white shadow-lg shadow-black/15 ring-1 ring-white/10 sm:bg-[#16130F]/95 sm:backdrop-blur">
+    <header className="sticky top-0 z-40 px-3 pt-2.5 sm:px-4 sm:pt-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full bg-[#16130F] py-1.5 pl-3 pr-1.5 text-white shadow-lg shadow-black/15 ring-1 ring-white/10 sm:gap-4 sm:bg-[#16130F]/95 sm:py-2 sm:pl-4 sm:pr-2 sm:backdrop-blur">
         <Link href="/" className="flex items-center gap-2.5 group">
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C2462A] text-white transition-transform group-hover:scale-105">
             <CreditCard className="h-4 w-4" />
@@ -103,7 +103,7 @@ export function Navbar({
       </div>
 
       {mobileOpen && (
-        <div className="mx-auto mt-2 max-w-6xl rounded-3xl bg-[#16130F] p-4 text-white shadow-xl ring-1 ring-white/15 lg:hidden">
+        <div className="mx-auto mt-2 max-h-[calc(100dvh-5.5rem)] max-w-6xl overflow-y-auto rounded-3xl bg-[#16130F] p-4 text-white shadow-xl ring-1 ring-white/15 lg:hidden">
           <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <Link

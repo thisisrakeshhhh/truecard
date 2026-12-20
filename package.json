@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "verify:world": "node scripts/verify-world.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

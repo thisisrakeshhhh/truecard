@@ -106,41 +106,41 @@ export default function HomePage() {
       />
 
       {/* Full-bleed Espresso Hero (Briku style) */}
-      <section className="relative -mt-16 overflow-hidden bg-[#16130F] pb-20 pt-28 text-white md:pb-28 md:pt-36">
+      <section className="relative -mt-20 overflow-hidden bg-[#16130F] pb-16 pt-32 text-white sm:pb-20 md:pb-28 md:pt-40">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[560px] w-[560px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(194,70,42,0.28),transparent_65%)]"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(194,70,42,0.28),transparent_65%)] sm:h-[560px] sm:w-[560px]"
         />
 
-        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
-            <p className="text-sm font-medium text-white/80">
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12">
+          <div className="space-y-5 sm:space-y-6 lg:col-span-7">
+            <p className="text-xs font-medium text-white/80 sm:text-sm">
               100% browser math • Typical market ranges • Last updated {LAST_UPDATED}
             </p>
 
-            <h1 className="font-display text-[2.3rem] font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.75rem]">
+            <h1 className="font-display text-[2.1rem] font-semibold leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.75rem]">
               See what your credit card{' '}
               <span className="text-[#E9876C]">really costs</span> every year.
             </h1>
 
-            <p className="max-w-2xl text-lg leading-relaxed text-white/70">
+            <p className="max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
               Rewards headlines hide the real bill. TrueCard calculates your net
               annual cost after revolving APR, late fees, foreign exchange
               markups, cash advances, and local taxes.
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Link href="/calculator">
-                <Button variant="primary" size="lg">
+            <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+              <Link href="/calculator" className="w-full sm:w-auto">
+                <Button variant="primary" size="lg" className="w-full sm:w-auto">
                   <Calculator className="h-4 w-4" />
                   Calculate True Cost
                 </Button>
               </Link>
-              <Link href="/payoff">
+              <Link href="/payoff" className="w-full sm:w-auto">
                 <Button
                   variant="inverted"
                   size="lg"
-                  className="bg-white/10 text-white hover:bg-white/20"
+                  className="w-full bg-white/10 text-white hover:bg-white/20 sm:w-auto"
                 >
                   <TrendingDown className="h-4 w-4" />
                   Debt Payoff Planner

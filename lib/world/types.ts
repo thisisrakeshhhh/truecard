@@ -55,6 +55,7 @@ export interface WorldFaq {
   question: string;
   answer: string;
   claimId?: string;
+  claimIds?: string[];
 }
 
 export interface WorldConsumerGuide {
@@ -94,6 +95,7 @@ export interface WorldClaim {
   language: string;
   verified: boolean;
   checkedOn: string | null;
+  note?: string;
 }
 
 export interface WorldCountryEntry {

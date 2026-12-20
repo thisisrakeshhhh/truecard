@@ -86,7 +86,7 @@ export function HeroPreview() {
               Estimated Net Yearly Outcome
             </span>
             <span
-              className={`font-display text-xl font-semibold tabular-nums ${
+              className={`whitespace-nowrap font-display text-lg font-semibold tabular-nums sm:text-xl ${
                 result.netCostAfterRewards <= 0
                   ? 'text-[#16130F] dark:text-white'
                   : 'text-[#B03A20] dark:text-[#E9876C]'

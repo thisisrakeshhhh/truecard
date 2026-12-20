@@ -267,4 +267,58 @@ describe('check-world gate', () => {
     expect(res.errors.some((e) => e.includes('title length'))).toBe(true);
     expect(res.errors.some((e) => e.includes('description length'))).toBe(true);
   });
+
+  it('fails if an FAQ answer is missing a claimId reference', () => {
+    const dir = makeTempWorldDir();
+    writeCountry(dir, 'ts', {
+      faqs: [
+        {
+          question: 'Does the central bank set my card rate?',
+          answer: 'No, issuers set their own card rates.',
+        },
+      ],
+    });
+
+    const res = validateWorldDirectory(dir);
+    expect(res.errors.some((e) => e.includes('missing a claimId reference'))).toBe(
+      true,
+    );
+  });
+
+  it('fails if an FAQ references an unknown claimId', () => {
+    const dir = makeTempWorldDir();
+    writeCountry(dir, 'ts', {
+      faqs: [
+        {
+          question: 'Does the central bank set my card rate?',
+          answer: 'No, issuers set their own card rates.',
+          claimId: 'does-not-exist',
+        },
+      ],
+    });
+
+    const res = validateWorldDirectory(dir);
+    expect(res.errors.some((e) => e.includes('unknown claimId'))).toBe(true);
+  });
+
+  it('passes if every FAQ references a valid claimId or claimIds', () => {
+    const dir = makeTempWorldDir();
+    writeCountry(dir, 'ts', {
+      faqs: [
+        {
+          question: 'Who supervises credit cards?',
+          answer: 'The conduct authority supervises credit cards.',
+          claimId: 'c1',
+        },
+        {
+          question: 'Another question?',
+          answer: 'Backed by claim c1.',
+          claimIds: ['c1'],
+        },
+      ],
+    });
+
+    const res = validateWorldDirectory(dir);
+    expect(res.errors).toEqual([]);
+  });
 });

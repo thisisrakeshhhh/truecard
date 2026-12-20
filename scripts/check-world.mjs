@@ -79,6 +79,7 @@ export function validateWorldDirectory(
 
     // 1. Claims file checks: verified=true, non-empty sourceUrl, not bare homepage
     const claimsPath = path.join(worldDir, `${code}.claims.json`);
+    const claimIdSet = new Set();
     if (!fs.existsSync(claimsPath)) {
       errors.push(`${file}: missing claims file ${code}.claims.json`);
     } else {
@@ -88,6 +89,11 @@ export function validateWorldDirectory(
       if (!Array.isArray(claims) || claims.length === 0) {
         errors.push(`${file}: claims file is empty`);
       } else {
+        for (const c of claims) {
+          if (typeof c.id === 'string' && c.id.trim() !== '') {
+            claimIdSet.add(c.id.trim());
+          }
+        }
         const unverified = claims.filter((c) => c.verified !== true);
         if (unverified.length > 0) {
           errors.push(
@@ -199,6 +205,34 @@ export function validateWorldDirectory(
         `${file}: description length ${description.length} (must be 1..155)`,
       );
     }
+
+    // 7. FAQ-to-claim linkage: every FAQ must reference at least one valid claimId
+    const faqs = Array.isArray(data.faqs) ? data.faqs : [];
+    faqs.forEach((faq, idx) => {
+      const refs = [];
+      if (typeof faq.claimId === 'string' && faq.claimId.trim() !== '') {
+        refs.push(faq.claimId.trim());
+      }
+      if (Array.isArray(faq.claimIds)) {
+        for (const id of faq.claimIds) {
+          if (typeof id === 'string' && id.trim() !== '') {
+            refs.push(id.trim());
+          }
+        }
+      }
+      if (refs.length === 0) {
+        errors.push(
+          `${file}: FAQ #${idx + 1} ("${String(faq.question || '').slice(0, 40)}") is missing a claimId reference`,
+        );
+      } else if (claimIdSet.size > 0) {
+        const missing = refs.filter((id) => !claimIdSet.has(id));
+        if (missing.length > 0) {
+          errors.push(
+            `${file}: FAQ #${idx + 1} references unknown claimId(s): ${missing.join(', ')}`,
+          );
+        }
+      }
+    });
   }
 
   return { checkedCount, errors };
