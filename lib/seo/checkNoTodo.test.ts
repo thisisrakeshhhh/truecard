@@ -74,6 +74,12 @@ describe('check-no-todo build guard', () => {
     expect(findVisibleLeaks('<html><body><p>Cost: NaN</p></body></html>')).toEqual([
       'NaN',
     ]);
+    expect(
+      findVisibleLeaks('<html><body><a href="mailto:?subject=Hi">Email</a></body></html>'),
+    ).toEqual(['empty mailto:']);
+    expect(
+      findVisibleLeaks('<html><body><a href="mailto:team@example.org?subject=Hi">Email</a></body></html>'),
+    ).toEqual([]);
   });
 
   it('fails validateOutDirectory on visible leaks or missing env', () => {

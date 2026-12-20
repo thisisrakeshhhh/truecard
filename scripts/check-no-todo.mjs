@@ -27,6 +27,10 @@ const VISIBLE_LEAK_CHECKS = [
   { label: '>null<', test: (s) => s.includes('>null<') },
   { label: '[object Object]', test: (s) => s.includes('[object Object]') },
   { label: 'NaN', test: (s) => /\bNaN\b/.test(s) },
+  {
+    label: 'empty mailto:',
+    test: (s) => /href=["']mailto:(?:["'?]|\s*$)/i.test(s),
+  },
 ];
 
 export function findVisibleLeaks(html) {
