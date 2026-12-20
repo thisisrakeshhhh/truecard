@@ -1,0 +1,2 @@
+{"id":"P2-1","phase":"phase2","severity":"S1","title":"Gate bypass in check-no-todo: \"TBD\" was NOT caught","page":"scripts/check-no-todo.mjs","expected":"Build gate failure","actual":"Gate passed (0 errors)","timestamp":"2026-12-20T17:52:00.076Z"}
+{"id":"P2-2","phase":"phase2","severity":"S1","title":"Gate bypass in check-no-todo: \"coming_soon\" was NOT caught","page":"scripts/check-no-todo.mjs","expected":"Build gate failure","actual":"Gate passed (0 errors)","timestamp":"2026-12-20T17:52:00.083Z"}

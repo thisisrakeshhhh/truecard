@@ -1,0 +1,6 @@
+node_modules/
+build-current/
+build-baseline/
+scratch/
+screenshots/
+*.tmp
