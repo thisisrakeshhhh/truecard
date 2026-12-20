@@ -69,8 +69,12 @@ export function loadEnvFiles(cwd = process.cwd()) {
   return { ...merged, ...process.env };
 }
 
+const PLACEHOLDER_PATTERN = /(example|yourdomain|localhost|changeme)/i;
+
 export function validateBuildEnv(env) {
   const errors = [];
+  const isProdTarget = String(env.DEPLOY_TARGET || '').trim() === 'production';
+
   const siteUrl = env.NEXT_PUBLIC_SITE_URL;
   if (!siteUrl || siteUrl.trim() === '') {
     errors.push('NEXT_PUBLIC_SITE_URL is unset or empty.');
@@ -79,6 +83,11 @@ export function validateBuildEnv(env) {
       const parsed = new URL(siteUrl.trim());
       if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
         errors.push(`NEXT_PUBLIC_SITE_URL must use http(s): ${siteUrl}`);
+      }
+      if (isProdTarget && PLACEHOLDER_PATTERN.test(siteUrl)) {
+        errors.push(
+          `NEXT_PUBLIC_SITE_URL contains placeholder text under DEPLOY_TARGET=production: ${siteUrl}`,
+        );
       }
     } catch {
       errors.push(`NEXT_PUBLIC_SITE_URL is not a valid URL: ${siteUrl}`);
@@ -90,6 +99,10 @@ export function validateBuildEnv(env) {
     errors.push('CONTACT_EMAIL is unset or empty.');
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
     errors.push(`CONTACT_EMAIL is not a valid email address: ${email}`);
+  } else if (isProdTarget && PLACEHOLDER_PATTERN.test(email)) {
+    errors.push(
+      `CONTACT_EMAIL contains placeholder text under DEPLOY_TARGET=production: ${email}`,
+    );
   }
 
   return errors;

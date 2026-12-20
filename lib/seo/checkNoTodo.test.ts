@@ -50,6 +50,33 @@ describe('check-no-todo build guard', () => {
         CONTACT_EMAIL: 'invalid-email',
       }).length,
     ).toBe(1);
+
+    // Placeholders allowed when DEPLOY_TARGET=local
+    expect(
+      validateBuildEnv({
+        DEPLOY_TARGET: 'local',
+        NEXT_PUBLIC_SITE_URL: 'http://localhost:3000',
+        CONTACT_EMAIL: 'contact@example.com',
+      }),
+    ).toEqual([]);
+
+    // Placeholders rejected when DEPLOY_TARGET=production
+    for (const bad of ['example', 'yourdomain', 'localhost', 'changeme']) {
+      expect(
+        validateBuildEnv({
+          DEPLOY_TARGET: 'production',
+          NEXT_PUBLIC_SITE_URL: `https://${bad}.com`,
+          CONTACT_EMAIL: 'team@realbankcalc.org',
+        }).length,
+      ).toBe(1);
+      expect(
+        validateBuildEnv({
+          DEPLOY_TARGET: 'production',
+          NEXT_PUBLIC_SITE_URL: 'https://realbankcalc.org',
+          CONTACT_EMAIL: `team@${bad}.com`,
+        }).length,
+      ).toBe(1);
+    }
   });
 
   it('detects {{, >undefined<, >null<, [object Object], and NaN in visible HTML while ignoring script payloads', () => {

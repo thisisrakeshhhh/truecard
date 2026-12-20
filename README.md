@@ -22,3 +22,5 @@
    npm test
    npm run build
    ```
+
+4. Before running `npx wrangler deploy`, set `DEPLOY_TARGET=production` in `.env.production` (and ensure `NEXT_PUBLIC_SITE_URL` and `CONTACT_EMAIL` use your real domain/email, not `example`, `yourdomain`, `localhost`, or `changeme`), then run `npm run build` again.
