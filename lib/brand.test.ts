@@ -63,7 +63,12 @@ describe('centralized brand constants', () => {
           continue;
         }
         const content = fs.readFileSync(file, 'utf8');
-        if (content.includes('TrueCard')) {
+        // Strip known internal CSS/storage/temp identifiers, then check case-insensitively
+        const stripped = content
+          .replace(/truecard-theme-v2/g, '')
+          .replace(/truecard-slider/g, '')
+          .replace(/truecard-(?:world-)?gate-/g, '');
+        if (/true\s?card/i.test(stripped)) {
           violations.push(rel);
         }
       }

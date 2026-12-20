@@ -350,7 +350,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = `truecard-${country.slug}-cost-breakdown.csv`;
+    link.download = `${SITE_NAME.toLowerCase().replace(/\s+/g, '-')}-${country.slug}-cost-breakdown.csv`;
     link.click();
     URL.revokeObjectURL(link.href);
   }, [country.currency.code, country.slug]);
