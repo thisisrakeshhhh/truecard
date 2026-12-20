@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { WORLD_GLOSSARY_TERMS } from '@/data/worldGlossary';
-import { getPublishedWorldCountries } from '@/lib/world/regulators';
+import {
+  getAllWorldCountries,
+  getPublishedWorldCountries,
+} from '@/lib/world/regulators';
 import { SITE_URL } from '@/lib/seo';
 
 export function generateMetadata(): Metadata {
@@ -19,6 +23,9 @@ export function generateMetadata(): Metadata {
 }
 
 export default function RegulatorsGlossaryPage() {
+  if (getAllWorldCountries().length === 0) {
+    notFound();
+  }
   return (
     <div className="mx-auto max-w-4xl px-6 py-8 sm:py-12">
       <JsonLd

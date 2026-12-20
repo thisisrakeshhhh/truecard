@@ -40,7 +40,7 @@ const homeFaqs = [
   {
     question: 'Why does my country edition matter?',
     answer:
-      'Credit card rules vary sharply by country—such as India’s 18% GST on every fee, the UAE’s AED 230 late fee cap plus 5% VAT, the UK’s £12 default fee benchmark, and Canada’s 2.5% foreign currency conversion fee.',
+      'Credit card fee structures, taxes, and disclosure rules vary by country—including regional banking taxes (such as GST or VAT) and different issuer late-fee and foreign-markup norms. Each country edition pre-loads local currency and editable example defaults.',
   },
 ];
 
@@ -53,17 +53,17 @@ const costMoments = [
   {
     tag: 'Penalties',
     title: 'Late Fees & Penalty Rate Spikes',
-    body: 'A single missed due date triggers flat charges ($32 US, £12 UK, AED 230 UAE, ₹750+ India) and can push your account onto a higher penalty rate.',
+    body: 'A single missed due date can trigger issuer-set late fees (shown as editable example defaults on each country page) and may push your account onto a higher penalty rate.',
   },
   {
     tag: 'Travel & FX',
-    title: '2.5%–3.5% Foreign Markup Traps',
-    body: 'Using a standard card abroad or on international websites adds silent conversion markups—even when checkout displays your home currency.',
+    title: 'Foreign Currency Markup Traps',
+    body: 'Using a standard card abroad or on international websites often adds conversion markups—even when checkout displays your home currency.',
   },
   {
     tag: 'Regional Taxes',
     title: 'GST & VAT Multipliers on Fees',
-    body: 'In India (18% GST) and the UAE (5% VAT), every annual fee, late penalty, and forex charge is taxed on top of the headline bank fee.',
+    body: 'In jurisdictions with banking service taxes (such as GST in India or VAT in the UAE), taxes apply on top of headline card fees and charges.',
   },
 ];
 
@@ -288,9 +288,8 @@ export default function HomePage() {
                   {c.name}
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#6B635A] dark:text-white/60">
-                  Default APR {c.defaults.apr}% • Late fee {c.currency.symbol}
-                  {c.defaults.lateFeeAmount} • Forex {c.defaults.forexMarkupPct}
-                  %{c.defaults.taxPct > 0 ? ` • ${c.defaults.taxPct}% Tax` : ''}
+                  Pre-loaded with {c.currency.code} ({c.currency.symbol}) and
+                  editable example defaults for APR, late fees, and forex.
                 </p>
               </div>
             </Link>

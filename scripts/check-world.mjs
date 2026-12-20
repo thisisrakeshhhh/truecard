@@ -269,4 +269,19 @@ if (
   console.log(
     `check-world PASSED: Validated ${checkedCount} published country file(s) in ${path.basename(targetDir)}.`,
   );
+
+  if (args.includes('--prune-empty') && checkedCount === 0) {
+    const outRegHtml = path.resolve('out', 'regulators.html');
+    const outRegTxt = path.resolve('out', 'regulators.txt');
+    const outRegDir = path.resolve('out', 'regulators');
+    for (const p of [outRegHtml, outRegTxt]) {
+      if (fs.existsSync(p)) fs.rmSync(p, { force: true });
+    }
+    if (fs.existsSync(outRegDir)) {
+      fs.rmSync(outRegDir, { recursive: true, force: true });
+    }
+    console.log(
+      'check-world: Pruned out/regulators* (0 published countries; /regulators will return 404).',
+    );
+  }
 }

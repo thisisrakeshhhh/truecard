@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { RegulatorsHubClient } from '@/components/world/RegulatorsHubClient';
@@ -22,6 +23,9 @@ export function generateMetadata(): Metadata {
 
 export default function RegulatorsHubPage() {
   const entries = getAllWorldCountries();
+  if (entries.length === 0) {
+    notFound();
+  }
   const countries = entries.map((e) => e.data);
 
   return (
