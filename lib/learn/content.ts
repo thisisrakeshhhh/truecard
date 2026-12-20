@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { SITE_NAME } from '@/lib/brand';
 import {
   CATEGORY_SLUGS,
   LEARN_CATEGORIES,
@@ -81,7 +82,9 @@ export function getAllArticles(options?: {
   const articles: LearnArticle[] = [];
 
   for (const file of files) {
-    const raw = fs.readFileSync(path.join(dir, file), 'utf8');
+    const raw = fs
+      .readFileSync(path.join(dir, file), 'utf8')
+      .replace(/\{\{SITE_NAME\}\}/g, SITE_NAME);
     const parsed = matter(raw);
     const data = parsed.data as Partial<ArticleFrontmatter>;
     const slug = data.slug ?? file.replace(/\.mdx$/, '');

@@ -1,3 +1,4 @@
+import { SITE_NAME } from '@/lib/brand';
 import type { CountryConfig } from './types';
 
 export const AE_CONFIG: CountryConfig = {
@@ -95,7 +96,7 @@ export const AE_CONFIG: CountryConfig = {
     {
       title: '5% VAT on Fees (Capped Fees Are Pre-VAT)',
       summary:
-        'An AED 230 CBUAE-capped late fee actually bills at AED 241.50 after 5% VAT. TrueCard applies 5% tax automatically to all card fees.',
+        `An AED 230 CBUAE-capped late fee actually bills at AED 241.50 after 5% VAT. ${SITE_NAME} applies 5% tax automatically to all card fees.`,
     },
     {
       title: 'Expat Foreign Spend & Non-AED Markup',

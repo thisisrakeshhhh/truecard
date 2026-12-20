@@ -1,6 +1,7 @@
 import { CreditCard } from 'lucide-react';
 import Link from 'next/link';
 import { COUNTRY_LIST } from '@/data/countries';
+import { SITE_NAME } from '@/lib/brand';
 
 export function Footer({
   showLearn = false,
@@ -19,7 +20,7 @@ export function Footer({
                 <CreditCard className="h-4 w-4" />
               </span>
               <span className="font-display text-base font-semibold text-white">
-                TrueCard
+                {SITE_NAME}
               </span>
             </Link>
             <p className="text-xs leading-relaxed text-white/75">
@@ -124,7 +125,7 @@ export function Footer({
         </div>
 
         <div className="mt-12 border-t border-white/10 pt-6 text-center text-xs text-white/70">
-          © 2026 TrueCard. Educational estimates only — verify exact terms in your cardholder agreement.
+          © 2026 {SITE_NAME}. Educational estimates only — verify exact terms in your cardholder agreement.
         </div>
       </div>
     </footer>

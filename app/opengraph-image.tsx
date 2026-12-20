@@ -1,7 +1,8 @@
 import { ImageResponse } from 'next/og';
+import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
 
 export const dynamic = 'force-static';
-export const alt = 'TrueCard — Credit Card True Cost & Payoff Calculator';
+export const alt = `${SITE_NAME} — ${SITE_TAGLINE}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -44,7 +45,7 @@ export default function OpenGraphImage() {
           >
             T
           </div>
-          <span style={{ fontSize: '30px', fontWeight: 700 }}>TrueCard</span>
+          <span style={{ fontSize: '30px', fontWeight: 700 }}>{SITE_NAME}</span>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>

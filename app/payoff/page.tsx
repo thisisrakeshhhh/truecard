@@ -9,6 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { US_CONFIG } from '@/data/countries';
 import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
 import { getPublishedArticles } from '@/lib/learn/content';
+import { SITE_NAME } from '@/lib/brand';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -67,7 +68,7 @@ export default function PayoffPage() {
       <JsonLd
         data={[
           buildWebApplicationJsonLd({
-            name: 'TrueCard Credit Card Payoff Calculator',
+            name: `${SITE_NAME} Credit Card Payoff Calculator`,
             description: metadata.description ?? '',
             url: `${SITE_URL}/payoff`,
           }),

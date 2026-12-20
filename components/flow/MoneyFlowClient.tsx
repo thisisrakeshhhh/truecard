@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { NumberInput } from '@/components/ui/NumberInput';
 import { COUNTRY_LIST, US_CONFIG, type CountryConfig } from '@/data/countries';
+import { SITE_NAME } from '@/lib/brand';
 import type { TrueCostInput } from '@/lib/calc';
 import { buildMoneyFlowData } from '@/lib/flow/buildFlowData';
 import { formatCurrency } from '@/lib/format';
@@ -175,7 +176,7 @@ export function MoneyFlowClient() {
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({
-          title: 'TrueCard Money Flow Map',
+          title: `${SITE_NAME} Money Flow Map`,
           text: `Leak %: ${model.leakPct.toFixed(1)}%`,
           url: url.toString(),
         });

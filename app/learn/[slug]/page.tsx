@@ -19,6 +19,7 @@ import {
   getArticleBySlug,
   slugifyHeading,
 } from '@/lib/learn/content';
+import { EDITORIAL_AUTHOR, SITE_NAME } from '@/lib/brand';
 import { buildFaqJsonLd, SITE_URL } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -40,7 +41,7 @@ export async function generateMetadata({
   const article = getArticleBySlug(slug);
   if (!article) {
     return {
-      title: 'Credit Card Guides — TrueCard',
+      title: `Credit Card Guides — ${SITE_NAME}`,
       robots: { index: false, follow: false },
     };
   }
@@ -160,7 +161,7 @@ export default async function LearnArticlePage({
             headline: frontmatter.title,
             description: frontmatter.description,
             dateModified: frontmatter.updated,
-            author: { '@type': 'Organization', name: 'TrueCard Editorial' },
+            author: { '@type': 'Organization', name: EDITORIAL_AUTHOR },
             mainEntityOfPage: `${SITE_URL}/learn/${frontmatter.slug}`,
           },
           buildFaqJsonLd(frontmatter.faqs),

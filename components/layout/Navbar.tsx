@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { COUNTRY_LIST } from '@/data/countries';
+import { SITE_NAME } from '@/lib/brand';
 import { ThemeToggle } from './ThemeToggle';
 
 const baseNavLinks = [
@@ -39,7 +40,7 @@ export function Navbar({
             <CreditCard className="h-4 w-4" />
           </span>
           <span className="font-display text-base font-semibold tracking-tight text-white">
-            TrueCard
+            {SITE_NAME}
           </span>
         </Link>
 

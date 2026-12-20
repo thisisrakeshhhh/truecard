@@ -9,6 +9,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { COUNTRY_LIST, US_CONFIG } from '@/data/countries';
 import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
 import { getPublishedArticles } from '@/lib/learn/content';
+import { SITE_NAME } from '@/lib/brand';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -36,7 +37,7 @@ export default function CalculatorPage() {
       <JsonLd
         data={[
           buildWebApplicationJsonLd({
-            name: 'TrueCard Credit Card True Cost Calculator',
+            name: `${SITE_NAME} Credit Card True Cost Calculator`,
             description: metadata.description ?? '',
             url: `${SITE_URL}/calculator`,
           }),
@@ -77,7 +78,7 @@ export default function CalculatorPage() {
 
       <ToolGuideSection
         howItWorks={[
-          'TrueCard totals every annual outflow on your card: revolving interest (carried balance × APR), annual and joining fees, late payment penalties, foreign transaction markups, cash advance fees, and any applicable tax on fees (such as 18% GST in India or 5% VAT in the UAE).',
+          `${SITE_NAME} totals every annual outflow on your card: revolving interest (carried balance × APR), annual and joining fees, late payment penalties, foreign transaction markups, cash advance fees, and any applicable tax on fees (such as 18% GST in India or 5% VAT in the UAE).`,
           'Next, it estimates your annual rewards value by multiplying your yearly spend by your earn rate and your Real-World Reward Value Factor—because a point redeemed for 0.5¢ gift cards is worth half as much as 1.0¢ cash back.',
           'Subtracting your rewards value from your gross yearly cost reveals your Net Yearly Cost (or Net Reward Gain) and expresses it as a percentage of your annual spend.',
         ]}

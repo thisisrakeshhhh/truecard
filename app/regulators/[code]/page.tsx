@@ -8,6 +8,7 @@ import {
   getAllWorldCountries,
   getWorldCountryByCode,
 } from '@/lib/world/regulators';
+import { SITE_NAME } from '@/lib/brand';
 import { buildFaqJsonLd, SITE_URL } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -29,7 +30,7 @@ export async function generateMetadata({
   const entry = getWorldCountryByCode(code);
   if (!entry) {
     return {
-      title: 'World Regulators Directory — TrueCard',
+      title: `World Regulators Directory — ${SITE_NAME}`,
       description:
         'Educational directory of central banks, consumer-credit regulators, and official complaint routes.',
       robots: { index: false, follow: false },
@@ -477,7 +478,7 @@ export default async function RegulatorCountryPage({
           </div>
         </section>
 
-        {/* Related TrueCard Tools */}
+        {/* Related Tools */}
         <section
           aria-labelledby="related-tools-heading"
           className="rounded-3xl border border-[#E3DACF] bg-white/85 p-6 backdrop-blur-sm dark:border-white/12 dark:bg-white/[0.04]"
@@ -486,7 +487,7 @@ export default async function RegulatorCountryPage({
             id="related-tools-heading"
             className="font-display text-xl font-semibold text-[#16130F] dark:text-white"
           >
-            Related TrueCard Tools
+            Related {SITE_NAME} Tools
           </h2>
           <div className="mt-4 flex flex-wrap gap-3">
             {data.relatedCalculatorPath && (

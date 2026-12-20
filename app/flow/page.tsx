@@ -9,6 +9,7 @@ import { AdSlot } from '@/components/ui/AdSlot';
 import { RelatedLearnLinks } from '@/components/learn/RelatedLearnLinks';
 import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
 import { getPublishedArticles } from '@/lib/learn/content';
+import { SITE_NAME } from '@/lib/brand';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -52,7 +53,7 @@ export default function MoneyFlowPage() {
       <JsonLd
         data={[
           buildWebApplicationJsonLd({
-            name: 'TrueCard Credit Card Money Flow Map',
+            name: `${SITE_NAME} Credit Card Money Flow Map`,
             description: metadata.description ?? '',
             url: `${SITE_URL}/flow`,
           }),
@@ -93,8 +94,8 @@ export default function MoneyFlowPage() {
             Flow Map FAQs
           </h2>
           <p className="mt-2 text-sm text-[#524B43] dark:text-white/70">
-            How the Sankey streams and leak percentage are computed from the
-            TrueCard engine.
+            How the Sankey streams and leak percentage are computed from the{' '}
+            {SITE_NAME} engine.
           </p>
         </div>
         <div className="lg:col-span-8">

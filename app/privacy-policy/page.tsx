@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
+import { SITE_NAME } from '@/lib/brand';
 import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — TrueCard',
+  title: `Privacy Policy — ${SITE_NAME}`,
   description:
-    'TrueCard runs all credit card calculations locally in your browser. Read how we handle privacy, URL sharing, and advertising cookies.',
+    `${SITE_NAME} runs all credit card calculations locally in your browser. Read how we handle privacy, URL sharing, and advertising cookies.`,
   alternates: { canonical: `${SITE_URL}/privacy-policy` },
   openGraph: { url: `${SITE_URL}/privacy-policy` },
 };
@@ -29,8 +30,8 @@ export default function PrivacyPolicyPage() {
             1. Zero Server-Side Financial Data Collection
           </h2>
           <p className="mt-2">
-            All credit card fee, balance, APR, and payoff calculations on
-            TrueCard run 100% locally inside your web browser. We do not
+            All credit card fee, balance, APR, and payoff calculations on{' '}
+            {SITE_NAME} run 100% locally inside your web browser. We do not
             require registration, and we do not collect, store, or transmit your
             financial inputs to any backend server.
           </p>
@@ -41,7 +42,7 @@ export default function PrivacyPolicyPage() {
             2. Local Theme Preference &amp; Share Links
           </h2>
           <p className="mt-2">
-            TrueCard stores your light/dark mode preference in your browser’s{' '}
+            {SITE_NAME} stores your light/dark mode preference in your browser’s{' '}
             <code className="rounded bg-slate-200/70 px-1 py-0.5 text-xs dark:bg-slate-800">
               localStorage
             </code>
@@ -66,7 +67,7 @@ export default function PrivacyPolicyPage() {
           ) : (
             <p className="mt-2">
               Advertising is currently disabled (<code>ADS_ENABLED=false</code>),
-              so TrueCard does not serve ad scripts or set advertising cookies.
+              so {SITE_NAME} does not serve ad scripts or set advertising cookies.
               If advertising is enabled in the future, a consent banner will
               appear before advertising cookies are used. Your calculator inputs
               never leave your browser.
@@ -79,7 +80,7 @@ export default function PrivacyPolicyPage() {
             4. Regional Privacy Rights (India DPDP Act &amp; EU/UK GDPR)
           </h2>
           <p className="mt-2">
-            Because TrueCard performs calculations strictly in your browser and
+            Because {SITE_NAME} performs calculations strictly in your browser and
             does not require accounts or collect personal profiles, we do not
             store personal data on our servers. If you email us directly or if
             advertising cookies are later enabled, applicable rights under

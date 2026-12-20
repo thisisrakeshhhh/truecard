@@ -1,6 +1,7 @@
 import { Accordion, type AccordionItem } from '@/components/ui/Accordion';
 import { AdSlot } from '@/components/ui/AdSlot';
 import { Card } from '@/components/ui/Card';
+import { SITE_NAME } from '@/lib/brand';
 
 interface WorkedExample {
   title: string;
@@ -100,7 +101,7 @@ export function ToolGuideSection({
         <strong className="font-semibold text-[#16130F] dark:text-white">
           Educational Disclaimer:
         </strong>{' '}
-        TrueCard provides estimates for educational and budgeting purposes only
+        {SITE_NAME} provides estimates for educational and budgeting purposes only
         and does not constitute financial, tax, or legal advice. Actual bank
         charges depend on daily average balance methods, minimum fee floors, and
         your specific cardholder agreement.{' '}

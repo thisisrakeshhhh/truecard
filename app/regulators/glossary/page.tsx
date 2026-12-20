@@ -8,12 +8,13 @@ import {
   getAllWorldCountries,
   getPublishedWorldCountries,
 } from '@/lib/world/regulators';
+import { SITE_NAME } from '@/lib/brand';
 import { SITE_URL } from '@/lib/seo';
 
 export function generateMetadata(): Metadata {
   const hasPublished = getPublishedWorldCountries().length > 0;
   return {
-    title: 'Credit Card Regulatory Glossary (25 Terms) — TrueCard',
+    title: `Credit Card Regulatory Glossary (25 Terms) — ${SITE_NAME}`,
     description:
       'Plain-language definitions of 25 common credit card, interest rate, disclosure, and consumer-protection terms used across banking regulators.',
     alternates: { canonical: `${SITE_URL}/regulators/glossary` },

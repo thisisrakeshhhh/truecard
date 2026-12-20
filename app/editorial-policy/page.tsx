@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
+import { SITE_NAME } from '@/lib/brand';
 import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Editorial Policy — TrueCard',
+  title: `Editorial Policy — ${SITE_NAME}`,
   description:
-    'How TrueCard researches, checks, and updates credit card fee calculators, central bank policy rate references, and educational guides.',
+    `How ${SITE_NAME} researches, checks, and updates credit card fee calculators, central bank policy rate references, and educational guides.`,
   alternates: { canonical: `${SITE_URL}/editorial-policy` },
   openGraph: { url: `${SITE_URL}/editorial-policy` },
 };
@@ -27,10 +28,10 @@ export default function EditorialPolicyPage() {
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-[#524B43] dark:text-white/75">
         <Card>
           <h2 className="font-display text-lg font-semibold text-[#16130F] dark:text-white">
-            Who Writes &amp; Maintains TrueCard
+            Who Writes &amp; Maintains {SITE_NAME}
           </h2>
           <p className="mt-2">
-            TrueCard is published as an independent educational resource focused
+            {SITE_NAME} is published as an independent educational resource focused
             on credit card fees, interest math, and payoff scenarios. We are not
             a bank, lender, broker, credit bureau, or regulator, and we have no
             affiliation with any bank or financial regulator.

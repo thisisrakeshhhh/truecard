@@ -7,12 +7,13 @@ import {
   getAllWorldCountries,
   getPublishedWorldCountries,
 } from '@/lib/world/regulators';
+import { SITE_NAME } from '@/lib/brand';
 import { SITE_URL } from '@/lib/seo';
 
 export function generateMetadata(): Metadata {
   const hasPublished = getPublishedWorldCountries().length > 0;
   return {
-    title: 'World Credit Card Regulators Hub — TrueCard',
+    title: `World Credit Card Regulators Hub — ${SITE_NAME}`,
     description:
       'Find central banks, consumer-credit regulators, disclosure laws, and official complaint routes for credit cards across major jurisdictions.',
     alternates: { canonical: `${SITE_URL}/regulators` },

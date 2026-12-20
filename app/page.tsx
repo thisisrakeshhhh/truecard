@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { AdSlot } from '@/components/ui/AdSlot';
 import { Button } from '@/components/ui/Button';
 import { COUNTRY_LIST } from '@/data/countries';
+import { SITE_NAME } from '@/lib/brand';
 import { formatCountryCurrencyLabel } from '@/lib/format';
 import {
   buildFaqJsonLd,
@@ -15,7 +16,7 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'TrueCard — What Your Credit Card Really Costs After All Fees',
+  title: `${SITE_NAME} — What Your Credit Card Really Costs After All Fees`,
   description:
     'Free credit card true cost & payoff calculator. Expose hidden interest, late fees, foreign exchange markups, and taxes across US, UK, Canada, Australia, India, and UAE.',
   alternates: {
@@ -29,12 +30,12 @@ export const metadata: Metadata = {
 const homeFaqs = [
   {
     question:
-      'How is TrueCard different from a basic credit card interest calculator?',
+      `How is ${SITE_NAME} different from a basic credit card interest calculator?`,
     answer:
-      'Most calculators only model APR interest. TrueCard combines revolving interest, annual and joining fees, late payment penalties, foreign transaction markups, cash advance fees, local banking taxes (like 18% GST or 5% VAT), and your real-world reward redemption value.',
+      `Most calculators only model APR interest. ${SITE_NAME} combines revolving interest, annual and joining fees, late payment penalties, foreign transaction markups, cash advance fees, local banking taxes (like 18% GST or 5% VAT), and your real-world reward redemption value.`,
   },
   {
-    question: 'Does TrueCard store my financial numbers or require an account?',
+    question: `Does ${SITE_NAME} store my financial numbers or require an account?`,
     answer:
       'No. All calculations run 100% locally in your browser with zero sign-up, zero database storage, and zero tracking of your personal balances.',
   },
@@ -97,7 +98,7 @@ export default function HomePage() {
       <JsonLd
         data={[
           buildWebApplicationJsonLd({
-            name: 'TrueCard Credit Card True Cost Calculator',
+            name: `${SITE_NAME} Credit Card True Cost Calculator`,
             description:
               'Calculate the true annual cost of any credit card after interest, hidden fees, taxes, and rewards.',
             url: SITE_URL,
@@ -125,7 +126,7 @@ export default function HomePage() {
             </h1>
 
             <p className="max-w-2xl text-base leading-relaxed text-white/75 sm:text-lg">
-              Rewards headlines hide the real bill. TrueCard calculates your net
+              Rewards headlines hide the real bill. {SITE_NAME} calculates your net
               annual cost after revolving APR, late fees, foreign exchange
               markups, cash advances, and local taxes.
             </p>
@@ -184,7 +185,7 @@ export default function HomePage() {
             Four hidden leaks that turn a &ldquo;free&rdquo; card expensive.
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#6B635A] dark:text-white/65">
-            Every fee below is modeled in TrueCard alongside your real reward
+            Every fee below is modeled in {SITE_NAME} alongside your real reward
             redemption value.
           </p>
         </div>
@@ -219,7 +220,7 @@ export default function HomePage() {
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-3xl font-semibold tracking-[-0.03em] text-[#16130F] sm:text-4xl dark:text-white">
-                How TrueCard works
+                How {SITE_NAME} works
               </h2>
               <p className="mt-2 text-sm text-[#6B635A] dark:text-white/65">
                 Four steps from statement confusion to an exact annual number.

@@ -13,6 +13,7 @@ import { Card } from '@/components/ui/Card';
 import { NumberInput } from '@/components/ui/NumberInput';
 import { Slider } from '@/components/ui/Slider';
 import type { CountryConfig } from '@/data/countries';
+import { SITE_NAME } from '@/lib/brand';
 import { calculateTrueCost, type TrueCostInput, type TrueCostResult } from '@/lib/calc';
 import { formatCurrency } from '@/lib/format';
 import { calculateAprScenario } from '@/lib/rates/rateContext';
@@ -277,7 +278,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({
-          title: `TrueCard (${country.name})`,
+          title: `${SITE_NAME} (${country.name})`,
           text: headline,
           url: url.toString(),
         });
@@ -305,7 +306,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
       taxLabel: curTaxLabel,
     } = latestExportRef.current;
     const lines = [
-      `TrueCard (${country.name} — ${country.currency.code})`,
+      `${SITE_NAME} (${country.name} — ${country.currency.code})`,
       headline,
       `Gross Cost (Interest + Fees): ${fmt(curResult.totalYearlyCost)}`,
       `Rewards Value: ${fmt(curResult.rewardsValue)}`,

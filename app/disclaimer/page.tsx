@@ -2,12 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
+import { SITE_NAME } from '@/lib/brand';
 import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Financial Disclaimer — TrueCard',
+  title: `Financial Disclaimer — ${SITE_NAME}`,
   description:
-    'Important financial disclaimer for TrueCard credit card cost and debt payoff calculators.',
+    `Important financial disclaimer for ${SITE_NAME} credit card cost and debt payoff calculators.`,
   alternates: { canonical: `${SITE_URL}/disclaimer` },
   openGraph: { url: `${SITE_URL}/disclaimer` },
 };
@@ -26,13 +27,13 @@ export default function DisclaimerPage() {
 
       <Card className="mt-8 space-y-4 text-sm leading-relaxed text-[#524B43] dark:text-white/75">
         <p>
-          <strong>Educational purpose only:</strong> TrueCard is an independent
+          <strong>Educational purpose only:</strong> {SITE_NAME} is an independent
           educational resource designed to illustrate credit card fee and
           interest math. Nothing on this site constitutes financial, legal, tax,
           or investment advice.
         </p>
         <p>
-          <strong>Not a lender, bank, or broker:</strong> TrueCard does not
+          <strong>Not a lender, bank, or broker:</strong> {SITE_NAME} does not
           issue credit cards, offer loans, broker financial products, or act as
           a licensed financial advisor. We have <strong>no affiliation</strong>{' '}
           with any bank, card network, credit bureau, or government regulator.

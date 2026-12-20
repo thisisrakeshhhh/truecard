@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { EDITORIAL_AUTHOR } from '@/lib/brand';
 import { DISCLAIMER_ONE_LINE } from '@/lib/seo';
 
 export function ArticleDisclaimer({ updated }: { updated: string }) {
@@ -6,7 +7,7 @@ export function ArticleDisclaimer({ updated }: { updated: string }) {
     <div className="mt-8 flex flex-col gap-2 rounded-2xl border border-[#E3DACF] bg-[#FBF9F6] px-4 py-3 text-xs text-[#5C544B] sm:flex-row sm:items-center sm:justify-between dark:border-white/12 dark:bg-white/[0.04] dark:text-white/70">
       <p>
         <strong className="text-[#16130F] dark:text-white">
-          By TrueCard Editorial • Last updated: {updated}.
+          By {EDITORIAL_AUTHOR} • Last updated: {updated}.
         </strong>{' '}
         {DISCLAIMER_ONE_LINE}
       </p>

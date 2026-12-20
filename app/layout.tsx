@@ -7,6 +7,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { getPublishedArticles } from '@/lib/learn/content';
 import { hasPublishedWorldCountries } from '@/lib/world/regulators';
+import { SITE_NAME, SITE_TAGLINE } from '@/lib/brand';
 import { SITE_URL } from '@/lib/seo';
 import './globals.css';
 
@@ -30,14 +31,14 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'TrueCard — Credit Card True Cost & Payoff Calculator',
-    template: '%s | TrueCard',
+    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
     'Discover what your credit card really costs each year after revolving APR interest, annual fees, late fees, foreign exchange markups, and taxes.',
   openGraph: {
     type: 'website',
-    siteName: 'TrueCard',
+    siteName: SITE_NAME,
     locale: 'en_US',
     url: SITE_URL,
   },

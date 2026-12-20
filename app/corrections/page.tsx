@@ -1,19 +1,20 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
+import { SITE_NAME } from '@/lib/brand';
 import { CONTACT_EMAIL, LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Corrections & Error Reporting — TrueCard',
+  title: `Corrections & Error Reporting — ${SITE_NAME}`,
   description:
-    'Report a factual, formula, or rate error on TrueCard and review our corrections log.',
+    `Report a factual, formula, or rate error on ${SITE_NAME} and review our corrections log.`,
   alternates: { canonical: `${SITE_URL}/corrections` },
   openGraph: { url: `${SITE_URL}/corrections` },
 };
 
 export default function CorrectionsPage() {
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-    'TrueCard Error Report',
+    `${SITE_NAME} Error Report`,
   )}`;
 
   return (

@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { AdSlot } from '@/components/ui/AdSlot';
 import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
+import { SITE_NAME } from '@/lib/brand';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -48,7 +49,7 @@ export default function PresentBiasPage() {
       <JsonLd
         data={[
           buildWebApplicationJsonLd({
-            name: 'TrueCard Present Bias Interactive Demo',
+            name: `${SITE_NAME} Present Bias Interactive Demo`,
             description: metadata.description ?? '',
             url: `${SITE_URL}/brain/present-bias`,
           }),

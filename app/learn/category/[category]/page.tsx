@@ -11,6 +11,7 @@ import {
   LEARN_CATEGORIES,
   slugToCategory,
 } from '@/lib/learn/content';
+import { EDITORIAL_AUTHOR, SITE_NAME } from '@/lib/brand';
 import { SITE_URL } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -30,7 +31,7 @@ export async function generateMetadata({
   const hasPublished = getPublishedArticles().length > 0;
 
   return {
-    title: `${category} — Credit Card Guides | TrueCard`,
+    title: `${category} — Credit Card Guides | ${SITE_NAME}`,
     description: `Educational guides and worked examples on ${category.toLowerCase()}.`,
     alternates: { canonical: `${SITE_URL}/learn/category/${slug}` },
     openGraph: { url: `${SITE_URL}/learn/category/${slug}` },
@@ -84,7 +85,7 @@ export default async function LearnCategoryPage({
           {category}
         </h1>
         <p className="mt-2 text-sm text-[#524B43] dark:text-white/75">
-          Educational guides in {category} by TrueCard Editorial.
+          Educational guides in {category} by {EDITORIAL_AUTHOR}.
         </p>
       </div>
 

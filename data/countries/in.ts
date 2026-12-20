@@ -1,3 +1,4 @@
+import { SITE_NAME } from '@/lib/brand';
 import type { CountryConfig } from './types';
 
 export const IN_CONFIG: CountryConfig = {
@@ -90,7 +91,7 @@ export const IN_CONFIG: CountryConfig = {
     {
       title: '18% GST Multiplier on Every Fee',
       summary:
-        'Every ₹1,000 annual fee actually costs ₹1,180, and every 3.5% forex markup becomes 4.13% after 18% GST. TrueCard automatically models this 18% tax on fees.',
+        `Every ₹1,000 annual fee actually costs ₹1,180, and every 3.5% forex markup becomes 4.13% after 18% GST. ${SITE_NAME} automatically models this 18% tax on fees.`,
     },
     {
       title: 'Loss of Interest-Free Period from Transaction Date',

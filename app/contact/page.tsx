@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
+import { CONTACT_EMAIL, SITE_NAME } from '@/lib/brand';
 import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Contact TrueCard',
+  title: `Contact ${SITE_NAME}`,
   description:
-    'Get in touch with the TrueCard editorial team to report outdated bank fee ranges, suggest a country edition, or ask a question.',
+    `Get in touch with the ${SITE_NAME} editorial team to report outdated bank fee ranges, suggest a country edition, or ask a question.`,
   alternates: { canonical: `${SITE_URL}/contact` },
   openGraph: { url: `${SITE_URL}/contact` },
 };
@@ -17,7 +18,7 @@ export default function ContactPage() {
       <Breadcrumbs items={[{ label: 'Contact' }]} />
 
       <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-        Contact TrueCard
+        Contact {SITE_NAME}
       </h1>
       <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
         Last updated: {LAST_UPDATED}
@@ -36,10 +37,10 @@ export default function ContactPage() {
           <p className="mt-1 text-slate-600 dark:text-slate-300">
             Email:{' '}
             <a
-              href="mailto:thisisrakesh21@gmail.com"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="font-semibold text-[#C2462A] hover:underline dark:text-[#E9876C]"
             >
-              thisisrakesh21@gmail.com
+              {CONTACT_EMAIL}
             </a>
           </p>
           <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">

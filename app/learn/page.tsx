@@ -3,12 +3,13 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { LearnIndexClient } from '@/components/learn/LearnIndexClient';
 import { getAllArticles, getPublishedArticles } from '@/lib/learn/content';
+import { EDITORIAL_AUTHOR, SITE_NAME } from '@/lib/brand';
 import { SITE_URL } from '@/lib/seo';
 
 export function generateMetadata(): Metadata {
   const hasPublished = getPublishedArticles().length > 0;
   return {
-    title: 'Learn Credit Card Math, Fees & Rules — TrueCard',
+    title: `Learn Credit Card Math, Fees & Rules — ${SITE_NAME}`,
     description:
       'Plain-language educational guides on credit card interest, minimum payments, GST/VAT on fees, forex markups, and debt payoff math.',
     alternates: { canonical: `${SITE_URL}/learn` },
@@ -45,7 +46,7 @@ export default function LearnIndexPage() {
           Credit Card Guides &amp; Fee Explainers
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-[#524B43] sm:text-base dark:text-white/75">
-          Factual, math-backed explainers by TrueCard Editorial on how card
+          Factual, math-backed explainers by {EDITORIAL_AUTHOR} on how card
           interest, minimum payments, foreign markups, and regional taxes work.
         </p>
       </div>

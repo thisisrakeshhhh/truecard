@@ -36,7 +36,7 @@ export interface MoneyFlowModel {
 }
 
 /**
- * Maps TrueCard engine output into an acyclic Sankey graph and summary metrics
+ * Maps the credit card cost engine output into an acyclic Sankey graph and summary metrics
  * without modifying or duplicating any engine math.
  */
 export function buildMoneyFlowData(input: TrueCostInput): MoneyFlowModel {

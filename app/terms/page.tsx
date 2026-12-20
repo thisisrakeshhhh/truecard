@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
+import { SITE_NAME } from '@/lib/brand';
 import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Terms of Use — TrueCard',
+  title: `Terms of Use — ${SITE_NAME}`,
   description:
-    'Terms of use governing access to TrueCard’s free credit card true cost and payoff calculators.',
+    `Terms of use governing access to ${SITE_NAME}’s free credit card true cost and payoff calculators.`,
   alternates: { canonical: `${SITE_URL}/terms` },
   openGraph: { url: `${SITE_URL}/terms` },
 };
@@ -29,8 +30,8 @@ export default function TermsPage() {
             1. Educational Use &amp; No Affiliation
           </h2>
           <p className="mt-2">
-            By accessing TrueCard, you agree to use our calculators and guides
-            for personal, educational purposes only. TrueCard is not a lender,
+            By accessing {SITE_NAME}, you agree to use our calculators and guides
+            for personal, educational purposes only. {SITE_NAME} is not a lender,
             bank, or broker and is not affiliated with any bank, card issuer, or
             regulator. Content is not financial, legal, or tax advice.
           </p>
@@ -43,7 +44,7 @@ export default function TermsPage() {
           <p className="mt-2">
             While we monitor typical market ranges, credit card fees and
             regulatory rules change frequently and figures may be outdated. To
-            the fullest extent permitted by applicable law, TrueCard and its
+            the fullest extent permitted by applicable law, {SITE_NAME} and its
             operators provide the site “as is” without warranties of any kind
             and shall not be liable for any direct, indirect, incidental, or
             consequential loss arising from your use of, or reliance on, any
