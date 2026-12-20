@@ -1,0 +1,14 @@
+--- a/components/ui/Slider.tsx
++++ b/components/ui/Slider.tsx
+@@ -59,6 +59,11 @@ export const Slider = memo(function Slider({
+ 
+   const handleExactChange = (raw: string) => {
+     setDraft(raw);
++    // Reject ambiguous European decimal comma (e.g. "1,5" or "1.234,56")
++    // instead of silently stripping ',' and turning "1,5" into 15.
++    if (/^\d+,\d{1,2}$/.test(raw.trim()) || /\.\d+,\d+/.test(raw.trim())) {
++      return;
++    }
+     const cleaned = raw.replace(/,/g, '').trim();
+     if (cleaned === '') {
+       emit(min);

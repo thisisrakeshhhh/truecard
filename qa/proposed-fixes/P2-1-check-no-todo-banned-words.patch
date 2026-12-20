@@ -1,0 +1,13 @@
+--- a/scripts/check-no-todo.mjs
++++ b/scripts/check-no-todo.mjs
+@@ -132,8 +132,8 @@ export function validateOutDirectory(outDir, env = loadEnvFiles()) {
+     const content = fs.readFileSync(file, 'utf8');
+     const isNoIndex = /<meta\s+name="robots"\s+content="noindex/i.test(content);
+ 
+-    if (!isNoIndex && (content.includes('[TODO') || content.includes('TODO'))) {
+-      errors.push(`${rel}: contains TODO`);
++    if (!isNoIndex && /(\[?TODO\b|\bTBD\b|coming soon|\[insert)/i.test(stripScriptsAndStyles(content))) {
++      errors.push(`${rel}: contains banned placeholder text (TODO/TBD/coming soon/[insert)`);
+     }
+ 
+     const leaks = findVisibleLeaks(content);

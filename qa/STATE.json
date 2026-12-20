@@ -1,22 +1,248 @@
 {
-    "startedAt":  "2026-12-20T23:09:22+05:30",
-    "commitCurrent":  "6196b10",
-    "commitBaseline":  "ddd65ee",
-    "environment":  {
-                        "os":  "win32 x64",
-                        "node":  "v22.13.0",
-                        "npm":  "11.2.0",
-                        "cpu":  "AMD Ryzen 5 5600H with Radeon Graphics (12 logical CPUs)",
-                        "totalMemGB":  7.3,
-                        "python3":  "NOT_INSTALLED (using independent Node BigInt fixed-point decimal oracle)"
-                    },
-    "phases":  {
-                   "phase0":  {
-                                  "status":  "in_progress",
-                                  "updatedAt":  "2026-12-20T23:14:00+05:30"
-                              }
-               },
-    "groups":  {
-
-               }
+  "startedAt": "2026-12-20T23:09:22+05:30",
+  "commitCurrent": "6196b10",
+  "commitBaseline": "ddd65ee",
+  "environment": {
+    "os": "win32 x64",
+    "node": "v22.13.0",
+    "npm": "11.2.0",
+    "cpu": "AMD Ryzen 5 5600H with Radeon Graphics (12 logical CPUs)",
+    "totalMemGB": 7.3,
+    "python3": "NOT_INSTALLED (using independent Node BigInt fixed-point decimal oracle)"
+  },
+  "phases": {
+    "phase0": {
+      "status": "in_progress",
+      "updatedAt": "2026-12-20T23:14:00+05:30"
+    },
+    "phase3": {
+      "status": "done",
+      "updatedAt": "2026-12-20T17:56:56.253Z"
+    },
+    "phase4": {
+      "status": "done",
+      "updatedAt": "2026-12-20T17:57:34.087Z"
+    },
+    "phase7": {
+      "status": "done",
+      "updatedAt": "2026-12-20T17:58:30.617Z"
+    },
+    "phase8": {
+      "status": "done",
+      "updatedAt": "2026-12-20T17:58:37.676Z"
+    },
+    "phase5": {
+      "status": "done",
+      "updatedAt": "2026-12-20T17:58:42.360Z"
+    },
+    "phase9": {
+      "status": "done",
+      "updatedAt": "2026-12-20T17:59:15.256Z"
+    },
+    "phase6": {
+      "status": "done",
+      "updatedAt": "2026-12-20T18:00:03.571Z"
+    },
+    "phase10": {
+      "status": "done",
+      "updatedAt": "2026-12-20T18:00:11.362Z"
+    },
+    "phase11": {
+      "status": "done",
+      "updatedAt": "2026-12-20T18:00:15.676Z"
+    },
+    "phase12": {
+      "status": "done",
+      "updatedAt": "2026-12-20T18:00:43.434Z"
+    }
+  },
+  "groups": {
+    "3a_routes_metadata": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:56:44.100Z",
+      "routesChecked": 23
+    },
+    "3b_3c_calc_e2e": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:56:51.285Z"
+    },
+    "3d_3e_payoff_flow": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:56:54.196Z"
+    },
+    "3f_3g_mobile_legal": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:56:55.964Z"
+    },
+    "4a_number_matrix": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:57:18.051Z",
+      "cases": 18
+    },
+    "4b_url_fuzz": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:57:22.425Z",
+      "urls": 5
+    },
+    "4c_4d_monkey": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:57:33.794Z",
+      "steps": 80,
+      "errors": 0,
+      "finalNaN": false
+    },
+    "7a_seo_content": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:58:30.617Z",
+      "numbersExtracted": 214
+    },
+    "5a_axe_wcag22": {
+      "status": "FAIL",
+      "updatedAt": "2026-12-20T17:58:37.220Z",
+      "runs": 44,
+      "violations": 4
+    },
+    "8a_security_privacy": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:58:37.676Z",
+      "phase": "phase8",
+      "privacyRequests": {
+        "total": 37,
+        "externalOrLeaks": 0
+      },
+      "liveHeaders": {
+        "status": 200,
+        "strict-transport-security": null,
+        "x-content-type-options": null,
+        "x-frame-options": null,
+        "content-security-policy": null,
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cache-control": "public, max-age=0, must-revalidate"
+      },
+      "draftExposureHits": 0,
+      "secretsHits": 0
+    },
+    "5b_touch_targets": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:58:41.069Z"
+    },
+    "5c_keyboard_motion": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:58:42.163Z"
+    },
+    "6a_bundle_audit": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:58:59.280Z",
+      "jsFiles": 53,
+      "totalRawKB": 1533,
+      "top5LargestKB": [
+        {
+          "file": "chunks\\4140.f4b6d6310fbe5059.js",
+          "kb": 364
+        },
+        {
+          "file": "chunks\\framework-5991737ec854c1b5.js",
+          "kb": 214
+        },
+        {
+          "file": "chunks\\1255-ab020dbf8784acef.js",
+          "kb": 171
+        },
+        {
+          "file": "chunks\\4bd1b696-100b9d70ed4e49c1.js",
+          "kb": 169
+        },
+        {
+          "file": "chunks\\main-5be97db08f859a9a.js",
+          "kb": 120
+        }
+      ]
+    },
+    "6b_inp_4x_cpu": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:59:13.408Z",
+      "/calculator": {
+        "current4x": {
+          "eventsCount": 80,
+          "worstDurationMs": 72
+        },
+        "baseline4x": {
+          "eventsCount": 78,
+          "worstDurationMs": 40
+        }
+      },
+      "/in": {
+        "current4x": {
+          "eventsCount": 80,
+          "worstDurationMs": 232
+        },
+        "baseline4x": {
+          "eventsCount": 82,
+          "worstDurationMs": 240
+        }
+      }
+    },
+    "9a_live_parity": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:59:15.256Z",
+      "routes": 22
+    },
+    "6c_soak_memory": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T17:59:16.495Z",
+      "initialDom": 509,
+      "finalDom": 503,
+      "initialHeapMB": 6.48,
+      "finalHeapMB": 8.74,
+      "heapGrowthPct": 35
+    },
+    "6d_cls_hunt_20x": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T18:00:03.570Z",
+      "/": {
+        "runs": 20,
+        "maxCls": 0.0018,
+        "nonZeroRuns": 20
+      },
+      "/in": {
+        "runs": 20,
+        "maxCls": 0.0007,
+        "nonZeroRuns": 0
+      }
+    },
+    "10a_resilience": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T18:00:11.362Z",
+      "checks": 9
+    },
+    "11a_visual_diff": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T18:00:15.676Z",
+      "phase": "phase11",
+      "compared": 144,
+      "unchanged": 138,
+      "changedGt2Pct": [
+        {
+          "file": "contact-320-dark.png",
+          "diffPct": 3.31,
+          "heightDelta": 0
+        },
+        {
+          "file": "contact-320-light.png",
+          "diffPct": 5.29,
+          "heightDelta": 0
+        }
+      ]
+    },
+    "12_final_report": {
+      "status": "PASS",
+      "updatedAt": "2026-12-20T18:00:43.434Z",
+      "totalFindings": 33,
+      "s1": 3,
+      "s2": 7,
+      "s3": 23,
+      "s4": 0
+    }
+  }
 }
