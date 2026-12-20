@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { AdSlot } from '@/components/ui/AdSlot';
 import { Button } from '@/components/ui/Button';
 import { COUNTRY_LIST } from '@/data/countries';
+import { formatCountryCurrencyLabel } from '@/lib/format';
 import {
   buildFaqJsonLd,
   buildWebApplicationJsonLd,
@@ -288,8 +289,12 @@ export default function HomePage() {
                   {c.name}
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-[#6B635A] dark:text-white/60">
-                  Pre-loaded with {c.currency.code} ({c.currency.symbol}) and
-                  editable example defaults for APR, late fees, and forex.
+                  Pre-loaded with{' '}
+                  {formatCountryCurrencyLabel(
+                    c.currency.code,
+                    c.currency.symbol,
+                  )}{' '}
+                  and editable example defaults for APR, late fees, and forex.
                 </p>
               </div>
             </Link>

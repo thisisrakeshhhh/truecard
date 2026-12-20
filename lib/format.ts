@@ -23,6 +23,25 @@ export function formatCurrency(
   return formatter.format(amount);
 }
 
+const currencyDisplayNames =
+  typeof Intl !== 'undefined' && typeof Intl.DisplayNames === 'function'
+    ? new Intl.DisplayNames(['en'], { type: 'currency' })
+    : null;
+
+export function formatCountryCurrencyLabel(
+  currencyCode: string,
+  symbol?: string,
+): string {
+  const code = currencyCode.trim().toUpperCase();
+  const displayName = currencyDisplayNames?.of(code) ?? code;
+  const trimmedSymbol = (symbol ?? '').trim();
+
+  if (!trimmedSymbol || trimmedSymbol.toUpperCase() === code) {
+    return `${displayName} (${code})`;
+  }
+  return `${displayName} (${trimmedSymbol})`;
+}
+
 export function formatNumber(amount: number, maximumFractionDigits = 2): string {
   if (!Number.isFinite(amount)) {
     return '—';
