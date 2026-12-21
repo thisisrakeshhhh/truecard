@@ -220,7 +220,7 @@ export function MoneyFlowClient() {
               setCurrencyCode(e.target.value);
               setLocale('en-US');
             }}
-            className="rounded-xl border border-[#E3DACF] bg-[#FBF9F6] px-3 py-1.5 text-sm font-semibold text-[#16130F] focus:border-[#B03A20] focus:outline-none dark:border-white/15 dark:bg-white/[0.06] dark:text-white"
+            className="min-h-[44px] rounded-xl border border-[#E3DACF] bg-[#FBF9F6] px-3 py-2 text-sm font-semibold text-[#16130F] focus:border-[#B03A20] focus:outline-none dark:border-white/15 dark:bg-white/[0.06] dark:text-white"
           >
             {ISO_CURRENCIES.map((code) => (
               <option key={code} value={code} className="text-[#16130F]">
@@ -489,7 +489,7 @@ export function MoneyFlowClient() {
         </div>
 
         <div className="mt-5 flex flex-wrap gap-6 border-t border-[#ECE5DC] pt-4 text-xs font-medium text-[#524B43] dark:border-white/10 dark:text-white/75">
-          <label className="flex cursor-pointer items-center gap-2">
+          <label className="flex min-h-[44px] cursor-pointer items-center gap-2">
             <input
               type="checkbox"
               checked={Boolean(inputs.payOnlyMinimum)}
@@ -499,12 +499,12 @@ export function MoneyFlowClient() {
                   payOnlyMinimum: e.target.checked,
                 }))
               }
-              className="h-4 w-4 accent-[#B03A20] cursor-pointer"
+              className="h-5 w-5 accent-[#B03A20] cursor-pointer"
             />
             <span>I pay only the minimum (rough yearly estimate)</span>
           </label>
 
-          <label className="flex cursor-pointer items-center gap-2">
+          <label className="flex min-h-[44px] cursor-pointer items-center gap-2">
             <input
               type="checkbox"
               checked={Boolean(inputs.taxAppliesToInterest)}
@@ -514,7 +514,7 @@ export function MoneyFlowClient() {
                   taxAppliesToInterest: e.target.checked,
                 }))
               }
-              className="h-4 w-4 accent-[#B03A20] cursor-pointer"
+              className="h-5 w-5 accent-[#B03A20] cursor-pointer"
             />
             <span>Apply tax to interest charges too</span>
           </label>

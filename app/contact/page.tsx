@@ -2,15 +2,13 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { CONTACT_EMAIL, SITE_NAME } from '@/lib/brand';
-import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
+import { buildPageMetadata, LAST_UPDATED } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: `Contact ${SITE_NAME}`,
-  description:
-    `Get in touch with the ${SITE_NAME} editorial team to report outdated bank fee ranges, suggest a country edition, or ask a question.`,
-  alternates: { canonical: `${SITE_URL}/contact` },
-  openGraph: { url: `${SITE_URL}/contact` },
-};
+  description: `Get in touch with the ${SITE_NAME} editorial team to report outdated bank fee ranges, suggest a country edition, or ask a question.`,
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

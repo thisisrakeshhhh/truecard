@@ -2,15 +2,13 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { SITE_NAME } from '@/lib/brand';
-import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
+import { buildPageMetadata, LAST_UPDATED } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: `Privacy Policy — ${SITE_NAME}`,
-  description:
-    `${SITE_NAME} runs all credit card calculations locally in your browser. Read how we handle privacy, URL sharing, and advertising cookies.`,
-  alternates: { canonical: `${SITE_URL}/privacy-policy` },
-  openGraph: { url: `${SITE_URL}/privacy-policy` },
-};
+  description: `${SITE_NAME} runs all credit card calculations locally in your browser. Read how we handle privacy, URL sharing, and advertising cookies.`,
+  path: '/privacy-policy',
+});
 
 export default function PrivacyPolicyPage() {
   return (
@@ -20,7 +18,7 @@ export default function PrivacyPolicyPage() {
       <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
         Privacy Policy
       </h1>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+      <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
         Last updated: {LAST_UPDATED}
       </p>
 

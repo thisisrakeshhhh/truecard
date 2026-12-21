@@ -9,26 +9,19 @@ import { PAGE_REVIEW_DATES } from '@/data/reviewDates';
 import { SITE_NAME } from '@/lib/brand';
 import {
   buildFaqJsonLd,
+  buildPageMetadata,
   buildWebApplicationJsonLd,
   LAST_UPDATED,
   SITE_URL,
 } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Present Bias Demo — Implied Annual Rate vs. Credit Card APR',
   description:
     'Interactive timing-choice demo comparing the implied annual rate of waiting for money against your credit card APR and a typical savings rate.',
-  robots: {
-    index: false,
-    follow: false,
-  },
-  alternates: {
-    canonical: `${SITE_URL}/brain/present-bias`,
-  },
-  openGraph: {
-    url: `${SITE_URL}/brain/present-bias`,
-  },
-};
+  path: '/brain/present-bias',
+  robots: { index: false, follow: false },
+});
 
 const presentBiasFaqs = [
   {

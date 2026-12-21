@@ -2,15 +2,13 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { SITE_NAME } from '@/lib/brand';
-import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
+import { buildPageMetadata, LAST_UPDATED } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: `Terms of Use — ${SITE_NAME}`,
-  description:
-    `Terms of use governing access to ${SITE_NAME}’s free credit card true cost and payoff calculators.`,
-  alternates: { canonical: `${SITE_URL}/terms` },
-  openGraph: { url: `${SITE_URL}/terms` },
-};
+  description: `Terms of use governing access to ${SITE_NAME}’s free credit card true cost and payoff calculators.`,
+  path: '/terms',
+});
 
 export default function TermsPage() {
   return (

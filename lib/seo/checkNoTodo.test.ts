@@ -122,4 +122,23 @@ describe('check-no-todo build guard', () => {
     const envRes = validateOutDirectory(dir, { NODE_ENV: 'test' as const });
     expect(envRes.errors.length).toBe(2);
   });
+
+  it('catches TBD, coming soon, [insert, lorem, NFKC lookalikes, and HTML entities in visible text', () => {
+    const samples = [
+      '<html><body><p>Rate is TBD</p></body></html>',
+      '<html><body><p>Feature Coming Soon</p></body></html>',
+      '<html><body><p>[insert source]</p></body></html>',
+      '<html><body><p>Lorem ipsum dolor</p></body></html>',
+      '<html><body><p>&#84;ODO item</p></body></html>',
+      '<html><body><p>ＴＯＤＯ fullwidth</p></body></html>',
+      '<html><body><p>ТODO cyrillic T</p></body></html>',
+      '<html><body><p>T0DO zero</p></body></html>',
+    ];
+    for (const html of samples) {
+      const dir = makeTempOutDir();
+      fs.writeFileSync(path.join(dir, 'index.html'), html);
+      const res = validateOutDirectory(dir, validEnv);
+      expect(res.errors.length).toBeGreaterThan(0);
+    }
+  });
 });

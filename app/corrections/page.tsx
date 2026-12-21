@@ -2,15 +2,13 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { SITE_NAME } from '@/lib/brand';
-import { CONTACT_EMAIL, LAST_UPDATED, SITE_URL } from '@/lib/seo';
+import { buildPageMetadata, CONTACT_EMAIL, LAST_UPDATED } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: `Corrections & Error Reporting — ${SITE_NAME}`,
-  description:
-    `Report a factual, formula, or rate error on ${SITE_NAME} and review our corrections log.`,
-  alternates: { canonical: `${SITE_URL}/corrections` },
-  openGraph: { url: `${SITE_URL}/corrections` },
-};
+  description: `Report a factual, formula, or rate error on ${SITE_NAME} and review our corrections log.`,
+  path: '/corrections',
+});
 
 export default function CorrectionsPage() {
   const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(

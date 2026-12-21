@@ -17,11 +17,11 @@
     },
     "phase3": {
       "status": "done",
-      "updatedAt": "2026-12-20T17:56:56.253Z"
+      "updatedAt": "2026-12-21T03:56:34.671Z"
     },
     "phase4": {
       "status": "done",
-      "updatedAt": "2026-12-20T17:57:34.087Z"
+      "updatedAt": "2026-12-21T04:00:40.082Z"
     },
     "phase7": {
       "status": "done",
@@ -33,7 +33,7 @@
     },
     "phase5": {
       "status": "done",
-      "updatedAt": "2026-12-20T17:58:42.360Z"
+      "updatedAt": "2026-12-21T03:58:18.211Z"
     },
     "phase9": {
       "status": "done",
@@ -45,7 +45,7 @@
     },
     "phase10": {
       "status": "done",
-      "updatedAt": "2026-12-20T18:00:11.362Z"
+      "updatedAt": "2026-12-21T03:58:32.525Z"
     },
     "phase11": {
       "status": "done",
@@ -59,34 +59,34 @@
   "groups": {
     "3a_routes_metadata": {
       "status": "PASS",
-      "updatedAt": "2026-12-20T17:56:44.100Z",
+      "updatedAt": "2026-12-21T03:56:18.256Z",
       "routesChecked": 23
     },
     "3b_3c_calc_e2e": {
       "status": "PASS",
-      "updatedAt": "2026-12-20T17:56:51.285Z"
+      "updatedAt": "2026-12-21T03:56:28.116Z"
     },
     "3d_3e_payoff_flow": {
       "status": "PASS",
-      "updatedAt": "2026-12-20T17:56:54.196Z"
+      "updatedAt": "2026-12-21T03:56:31.801Z"
     },
     "3f_3g_mobile_legal": {
       "status": "PASS",
-      "updatedAt": "2026-12-20T17:56:55.964Z"
+      "updatedAt": "2026-12-21T03:56:34.228Z"
     },
     "4a_number_matrix": {
       "status": "PASS",
-      "updatedAt": "2026-12-20T17:57:18.051Z",
+      "updatedAt": "2026-12-21T04:00:20.878Z",
       "cases": 18
     },
     "4b_url_fuzz": {
       "status": "PASS",
-      "updatedAt": "2026-12-20T17:57:22.425Z",
+      "updatedAt": "2026-12-21T04:00:25.478Z",
       "urls": 5
     },
     "4c_4d_monkey": {
       "status": "PASS",
-      "updatedAt": "2026-12-20T17:57:33.794Z",
+      "updatedAt": "2026-12-21T04:00:39.516Z",
       "steps": 80,
       "errors": 0,
       "finalNaN": false
@@ -97,10 +97,10 @@
       "numbersExtracted": 214
     },
     "5a_axe_wcag22": {
-      "status": "FAIL",
-      "updatedAt": "2026-12-20T17:58:37.220Z",
+      "status": "PASS",
+      "updatedAt": "2026-12-21T03:58:11.086Z",
       "runs": 44,
-      "violations": 4
+      "violations": 0
     },
     "8a_security_privacy": {
       "status": "PASS",
@@ -125,11 +125,11 @@
     },
     "5b_touch_targets": {
       "status": "PASS",
-      "updatedAt": "2026-12-20T17:58:41.069Z"
+      "updatedAt": "2026-12-21T03:58:15.854Z"
     },
     "5c_keyboard_motion": {
       "status": "PASS",
-      "updatedAt": "2026-12-20T17:58:42.163Z"
+      "updatedAt": "2026-12-21T03:58:17.786Z"
     },
     "6a_bundle_audit": {
       "status": "PASS",
@@ -213,7 +213,7 @@
     },
     "10a_resilience": {
       "status": "PASS",
-      "updatedAt": "2026-12-20T18:00:11.362Z",
+      "updatedAt": "2026-12-21T03:58:32.525Z",
       "checks": 9
     },
     "11a_visual_diff": {

@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
+import { safeGetItem, safeSetItem } from '@/lib/safeStorage';
 
 type Theme = 'light' | 'dark';
 
@@ -24,7 +25,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>('light');
 
   useEffect(() => {
-    const stored = window.localStorage.getItem('truecard-theme-v2') as Theme | null;
+    const stored = safeGetItem('truecard-theme-v2') as Theme | null;
     const initial: Theme =
       stored === 'dark' || stored === 'light' ? stored : 'light';
     setTheme(initial);
@@ -35,7 +36,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     setTheme((prev) => {
       const next: Theme = prev === 'light' ? 'dark' : 'light';
       document.documentElement.classList.toggle('dark', next === 'dark');
-      window.localStorage.setItem('truecard-theme-v2', next);
+      safeSetItem('truecard-theme-v2', next);
       return next;
     });
   };

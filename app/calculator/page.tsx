@@ -12,22 +12,18 @@ import { getPublishedArticles } from '@/lib/learn/content';
 import { SITE_NAME } from '@/lib/brand';
 import {
   buildFaqJsonLd,
+  buildPageMetadata,
   buildWebApplicationJsonLd,
   LAST_UPDATED,
   SITE_URL,
 } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Credit Card True Cost Calculator (2026) — Fees, APR & Rewards',
   description:
     'Calculate what your credit card actually costs per year after revolving APR interest, annual fees, late fees, foreign exchange markup, and rewards.',
-  alternates: {
-    canonical: `${SITE_URL}/calculator`,
-  },
-  openGraph: {
-    url: `${SITE_URL}/calculator`,
-  },
-};
+  path: '/calculator',
+});
 
 export default function CalculatorPage() {
   const country = US_CONFIG;

@@ -21,6 +21,39 @@ export function stripScriptsAndStyles(html) {
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
 }
 
+const CONFUSABLE_MAP = {
+  '\u0410': 'A', '\u0430': 'a',
+  '\u0412': 'B', '\u0432': 'b',
+  '\u0421': 'C', '\u0441': 'c',
+  '\u0415': 'E', '\u0435': 'e',
+  '\u041D': 'H', '\u043D': 'h',
+  '\u0406': 'I', '\u0456': 'i',
+  '\u041A': 'K', '\u043A': 'k',
+  '\u041C': 'M', '\u043C': 'm',
+  '\u041E': 'O', '\u043E': 'o',
+  '\u0420': 'P', '\u0440': 'p',
+  '\u0422': 'T', '\u0442': 't',
+  '\u0425': 'X', '\u0445': 'x',
+};
+
+export function normalizeVisiblePlaceholderText(raw) {
+  const decoded = raw
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&apos;|&#39;/gi, "'");
+  return decoded
+    .normalize('NFKC')
+    .replace(/[\u200B-\u200D\uFEFF]/g, '')
+    .replace(/[\u0410\u0430\u0412\u0432\u0421\u0441\u0415\u0435\u041D\u043D\u0406\u0456\u041A\u043A\u041C\u043C\u041E\u043E\u0420\u0440\u0422\u0442\u0425\u0445]/g, (ch) => CONFUSABLE_MAP[ch] || ch);
+}
+
+const BANNED_VISIBLE_RE = /(\[?\bT[O0]DO\b|\bTBD\b|coming soon|\[insert|\blorem\b)/i;
+
 const VISIBLE_LEAK_CHECKS = [
   { label: '{{', test: (s) => s.includes('{{') },
   { label: '>undefined<', test: (s) => s.includes('>undefined<') },
@@ -132,8 +165,12 @@ export function validateOutDirectory(outDir, env = loadEnvFiles()) {
     const content = fs.readFileSync(file, 'utf8');
     const isNoIndex = /<meta\s+name="robots"\s+content="noindex/i.test(content);
 
-    if (!isNoIndex && (content.includes('[TODO') || content.includes('TODO'))) {
-      errors.push(`${rel}: contains TODO`);
+    if (!isNoIndex) {
+      const normalizedVisible = normalizeVisiblePlaceholderText(stripScriptsAndStyles(content));
+      const bannedMatch = normalizedVisible.match(BANNED_VISIBLE_RE);
+      if (bannedMatch || content.includes('[TODO') || content.includes('TODO')) {
+        errors.push(`${rel}: contains banned placeholder text (${bannedMatch ? bannedMatch[0] : 'TODO'})`);
+      }
     }
 
     const leaks = findVisibleLeaks(content);

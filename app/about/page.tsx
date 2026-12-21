@@ -3,15 +3,13 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { SITE_NAME } from '@/lib/brand';
-import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
+import { buildPageMetadata, LAST_UPDATED } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: `About ${SITE_NAME} & Calculation Methodology`,
-  description:
-    `Learn how ${SITE_NAME} calculates credit card true annual cost, revolving interest, fees, taxes, and payoff schedules using typical market ranges.`,
-  alternates: { canonical: `${SITE_URL}/about` },
-  openGraph: { url: `${SITE_URL}/about` },
-};
+  description: `Learn how ${SITE_NAME} calculates credit card true annual cost, revolving interest, fees, taxes, and payoff schedules using typical market ranges.`,
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (
@@ -21,7 +19,7 @@ export default function AboutPage() {
       <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
         About {SITE_NAME} &amp; Our Methodology
       </h1>
-      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+      <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
         Last updated: {LAST_UPDATED}
       </p>
 
@@ -82,11 +80,11 @@ export default function AboutPage() {
             Bank of England (UK), FCAC (Canada), ASIC MoneySmart &amp; RBA
             (Australia), RBI (India), and CBUAE (UAE).
           </p>
-          <div className="mt-4 flex gap-4 text-sm font-semibold text-teal-600 dark:text-teal-400">
-            <Link href="/calculator" className="hover:underline">
+          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-teal-700 dark:text-teal-400">
+            <Link href="/calculator" className="inline-flex min-h-[44px] items-center hover:underline">
               Open True Cost Calculator →
             </Link>
-            <Link href="/payoff" className="hover:underline">
+            <Link href="/payoff" className="inline-flex min-h-[44px] items-center hover:underline">
               Open Payoff Calculator →
             </Link>
           </div>

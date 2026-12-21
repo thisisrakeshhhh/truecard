@@ -2,6 +2,7 @@
 
 import { RotateCcw } from 'lucide-react';
 import {
+  startTransition,
   useCallback,
   useDeferredValue,
   useEffect,
@@ -123,7 +124,9 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
   useEffect(() => {
     if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
     debounceTimerRef.current = setTimeout(() => {
-      setDebouncedInputs(inputs);
+      startTransition(() => {
+        setDebouncedInputs(inputs);
+      });
       debounceTimerRef.current = null;
     }, 150);
     return () => {
@@ -472,7 +475,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
               onFieldChange={handleFieldChange}
             />
 
-            <label className="flex cursor-pointer items-start gap-3 rounded-2xl border border-[#E3DACF] bg-[#FBF9F6] p-3.5 transition-colors hover:border-[#C2462A] dark:border-white/12 dark:bg-white/[0.04]">
+            <label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-2xl border border-[#E3DACF] bg-[#FBF9F6] p-3.5 transition-colors hover:border-[#C2462A] dark:border-white/12 dark:bg-white/[0.04]">
               <input
                 type="checkbox"
                 checked={Boolean(inputs.payOnlyMinimum)}
@@ -482,7 +485,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
                     payOnlyMinimum: e.target.checked,
                   }))
                 }
-                className="mt-0.5 h-4 w-4 accent-[#C2462A] cursor-pointer"
+                className="mt-0.5 h-5 w-5 accent-[#C2462A] cursor-pointer"
               />
               <div>
                 <span className="block text-sm font-semibold text-[#16130F] dark:text-white">
@@ -577,7 +580,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
           </div>
 
           {inputs.taxPct > 0 && (
-            <label className="mt-4 flex cursor-pointer items-center gap-2.5 text-xs font-medium text-[#6B635A] dark:text-white/70">
+            <label className="mt-4 flex min-h-[44px] cursor-pointer items-center gap-2.5 text-xs font-medium text-[#6B635A] dark:text-white/70">
               <input
                 type="checkbox"
                 checked={Boolean(inputs.taxAppliesToInterest)}
@@ -587,7 +590,7 @@ export function TrueCostCalculator({ country }: TrueCostCalculatorProps) {
                     taxAppliesToInterest: e.target.checked,
                   }))
                 }
-                className="h-4 w-4 accent-[#C2462A] cursor-pointer"
+                className="h-5 w-5 accent-[#C2462A] cursor-pointer"
               />
               <span>
                 Apply {inputs.taxPct}% tax to interest charges as well as fees

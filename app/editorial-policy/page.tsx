@@ -3,15 +3,13 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { SITE_NAME } from '@/lib/brand';
-import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
+import { buildPageMetadata, LAST_UPDATED } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: `Editorial Policy — ${SITE_NAME}`,
-  description:
-    `How ${SITE_NAME} researches, checks, and updates credit card fee calculators, central bank policy rate references, and educational guides.`,
-  alternates: { canonical: `${SITE_URL}/editorial-policy` },
-  openGraph: { url: `${SITE_URL}/editorial-policy` },
-};
+  description: `How ${SITE_NAME} researches, checks, and updates credit card fee calculators, central bank policy rate references, and educational guides.`,
+  path: '/editorial-policy',
+});
 
 export default function EditorialPolicyPage() {
   return (

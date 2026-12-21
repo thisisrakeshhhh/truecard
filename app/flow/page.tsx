@@ -12,22 +12,18 @@ import { getPublishedArticles } from '@/lib/learn/content';
 import { SITE_NAME } from '@/lib/brand';
 import {
   buildFaqJsonLd,
+  buildPageMetadata,
   buildWebApplicationJsonLd,
   LAST_UPDATED,
   SITE_URL,
 } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Credit Card Money Flow Map (Sankey) — Spend vs. Fees & Rewards',
   description:
     'Visualize where every dollar of your annual credit card spend flows: merchants, revolving interest, annual & late fees, forex markup, taxes, and rewards.',
-  alternates: {
-    canonical: `${SITE_URL}/flow`,
-  },
-  openGraph: {
-    url: `${SITE_URL}/flow`,
-  },
-};
+  path: '/flow',
+});
 
 const flowFaqs = [
   {

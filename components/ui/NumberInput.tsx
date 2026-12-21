@@ -1,6 +1,7 @@
 'use client';
 
 import { memo, useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { parseAmount } from '@/lib/parseAmount';
 
 interface NumberInputProps {
   label: string;
@@ -41,6 +42,7 @@ export const NumberInput = memo(function NumberInput({
   const formattedValue = useMemo(() => formatWithCommas(value), [value]);
   const [draft, setDraft] = useState(() => formattedValue);
   const [error, setError] = useState<string | null>(null);
+  const [note, setNote] = useState<string | null>(null);
 
   const emitChange = useCallback(
     (next: number) => {
@@ -61,21 +63,14 @@ export const NumberInput = memo(function NumberInput({
 
   const handleChange = (raw: string) => {
     setDraft(raw);
-    const cleaned = raw.replace(/,/g, '').trim();
-    if (cleaned === '') {
-      setError(null);
-      emitChange(min);
+    const res = parseAmount(raw);
+    if (!res.ok || res.value === null) {
+      setNote(null);
+      setError(res.error ?? 'Enter a valid number.');
       return;
     }
-    if (!/^-?\d*(\.\d*)?$/.test(cleaned)) {
-      setError('Enter a valid number.');
-      return;
-    }
-    const parsed = parseFloat(cleaned);
-    if (!Number.isFinite(parsed)) {
-      setError('Enter a valid number.');
-      return;
-    }
+    const parsed = res.value;
+    setNote(res.note);
     if (parsed < min) {
       setError(`Minimum allowed is ${formatWithCommas(min)}.`);
       emitChange(min);
@@ -142,6 +137,11 @@ export const NumberInput = memo(function NumberInput({
           className="text-xs font-medium text-[#B03A20] dark:text-[#E9876C]"
         >
           {error}
+        </p>
+      )}
+      {!error && note && (
+        <p className="text-xs font-medium text-[#5C544B] dark:text-white/75">
+          {note}
         </p>
       )}
       {hint && (

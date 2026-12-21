@@ -3,15 +3,13 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { Card } from '@/components/ui/Card';
 import { SITE_NAME } from '@/lib/brand';
-import { LAST_UPDATED, SITE_URL } from '@/lib/seo';
+import { buildPageMetadata, LAST_UPDATED } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: `Financial Disclaimer — ${SITE_NAME}`,
-  description:
-    `Important financial disclaimer for ${SITE_NAME} credit card cost and debt payoff calculators.`,
-  alternates: { canonical: `${SITE_URL}/disclaimer` },
-  openGraph: { url: `${SITE_URL}/disclaimer` },
-};
+  description: `Important financial disclaimer for ${SITE_NAME} credit card cost and debt payoff calculators.`,
+  path: '/disclaimer',
+});
 
 export default function DisclaimerPage() {
   return (

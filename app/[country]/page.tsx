@@ -16,6 +16,7 @@ import { COUNTRY_LIST, getCountryConfig } from '@/data/countries';
 import { PAGE_REVIEW_DATES, type ReviewedRoute } from '@/data/reviewDates';
 import {
   buildFaqJsonLd,
+  buildPageMetadata,
   buildWebApplicationJsonLd,
   SITE_URL,
 } from '@/lib/seo';
@@ -35,16 +36,11 @@ export async function generateMetadata({
     return {};
   }
 
-  return {
+  return buildPageMetadata({
     title: country.seo.title,
     description: country.seo.description,
-    alternates: {
-      canonical: `${SITE_URL}/${country.slug}`,
-    },
-    openGraph: {
-      url: `${SITE_URL}/${country.slug}`,
-    },
-  };
+    path: `/${country.slug}`,
+  });
 }
 
 export default async function CountryPage({
